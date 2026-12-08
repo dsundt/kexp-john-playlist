@@ -131,3 +131,58 @@ def test_skip_post_writes_no_journal(env):
                          skip_post=True)
     assert sess.posts() == []
     assert not os.path.exists(pipeline.PENDING_PATH)
+
+
+# ---- corrupt / unreadable journal must fail closed (never treated as empty) ----
+from kexp import pending as _pending_mod  # noqa: E402
+
+
+def _write_raw(path, text):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def _read_raw(path):
+    with open(path, "rb") as f:
+        return f.read()
+
+
+def test_pending_load_missing_file_is_empty(env):
+    assert _pending_mod.load(pipeline.PENDING_PATH) == []
+
+
+def test_pending_load_corrupt_json_raises_and_keeps_file(env):
+    _write_raw(pipeline.PENDING_PATH, "{not json")
+    with pytest.raises(_pending_mod.PendingJournalError, match="pending_outputs"):
+        _pending_mod.load(pipeline.PENDING_PATH)
+    assert _read_raw(pipeline.PENDING_PATH) == b"{not json"
+
+
+def test_pending_load_non_list_raises(env):
+    _write_raw(pipeline.PENDING_PATH, '{"uri": "spotify:track:x"}')
+    with pytest.raises(_pending_mod.PendingJournalError):
+        _pending_mod.load(pipeline.PENDING_PATH)
+
+
+def test_pending_load_element_without_uri_raises(env):
+    _write_raw(pipeline.PENDING_PATH, '[{"uri": "spotify:track:a"}, {"id": "b"}]')
+    with pytest.raises(_pending_mod.PendingJournalError):
+        _pending_mod.load(pipeline.PENDING_PATH)
+
+
+def test_pending_add_on_corrupt_journal_raises_and_file_unchanged(env):
+    _write_raw(pipeline.PENDING_PATH, "[{truncated")
+    before = _read_raw(pipeline.PENDING_PATH)
+    with pytest.raises(_pending_mod.PendingJournalError):
+        _pending_mod.add(pipeline.PENDING_PATH, [{"uri": "spotify:track:n"}])
+    assert _read_raw(pipeline.PENDING_PATH) == before
+
+
+def test_commit_adds_with_corrupt_journal_raises_before_post(env):
+    sess, st = _setup(env)
+    _write_raw(pipeline.PENDING_PATH, "garbage")
+    with pytest.raises(_pending_mod.PendingJournalError):
+        commit(env, st, [cand("n1", "Zzz", "Late", "2015-01-01")], sess)
+    assert sess.posts() == []
+    assert _read_raw(pipeline.PENDING_PATH) == b"garbage"

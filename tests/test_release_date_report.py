@@ -260,3 +260,53 @@ def test_reads_playlist_read_only_when_cache_missing_and_env_set(tmp_path):
     assert rc == 0
     assert calls == ["refresh", ("fetch", "tok")]
     assert "With metadata: 9" in (tmp_path / "out" / "release_date_comparison.md").read_text()
+
+
+def _production_ledger_entry():
+    from datetime import datetime
+    from kexp import ledger as ledger_mod
+    c = {"id": "sp1", "display_artist": "Artist", "display_song": "Song",
+         "first_aired_at": "2026-01-02T03:04:05Z",
+         "kexp": {"recording_id": "rec-1", "release_group_id": "rg-1",
+                  "artist_ids": ["art-1"]}}
+    return ledger_mod.entry_from_candidate(c, datetime(2026, 1, 3))
+
+
+def test_kexp_context_maps_production_ledger_prefixed_keys():
+    kexp, aired = rep._kexp_context(_production_ledger_entry())
+    assert kexp["recording_id"] == "rec-1"
+    assert kexp["release_group_id"] == "rg-1"
+    assert kexp["artist_ids"] == ["art-1"]
+    assert kexp["song"] == "Song" and kexp["artist"] == "Artist"
+    assert aired == "2026-01-02T03:04:05Z"
+
+
+def test_kexp_context_prefers_prefixed_and_falls_back_to_unprefixed():
+    kexp, _ = rep._kexp_context({"kexp_recording_id": "new", "recording_id": "old",
+                                 "release_group_id": "rg-old"})
+    assert kexp["recording_id"] == "new"
+    assert kexp["release_group_id"] == "rg-old"
+
+
+def test_analyze_passes_ledger_recording_id_to_resolver():
+    seen = {}
+
+    class FakeAfter:
+        def resolve(self, item, kexp, aired):
+            seen["kexp"] = kexp
+            return {"date": "1999", "precision": "year", "source": "x"}
+
+        def info_for(self, item):
+            return {"date": "1999", "precision": "year", "source": "x"}
+
+    class FakeBefore:
+        def spotify_info(self, item):
+            return {"date": "2020", "precision": "year", "source": "spotify_album"}
+
+    item = {"id": "sp1", "uri": "u1", "name": "Song"}
+    try:
+        rep.analyze(["u1"], {"u1": item}, {"sp1": _production_ledger_entry()},
+                    FakeBefore(), FakeAfter(), {"sp1"})
+    except Exception:
+        pass  # downstream report shaping is irrelevant; resolve() was reached
+    assert seen["kexp"]["recording_id"] == "rec-1"

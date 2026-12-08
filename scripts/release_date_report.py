@@ -82,8 +82,14 @@ def _kexp_context(entry):
     if not entry:
         return None, None
     kexp = {"song": entry.get("song")}
-    for k in ("recording_id", "release_group_id", "artist_ids", "album", "is_live",
-              "artist"):
+    # Production ledger entries store the MusicBrainz ids with a "kexp_" prefix;
+    # the resolver expects the bare names. Prefer prefixed, fall back to bare.
+    for k in ("recording_id", "release_group_id", "artist_ids"):
+        for src in ("kexp_" + k, k):
+            if entry.get(src) not in (None, "", []):
+                kexp[k] = entry[src]
+                break
+    for k in ("album", "is_live", "artist"):
         if entry.get(k) not in (None, "", []):
             kexp[k] = entry[k]
     return kexp, entry.get("first_aired_at")

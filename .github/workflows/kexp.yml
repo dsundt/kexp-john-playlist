@@ -147,13 +147,19 @@ jobs:
           key: playlist-cache-${{ hashFiles('data/playlist_cache.json') }}
 
       - name: Ensure data directory and CSV exist (optional)
+        if: always()
         run: |
           mkdir -p data
           [ -f data/not_found.csv ] || echo "timestamp_pt,artist,song,reason" > data/not_found.csv
           mkdir -p docs
           [ -f docs/.nojekyll ] || : > docs/.nojekyll
 
+      # Runs even when the script failed or timed out: the pipeline checkpoints
+      # completed work (seen keys, ledger, recovery_done flags, pending outputs)
+      # before it raises, and that state must survive the runner. The job still
+      # ends red because the "Run script" step failed. Dry-run staging is unchanged.
       - name: Commit & push if changed (existence-aware)
+        if: always()
         env:
           # "1" for a manual run with dry_run=true. Such a run may still mark plays
           # seen in data/seen.json without adding them, so it must never persist state.
@@ -178,6 +184,8 @@ jobs:
                      data/coverage.json data/recovery_plan.json data/release_overrides.json; do
               if [ -f "$f" ]; then git add "$f"; fi
             done
+            # The pending-output journal is deleted once reconciled: stage removals too.
+            git add -A -- data/pending_outputs.json 2>/dev/null || true
           fi
 
           if git diff --cached --quiet; then
@@ -203,6 +211,7 @@ jobs:
           exit 1
 
       - name: Upload artifacts (feed & data snapshot)
+        if: always()
         uses: actions/upload-artifact@v5
         with:
           name: feed-and-data
@@ -217,4 +226,5 @@ jobs:
             data/coverage.json
             data/recovery_plan.json
             data/release_overrides.json
+            data/pending_outputs.json
           if-no-files-found: ignore

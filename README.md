@@ -37,8 +37,12 @@ Every 10 minutes (gated to the show hours) the pipeline:
    days (feed-silent: catch-up adds never touch the feed or the daily CSV). A KEXP
    failure during a sweep is retried with backoff; if it still fails, nothing is marked
    seen and the sweep flag is left unset so the next tick tries again. A Spotify
-   *search error* is never marked seen either (so the sweep retries it); a genuine
-   `not_found` is. The sweep ends with the coverage audit (below).
+   *search error* is never marked seen either and also leaves the sweep flag unset, so a
+   later tick re-sweeps (the no-work fast exit stays off while today's sweep is due and
+   unfinished, even after 11 AM PT); a genuine `not_found` is marked seen. A forced sweep
+   (`RUN_MODE=sweep`) before `SWEEP_AFTER_*` processes what has aired but does not set the
+   flag, so the scheduled post-show sweep still runs. The sweep ends with the coverage
+   audit (below).
 5. **Email** — after 10:10 AM PT on weekdays, sends one daily summary, including a short
    "needs a look" list of release-date anomalies.
 6. **Dedupe** (after 10:25 AM PT) — snapshot-guarded, URI-based `DELETE` of duplicates
@@ -60,8 +64,14 @@ insertion plan is computed locally; consecutive new tracks that share a target p
 in one request (at most 100 URIs per call, using the add-items `position` parameter),
 applied from the **end** of the playlist backwards so earlier positions stay valid. Side
 effects (`seen.json`, feed, CSV, ledger) are committed per request, so a failure part-way
-through a plan is retried on the next tick without duplicating anything. Existing tracks
-are never re-added, so their `added_at` is preserved.
+through a plan is retried on the next tick without duplicating anything. Before each
+request its tracks are journaled in `data/pending_outputs.json`; if Spotify accepts the
+request but a local write (ledger, feed, CSV) then fails, the next run finds those tracks
+in the playlist and completes their outputs without posting them again (tracks whose
+request never landed are dropped from the journal and stay eligible). In Actions the
+state-commit step also runs after a failed or timed-out run (the job still ends red), so
+completed groups are not lost with the runner. Existing tracks are never re-added, so
+their `added_at` is preserved.
 
 *Cheap prefetch:* `snapshot_id` is read first (one call); the membership cached in
 `data/playlist_cache.json` is reused when the snapshot is unchanged, and the playlist is
@@ -79,10 +89,17 @@ the drift size in the log. By default it is **report-only**:
 | --- | --- |
 | `REORDER_APPLY=1` | Repair drift with Spotify's reorder-in-place request (`range_start`, `insert_before`, `range_length`, guarded by `snapshot_id`). Items are moved, not re-added. |
 | `REORDER_MAX_MOVES` (default `200`) | If the plan needs more moves than this it is reported, not applied. |
-| `ALLOW_FULL_REPLACE=1` | Explicit, logged last resort: permits the old full PUT-replace (which rewrites `added_at` for every track), including for plans larger than `REORDER_MAX_MOVES`. |
+| `ALLOW_FULL_REPLACE=1` | Explicit, logged last resort: only when a plan needs more than `REORDER_MAX_MOVES` moves, use the old full PUT-replace (which rewrites `added_at` for every track) instead of only reporting. Plans within the cap still use in-place moves. |
 
 When it does apply changes, the backup → verify exact order → auto-restore wrapper still
-runs, and a verify failure sends an alert email.
+runs, and a verify failure sends an alert email. The restore itself is verified by
+re-reading the playlist; if the order still differs from the backup, the critical
+"restore FAILED" alert is sent instead of "restored".
+
+In `original` mode, a playlist track with no release-date cache record or override is
+ordered by its Spotify album (edition) date. The drift check reports how many tracks are
+in that provisional state and logs up to 20 of them, so the original-date order of the
+existing playlist is only as complete as the cache.
 
 ### Release-date model (`kexp/release_dates.py`)
 
@@ -98,7 +115,8 @@ runs, and a verify failure sends an alert email.
   `distinct_version` from the KEXP fields ("(Live", "Live at", "Live on KEXP", acoustic,
   demo, session, remix, cover…) and MusicBrainz disambiguation. A distinct version
   (e.g. a KEXP live session) is dated by *that version's* first release, not collapsed
-  onto the studio original.
+  onto the studio original. When the played MusicBrainz recording is known, ISRC and
+  Spotify dates count for a distinct version only if they identify that same recording.
 * **Cross-verification.** `agreement` is `agree` (all within 1 year), `disagree`,
   `single_source` or `none`. If the chosen date differs from the Spotify album date by more
   than a year, the `reason` (`reissue`, `compilation`, …) is recorded.
@@ -110,7 +128,8 @@ runs, and a verify failure sends an alert email.
   `source`, `candidates`, `logged_at`) and listed in the daily email.
 * **Cache.** Every resolved answer is cached permanently in `data/release_dates.json`
   keyed by Spotify id, so nothing is asked twice. A corrupt cache self-heals to empty. An
-  answer resolved while MusicBrainz was unreachable is marked for retry. MusicBrainz is
+  answer resolved while any MusicBrainz lookup failed (even if another source supplied a
+  date) is marked for retry; a genuine 404 is cached as final. MusicBrainz is
   throttled to 1 request/second with a User-Agent naming this repo, retries politely on
   503/429, and any failure simply falls through to the next source.
 * **Overrides.** `data/release_overrides.json` always wins. Format: an object mapping a
@@ -136,7 +155,8 @@ versus original dates and writes `<out-dir>/release_date_comparison.md` (tracks 
 moves, biggest moves, anomaly classes with counts, and examples including remasters,
 compilations and distinct-version cases). It reads the playlist backup and cache, changes
 nothing on Spotify, and saves the release-date cache only with `--save-cache`. `--offline`
-never contacts MusicBrainz.
+never contacts MusicBrainz and cannot be combined with `--save-cache` (offline fallbacks
+must not be cached as final answers).
 
 ### Ledger (`data/ledger.jsonl`)
 
@@ -170,13 +190,19 @@ weekday; or `RUN_MODE=recover`) and replaces the normal tick.
 * **Feed-silent.** Recovery never appends to `docs/feed.xml` and never writes the daily CSV.
   Adds are recorded in the ledger (`added_via: "recovery"`).
 * **Resumable.** Each completed day is checkpointed as `recover_done_<date>` in
-  `seen.json`; a run that times out or fails continues at the first unfinished day.
+  `seen.json`; a run that times out or fails continues at the first unfinished day. A day
+  with Spotify search errors keeps its successful adds but is not checkpointed, so the
+  next run retries its failed searches. `days_remaining` counts every selected day that
+  was not completed.
 * **Bounded.** At most `RECOVER_MAX_DAYS` (default `30`) show days per run, oldest first,
   so a run fits the job's time limit and Spotify's rate limits. `days_remaining` in the plan
   says how many are left; run again to continue.
 * **Canary.** `RECOVER_CANARY=1` (real runs only) performs exactly **one** insertion,
   re-fetches the playlist and verifies the track landed at the planned position; if not it
-  alerts and aborts the whole run. Do this before the first large real recovery.
+  alerts and aborts the whole run. It only uses a track whose position is *before* an
+  existing item (an append would pass even if Spotify ignored `position`); if no candidate
+  qualifies it inserts nothing and prints `canary cannot verify positional insertion`.
+  Do this before the first large real recovery.
 
 To run it from GitHub: **Actions → "KEXP John Richards Feed & Playlist" → Run workflow**,
 choose `mode = recover`, and fill `recover_from` (and optionally `recover_to`,
@@ -289,7 +315,7 @@ clock — fully offline. A conftest fixture blocks real network access in every 
 | `RELEASE_DATE_SOURCE` | `original` | `original` (earliest credible date; `best` is an alias) or `spotify_album` |
 | `REORDER_APPLY` | `0` | `1` = repair drift with in-place moves |
 | `REORDER_MAX_MOVES` | `200` | Max in-place moves applied per run; larger plans are only reported |
-| `ALLOW_FULL_REPLACE` | `0` | `1` = permit the full PUT-replace last resort |
+| `ALLOW_FULL_REPLACE` | `0` | `1` = full PUT-replace last resort, only for plans over `REORDER_MAX_MOVES` |
 | `PLAYLIST_ITEMS_ENDPOINT` | `auto` | Spotify playlist-items endpoint: `tracks` (deprecated `/playlists/{id}/tracks`), `items` (`/playlists/{id}/items`), or `auto` = start with `/tracks` and, on a 404/410 (endpoint removed), switch to `/items` for the rest of the process and retry once |
 
 **Run mode, sweep and recovery:**
@@ -343,8 +369,11 @@ serialises runs (GitHub keeps at most one pending run per group, replacing an ol
 pending one), the job has a 60-minute timeout, and the playlist cache is kept in the
 Actions cache (restored by prefix, saved under a content-hash key so an unchanged file is
 not re-uploaded every tick). Each run commits any changes to `docs/feed.xml` and `data/` (ledger,
-release-date cache, anomalies, coverage, recovery plan), pulling with rebase and retrying
-the push up to 3 times so a racing run cannot lose state. **Run workflow** (manual
+release-date cache, anomalies, coverage, recovery plan, pending-output journal), pulling
+with rebase and retrying the push up to 3 times so a racing run cannot lose state. The
+commit and artifact steps also run after a failed or timed-out script, so checkpointed
+progress survives; the job still reports the failure, and a manual dry run still stages
+only `data/recovery_plan.json`. **Run workflow** (manual
 dispatch) offers `mode`, `recover_from`, `recover_to`, `recover_max_days`, `canary` and
 `dry_run` (default on). A separate `tests.yml` runs the pytest suite on every push and
 pull request.

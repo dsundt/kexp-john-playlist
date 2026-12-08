@@ -280,13 +280,21 @@ def run_dedupe(client, token, playlist_id, backup_dir, *, now_str, dry_run):
 # Applied via in-place moves (range_start/insert_before/range_length); the old
 # full PUT-replace is only reachable with ALLOW_FULL_REPLACE=1.
 # --------------------------------------------------------------------------- #
+def _has_position_gaps(items):
+    """True if skipped (null) rows make physical positions differ from indices."""
+    return any(it.get("position") not in (None, i) for i, it in enumerate(items))
+
+
 def _restore_via_moves(client, token, backup_uris):
     """Put the playlist back to `backup_uris` using in-place moves.
 
-    Raises if the live playlist is not a permutation of the backup (or on any
-    API error); the caller turns that into the critical alert.
+    Raises if the live playlist is not a permutation of the backup, has skipped
+    (null) rows, or on any API error; the caller turns that into the critical alert.
     """
     snap, actual_items = client.fetch_playlist(token)
+    if _has_position_gaps(actual_items):
+        raise RuntimeError("playlist has skipped (null) rows: logical move indices "
+                           "do not match physical positions; cannot restore by moves")
     actual = [it["uri"] for it in actual_items]
     if sorted(actual) != sorted(backup_uris):
         raise RuntimeError(
@@ -344,8 +352,12 @@ def run_reorder(client, config, token, backup_dir, *, now_str, dry_run, resolver
         return False, (f"[report-only] {drift}; exceeds REORDER_MAX_MOVES={max_moves}, "
                        "not applied (raise REORDER_MAX_MOVES or set ALLOW_FULL_REPLACE=1)"
                        + note)
+    if not full_replace and _has_position_gaps(items):
+        # plan_moves indexes visible rows; Spotify moves by physical position.
+        return False, (f"[report-only] {drift}; playlist has skipped (null) rows, "
+                       "so move positions would be wrong; not applied" + note)
 
-    backup_path = backup_mod.write_backup(backup_dir, snapshot_id, current_uris, now_str=now_str)
+    backup_path =backup_mod.write_backup(backup_dir, snapshot_id, current_uris, now_str=now_str)
     if full_replace:
         print("[reorder] ALLOW_FULL_REPLACE=1: using full replace (last resort)",
               file=sys.stderr)
@@ -474,7 +486,13 @@ def process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
     search_fn = _make_search_fn(session, token)
     res = WindowResult()
 
-    for p in john_trackplays(kx, plays, skip_host_check=opts.skip_host_check):
+    # A failed host lookup drops its play without a definitive answer: count it
+    # as an error so the recovery/sweep checkpoint for this window stays open.
+    failed_before = getattr(kx, "lookup_failures", 0)
+    jplays = john_trackplays(kx, plays, skip_host_check=opts.skip_host_check)
+    res.errors += getattr(kx, "lookup_failures", 0) - failed_before
+
+    for p in jplays:
         artist = (p.get("artist") or "").strip()
         song = clean_title(p.get("song") or "")
 
@@ -640,12 +658,14 @@ def reconcile_pending(state_uris, seen_keys, *, config, now_pt, ledger_path=None
     n = 0
     retained = []
     for c in entries:
-        if c.get("uri") not in present:
+        # `confirmed`: an earlier (recovery) reconcile saw it land, so its owed
+        # outputs are completed even if the track was removed since.
+        if c.get("uri") not in present and not c.get("confirmed"):
             continue
         sinks_d = c.get("sinks") or {}
         if ((sinks_d.get("feed") and not allow_feed)
                 or (sinks_d.get("daily_csv") and not allow_daily_csv)):
-            retained.append(c)
+            retained.append(dict(c, confirmed=True))
         e_now = datetime.fromisoformat(c["now"]) if c.get("now") else now_pt
         day = _parse_ymd(c["day"]) if c.get("day") else e_now.date()
         title = f'{c["display_artist"]} — {c["display_song"]}'

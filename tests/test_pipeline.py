@@ -228,6 +228,58 @@ def test_main_still_fetches_during_active_window(tmp_path, monkeypatch):
     assert playlist_calls, "active-window run must still fetch the playlist"
 
 
+def _late_sweep_env():
+    return {
+        "SPOTIFY_CLIENT_ID": "i", "SPOTIFY_CLIENT_SECRET": "s",
+        "SPOTIFY_REFRESH_TOKEN": "r", "SPOTIFY_PLAYLIST_ID": "pl",
+        "DO_SPOTIFY_ADDS": "0", "DO_EMAIL": "0", "JR_SKIP_HOST_CHECK": "1",
+        "SWEEP_AFTER_HOUR_PT": "11",
+    }
+
+
+def _seed_flags(flags):
+    os.makedirs("data", exist_ok=True)
+    with open("data/seen.json", "w") as f:
+        json.dump({"keys": [], "flags": {"backfill_done_range": True, **flags}}, f)
+
+
+def _token_refreshes(session):
+    return [c for c in session.calls if "accounts.spotify.com/api/token" in c["url"]]
+
+
+def test_due_unfinished_sweep_keeps_spotify_work_pending_after_11(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    _seed_flags({})
+    session = RoutingSession()
+    pipeline.main(session=session, env=_late_sweep_env(),
+                  now=datetime(2026, 7, 23, 11, 5, tzinfo=PT))
+    assert _token_refreshes(session), "due sweep must not take the fast exit"
+
+
+def test_finished_sweep_after_11_takes_fast_exit(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    _seed_flags({"sweep_done_2026-07-23": True})
+    session = RoutingSession()
+    pipeline.main(session=session, env=_late_sweep_env(),
+                  now=datetime(2026, 7, 23, 11, 5, tzinfo=PT))
+    assert session.calls == []
+
+
+def test_weekend_after_11_takes_fast_exit_even_without_sweep_flag(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    _seed_flags({})
+    session = RoutingSession()
+    pipeline.main(session=session, env=_late_sweep_env(),
+                  now=datetime(2026, 7, 25, 11, 5, tzinfo=PT))
+    assert session.calls == []
+
+
+def test_work_pending_without_opts_keeps_old_behaviour():
+    seen = {"flags": {"backfill_done_range": True}}
+    assert pipeline._spotify_work_pending(
+        datetime(2026, 7, 23, 11, 5, tzinfo=PT), seen) is False
+
+
 def test_options_reorder_defaults_and_env():
     o = pipeline.options_from_env({})
     assert (o.reorder_apply, o.allow_full_replace, o.reorder_max_moves) == (False, False, 200)

@@ -401,6 +401,36 @@ def test_canary_passes_at_a_middle_position(world, capsys):
     assert DAYS
 
 
+def test_canary_with_only_an_append_candidate_is_unverifiable(world, capsys):
+    from tests.test_recovery import DAYS, NOW as RNOW, REC, plan
+    world.playlist = [dated("p1", "Pa", "S1", "1980-01-01")]
+    add_song(world, "t0", "Artist A", "Tune A", DAYS[0], 8, 30)    # 1999 -> sorts last
+    run(world, RNOW, RECOVER_CANARY="1", **REC)
+    out = capsys.readouterr().out
+    assert world.playlist_posts() == []
+    assert "canary cannot verify positional insertion" in out
+    assert "canary OK" not in out
+    assert plan()["canary"] == "unverifiable"
+    assert read_seen()["keys"] == []
+    assert not read_seen()["flags"].get(f"recover_done_{DAYS[0]}")
+
+
+def test_canary_skips_append_candidate_and_verifies_a_middle_one(world, capsys):
+    from tests.test_recovery import DAYS, NOW as RNOW, REC, plan
+    from tests.test_sweep import make_play
+    world.playlist = [dated("p1", "Pa", "S1", "1980-01-01")]
+    add_song(world, "t0", "Artist A", "Tune A", DAYS[0], 8, 30)    # 1999 -> end
+    world.plays.append(make_play("t1", "Artist B", "Tune B", DAYS[0], 9, 0))
+    world.catalog.append(dated("spt1", "Artist B", "Tune B", "1970-01-01"))   # -> front
+    run(world, RNOW, RECOVER_CANARY="1", **REC)
+    assert [t["id"] for t in world.playlist] == ["spt1", "p1"]
+    posts = world.playlist_posts()
+    assert len(posts) == 1 and posts[0]["json"]["position"] == 0
+    assert "canary OK" in capsys.readouterr().out
+    assert plan()["canary"] == "ok"
+    assert read_seen()["keys"] == ["jr::t1"]
+
+
 def test_canary_aborts_when_fake_inserts_at_end_instead(world, monkeypatch):
     from kexp import alerting
     from tests.test_recovery import REC, seed_week

@@ -202,6 +202,16 @@ def normalize_if_needed(path, *, max_items=200, title=None, link=None, desc=None
     return False
 
 
+def has_guid(path, guid) -> bool:
+    """True if the feed at `path` already holds an item with this guid."""
+    _pre, items = _read_feed(path)
+    for blk in items:
+        m = _IT_GUID_RE.search(blk)
+        if m and _full_unescape(m.group(1)) == guid:
+            return True
+    return False
+
+
 def append_item(path, title, link, guid, pubdate, *, max_items=200):
     """Append one escaped item, rebuilding the feed (self-heals + trims to max_items)."""
     preamble, items = _read_feed(path)

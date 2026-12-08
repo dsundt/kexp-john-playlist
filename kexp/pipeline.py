@@ -39,6 +39,7 @@ from kexp import alerting
 from kexp import audit as audit_mod
 from kexp import backup as backup_mod
 from kexp import ledger as ledger_mod
+from kexp import pending as pending_mod
 from kexp.fileutil import atomic_write_json
 from kexp import emailer
 from kexp import feed as feed_mod
@@ -62,6 +63,7 @@ DAILY_DIR = "data/daily"
 BACKUP_DIR = "data/backups"
 HEARTBEAT_PATH = "data/heartbeat.json"
 LEDGER_PATH = ledger_mod.LEDGER_PATH
+PENDING_PATH = pending_mod.PENDING_PATH
 RECOVERY_PLAN_PATH = "data/recovery_plan.json"
 ANOMALIES_PATH = release_dates.ANOMALIES_PATH
 
@@ -309,24 +311,39 @@ def run_reorder(client, config, token, backup_dir, *, now_str, dry_run, resolver
         return False, "No items"
 
     # Stable sort: duplicates are kept (removing them is dedupe's job).
-    desired_items = sorted(items, key=lambda it: ordering.sort_key(it, resolver.info_for(it)))
+    infos = {id(it): resolver.info_for(it) for it in items}
+    desired_items = sorted(items, key=lambda it: ordering.sort_key(it, infos[id(it)]))
     current_uris = [it["uri"] for it in items]
     desired_uris = [it["uri"] for it in desired_items]
+
+    # Report (never fix) items ordered only by their Spotify edition date.
+    note = ""
+    if getattr(resolver, "mode", None) == "original":
+        prov = [it for it in items if infos[id(it)].get("source") == "spotify_album"]
+        if prov:
+            for it in prov[:20]:
+                print(f"[reorder] provisional date: {it.get('artist')} — {it.get('name')} "
+                      f"({it.get('album_release_date')})", file=sys.stderr)
+            note = (f"; {len(prov)} item(s) provisionally ordered by Spotify album date "
+                    "(no original-date record)")
+
     if desired_uris == current_uris:
-        return False, "In order"
+        return False, "In order" + note
 
     moves = ordering.plan_moves(current_uris, desired_uris)
     out_of_place = sum(1 for a, b in zip(current_uris, desired_uris) if a != b)
     drift = f"{out_of_place} item(s) out of place, {len(moves)} move(s) needed"
 
     if dry_run:
-        return False, f"[report-only] dry-run; {drift}"
+        return False, f"[report-only] dry-run; {drift}" + note
     if not apply:
-        return False, f"[report-only] {drift}; set REORDER_APPLY=1 to repair"
-    full_replace = bool(allow_full_replace)
+        return False, f"[report-only] {drift}; set REORDER_APPLY=1 to repair" + note
+    # Full replace rewrites added_at: only a last resort when moves exceed the cap.
+    full_replace = bool(allow_full_replace) and len(moves) > max_moves
     if len(moves) > max_moves and not full_replace:
         return False, (f"[report-only] {drift}; exceeds REORDER_MAX_MOVES={max_moves}, "
-                       "not applied (raise REORDER_MAX_MOVES or set ALLOW_FULL_REPLACE=1)")
+                       "not applied (raise REORDER_MAX_MOVES or set ALLOW_FULL_REPLACE=1)"
+                       + note)
 
     backup_path = backup_mod.write_backup(backup_dir, snapshot_id, current_uris, now_str=now_str)
     if full_replace:
@@ -353,6 +370,9 @@ def run_reorder(client, config, token, backup_dir, *, now_str, dry_run, resolver
                 client.reorder(token, current_uris)
             else:
                 _restore_via_moves(client, token, current_uris)
+            _s2, restored = client.fetch_playlist(token)
+            if [it["uri"] for it in restored] != current_uris:
+                raise RuntimeError("restore verify failed: order differs from backup")
         except Exception as restore_err:  # noqa: BLE001
             # CRITICAL: the write failed AND we couldn't put the playlist back. Do
             # NOT claim a restore happened -- the playlist may now be inconsistent.
@@ -368,7 +388,7 @@ def run_reorder(client, config, token, backup_dir, *, now_str, dry_run, resolver
                       f"Restore error: {restore_err}"),
             )
             backup_mod.prune(backup_dir, keep=30)
-            return False, f"Verify failed AND restore FAILED; backup at {backup_path} ({e})"
+            return False, f"Verify failed AND restore FAILED; backup at {backup_path} ({e})" + note
         alerting.send_failure_email(
             config,
             subject=f"{config.mail_subject_prefix} — REORDER VERIFY FAILED (restored)",
@@ -376,11 +396,11 @@ def run_reorder(client, config, token, backup_dir, *, now_str, dry_run, resolver
                   f"restored from backup.\n\n{e}"),
         )
         backup_mod.prune(backup_dir, keep=30)
-        return False, f"Verify failed; restored ({e})"
+        return False, f"Verify failed; restored ({e})" + note
 
     backup_mod.prune(backup_dir, keep=30)
     how = "full replace" if full_replace else f"{len(moves)} move(s)"
-    return True, f"Reordered {out_of_place} out-of-place item(s) via {how} ({drift})"
+    return True, f"Reordered {out_of_place} out-of-place item(s) via {how} ({drift})" + note
 
 
 # --------------------------------------------------------------------------- #
@@ -572,6 +592,56 @@ def _state_item(c):
     return d
 
 
+def reconcile_pending(state_uris, seen_keys, *, config, now_pt, ledger_path=None):
+    """Redo local outputs for journaled inserts that actually landed.
+
+    Entries whose uri is in the live playlist get their ledger row, feed item,
+    daily CSV row and seen key (each idempotently). Entries whose uri is absent
+    never landed: dropped without outputs, so the play stays eligible for retry.
+    Clears the journal; returns the number reconciled.
+    """
+    entries = pending_mod.load(PENDING_PATH)
+    if not entries:
+        return 0
+    ledger_path = ledger_path or ledger_mod.LEDGER_PATH
+    present = set(state_uris)
+    n = 0
+    for c in entries:
+        if c.get("uri") not in present:
+            continue
+        sinks_d = c.get("sinks") or {}
+        e_now = datetime.fromisoformat(c["now"]) if c.get("now") else now_pt
+        day = _parse_ymd(c["day"]) if c.get("day") else e_now.date()
+        title = f'{c["display_artist"]} — {c["display_song"]}'
+        ledger_mod.append(ledger_path, [ledger_mod.entry_from_candidate(c, e_now)])
+        if sinks_d.get("feed") and not feed_mod.has_guid(FEED_PATH, c["id"] or title):
+            feed_mod.append_item(FEED_PATH, title, c["track_url"], c["id"] or title,
+                                 c["first_aired_at"], max_items=config.feed_max_items)
+        if sinks_d.get("daily_csv"):
+            rows = read_daily_rows(day)
+            if not any((r.get("spotify_id") == c["id"]) if c.get("id")
+                       else (r.get("artist") == c["display_artist"]
+                             and r.get("song") == c["display_song"]) for r in rows):
+                daily_log_append(day, c["display_artist"], c["display_song"],
+                                 c["track_url"], c["id"], now_pt=e_now)
+        seen_keys.add(c["seen_key"])
+        n += 1
+    pending_mod.save(PENDING_PATH, [])
+    if n:
+        print(f"[pending] reconciled local outputs for {n} inserted track(s)",
+              file=sys.stderr)
+    return n
+
+
+def _reconcile_pending_and_save(state, config, now_pt):
+    seen = load_seen()
+    keys = set(seen.get("keys", []))
+    if reconcile_pending([it["uri"] for it in state.items], keys,
+                         config=config, now_pt=now_pt) and keys != set(seen["keys"]):
+        seen["keys"] = sorted(keys)
+        save_seen(seen)
+
+
 def commit_adds(session, token, config, state, candidates, seen_keys, *, dry_run,
                 sinks, now_pt, ledger_path=None, resolver=None, skip_post=False):
     """The single place adds happen. Returns the number of candidates added.
@@ -625,12 +695,21 @@ def commit_adds(session, token, config, state, candidates, seen_keys, *, dry_run
             commit_group(no_uri)
             done += len(no_uri)
         for op in ops:
+            group = [by_uri[u].pop(0) for u in op["uris"]]
+            journaled = persist and client is not None
+            if journaled:
+                # Journal BEFORE the POST; if this write fails the POST never happens.
+                pending_mod.add(PENDING_PATH, [
+                    dict(c, sinks={"feed": sinks.feed, "daily_csv": sinks.daily_csv},
+                         day=today_pt.isoformat(), now=now_pt.isoformat())
+                    for c in group])
             if client is not None:
                 snap = client.insert_items(token, op["uris"], op["position"])
                 if state is not None and snap:
                     state.snapshot_id = snap
-            group = [by_uri[u].pop(0) for u in op["uris"]]
             commit_group(group)
+            if journaled:
+                pending_mod.remove_uris(PENDING_PATH, [c["uri"] for c in group])
             done += len(group)
             if state is not None:
                 state.items = ordering.apply_insertions(
@@ -738,6 +817,7 @@ def _sweep_window(kx, session, token, config, state, membership, seen, day, *,
         summary["failures"] += 1
         return
     summary["windows"] += 1
+    summary["search_errors"] = summary.get("search_errors", 0) + res.errors
     try:
         summary["added"] += commit_adds(session, token, config, state, res.candidates,
                                         seen_keys, dry_run=dry_run, sinks=sinks,
@@ -760,7 +840,7 @@ def maybe_sweep(kx, session, token, config, state, membership, *, now_pt, opts,
             return {"ran": False, "reason": "Already swept today"}
 
     summary = {"ran": True, "windows": 0, "failures": 0, "added": 0,
-               "catchup": False, "audit": None}
+               "search_errors": 0, "catchup": False, "audit": None}
     _sweep_window(kx, session, token, config, state, membership, seen, today,
                   opts=opts, now_pt=now_pt, dry_run=dry_run, sinks=LIVE_SINKS,
                   summary=summary)
@@ -769,11 +849,13 @@ def maybe_sweep(kx, session, token, config, state, membership, *, now_pt, opts,
     if now_pt.weekday() == 0 or (force and opts.sweep_catchup_force):
         summary["catchup"] = True
         before = summary["failures"]
+        before_errors = summary["search_errors"]
         for d in _iter_weekdays(today - timedelta(days=7), today - timedelta(days=1)):
             _sweep_window(kx, session, token, config, state, membership, seen, d,
                           opts=opts, now_pt=now_pt, dry_run=dry_run,
                           sinks=CATCHUP_SINKS, summary=summary)
-        if not dry_run and summary["failures"] == before:
+        if (not dry_run and summary["failures"] == before
+                and summary["search_errors"] == before_errors):
             seen.setdefault("flags", {})[catchup_flag] = True
             save_seen(seen)
 
@@ -781,7 +863,11 @@ def maybe_sweep(kx, session, token, config, state, membership, *, now_pt, opts,
         kx, config, previous_weekday(today), set(seen.get("keys", [])),
         skip_host_check=opts.skip_host_check)
 
-    if not dry_run and summary["failures"] == 0:
+    # A forced (early) sweep cannot see later plays: only mark the day done
+    # when the scheduled gate has also been reached.
+    gate_passed, _why = _gate_ok(now_pt, opts.sweep_hour, opts.sweep_min)
+    if (not dry_run and gate_passed and summary["failures"] == 0
+            and summary["search_errors"] == 0):
         seen.setdefault("flags", {})[flag] = True
         save_seen(seen)
     return summary
@@ -803,7 +889,6 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
                 if not flags.get(f"recover_done_{d.isoformat()}")]
     max_days = max(0, opts.recover_max_days)
     days = todo_all[:max_days]
-    remaining = len(todo_all) - len(days)
 
     sinks = RECOVERY_DRY_SINKS if dry_run else RECOVERY_SINKS
     canary = opts.recover_canary and not dry_run
@@ -847,11 +932,11 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
         return {"generated_at": now_pt.isoformat(), "dry_run": dry_run,
                 "from": from_d.isoformat(), "to": to_d.isoformat(),
                 "max_days": opts.recover_max_days, "days_processed": processed,
-                "days_remaining": remaining, "counts": counts,
+                "days_remaining": len(todo_all) - len(processed), "counts": counts,
                 "per_month": dict(sorted(per_month.items())), "songs": songs}
 
     failure = None
-    canary_done = False
+    canary_result = None
     for d in days:
         start_pt, end_pt = show_window(d)
         try:
@@ -868,17 +953,24 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
         counts["search_errors"] += res.errors
 
         cands = res.candidates
-        if canary and cands:
-            cands = cands[:1]
         if dry_run:
             record(cands)
             processed.append(d.isoformat())
             continue
 
         if canary and cands:
-            c = cands[0]
-            _resolve_candidate(resolver, c)
-            p = _plan_for(state, resolver, [c])[0]["position"]
+            # Verify a NON-append position: appending would pass even if
+            # Spotify ignored `position`.
+            picked = None
+            for cand in cands:
+                _resolve_candidate(resolver, cand)
+                pos = _plan_for(state, resolver, [cand])[0]["position"]
+                if pos < len(state.items):
+                    picked = (cand, pos)
+                    break
+            if picked is None:
+                continue   # nothing insertable here; day stays open
+            c, p = picked
             old = [it["uri"] for it in state.items]
             expected = old[:p] + [c["uri"]] + old[p:]
             sp_client = SpotifyClient(session, config)
@@ -898,13 +990,13 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
                 except Exception as alert_err:  # noqa: BLE001
                     print(f"[alert] canary email failed: {alert_err}", file=sys.stderr)
                 raise RuntimeError(msg)
-            commit_adds(session, token, config, state, cands, seen_keys,
+            commit_adds(session, token, config, state, [c], seen_keys,
                         dry_run=False, sinks=sinks, now_pt=now_pt, skip_post=True)
-            record(cands)
+            record([c])
             seen["keys"] = sorted(seen_keys)
             save_seen(seen)
             print("canary OK")
-            canary_done = True
+            canary_result = "ok"
             break
 
         try:
@@ -917,16 +1009,25 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
             raise
         record(cands)
         seen["keys"] = sorted(seen_keys)
+        if res.errors > 0:
+            # Search errors: keep progress, but the day stays open for a rerun.
+            save_seen(seen)
+            continue
         flags[f"recover_done_{d.isoformat()}"] = True
         save_seen(seen)
         processed.append(d.isoformat())
 
-    if canary_done:
-        remaining = len(todo_all) - len(processed)
     plan = build_plan()
+    if canary:
+        if canary_result is None and failure is None:
+            print("canary cannot verify positional insertion: no recovery candidate "
+                  "is planned before an existing item; nothing was inserted")
+            canary_result = "unverifiable"
+        if canary_result is not None:
+            plan["canary"] = canary_result
     _write_recovery_plan(plan)
     print(f"[recovery] {'DRY RUN ' if dry_run else ''}{from_d}..{to_d}: "
-          f"days={len(processed)} remaining={remaining} counts={counts}")
+          f"days={len(processed)} remaining={plan['days_remaining']} counts={counts}")
     for month, n in plan["per_month"].items():
         print(f"[recovery]   {month}: {n} new song(s)")
     if failure is not None:
@@ -1014,7 +1115,7 @@ def _gate_ok(now_pt, hour, minute):
     return True, ""
 
 
-def _spotify_work_pending(now_pt, seen) -> bool:
+def _spotify_work_pending(now_pt, seen, opts=None) -> bool:
     """True when this tick may consume the Spotify playlist pre-fetch.
 
     ``main`` pre-fetches the whole playlist (snapshot_id + every paged track,
@@ -1025,13 +1126,24 @@ def _spotify_work_pending(now_pt, seen) -> bool:
     Running the pre-fetch every 10 minutes, 24/7, otherwise makes thousands of
     Spotify calls a day with nothing to show for it and trips Spotify's rate
     limiter (HTTP 429). Skip Spotify work entirely when nothing here can use it
-    -- but never while the one-time backfill is still incomplete.
+    -- but never while the one-time backfill is still incomplete, and (when
+    ``opts`` is given) never while the post-show sweep is due and unfinished:
+    weekday, past the sweep gate, and no ``sweep_done_<date>`` flag. That keeps
+    the sweep running (and retrying after a late failure) even when
+    SWEEP_AFTER_HOUR_PT is 11 or later.
     """
-    if seen.get("flags", {}).get("backfill_done_range") is not True:
+    flags = seen.get("flags", {})
+    if flags.get("backfill_done_range") is not True:
         return True
     if now_pt.weekday() >= 5:
         return False
-    return 7 <= now_pt.hour < 11
+    if 7 <= now_pt.hour < 11:
+        return True
+    if opts is not None:
+        ok, _why = _gate_ok(now_pt, opts.sweep_hour, opts.sweep_min)
+        if ok and not flags.get(f"sweep_done_{now_pt.date().isoformat()}"):
+            return True
+    return False
 
 
 def maybe_reorder(client, config, token, seen, *, now_pt, now_str, opts, dry_run,
@@ -1123,6 +1235,8 @@ def main(session=None, env=None, now=None):
             snap, pl_items = sp.fetch_playlist(token)
             state = PlaylistState(snap, pl_items)
             state.resolver = resolver
+            if not dry_run:
+                _reconcile_pending_and_save(state, config, now_pt)
             plan = run_recovery(kx, session, token, config, load_seen(), state,
                                 build_membership(state.items), opts=opts,
                                 now_pt=now_pt, dry_run=dry_run)
@@ -1144,7 +1258,7 @@ def main(session=None, env=None, now=None):
 
         seen = load_seen()
         force_sweep = opts.run_mode == "sweep"
-        if not force_sweep and not _spotify_work_pending(now_pt, seen):
+        if not force_sweep and not _spotify_work_pending(now_pt, seen, opts):
             print(f"No Spotify work this tick ({now_pt.isoformat()}); "
                   "skipping token refresh and playlist fetch.")
             alerting.write_heartbeat(HEARTBEAT_PATH, now_str=now_pt.isoformat(),
@@ -1159,6 +1273,8 @@ def main(session=None, env=None, now=None):
         _snap, pl_items = sp.fetch_playlist_cached(token)
         state = PlaylistState(_snap, pl_items)
         state.resolver = resolver
+        if not dry_run:
+            _reconcile_pending_and_save(state, config, now_pt)
         membership = build_membership(state.items)
         near_report = classify(pl_items).report
 

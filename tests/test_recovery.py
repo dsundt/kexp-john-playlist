@@ -158,8 +158,46 @@ def test_interruption_mid_range_then_rerun_resumes_without_readding(world):
     assert all(read_seen()["flags"].get(f"recover_done_{d}") for d in DAYS)
 
 
+def test_failure_mid_run_reports_days_remaining_for_unprocessed_days(world):
+    seed_week(world)
+    day3 = at(DAYS[2], 7).isoformat()
+    world.kexp_fail = lambda after: after == day3
+    with pytest.raises(Exception):
+        run(world, NOW, **REC)
+    p = plan()
+    assert p["days_processed"] == DAYS[:2]
+    assert p["days_remaining"] == 3
+
+
+def test_search_error_day_is_not_checkpointed_and_rerun_adds_only_the_missing_song(world):
+    one_day = {"RECOVER_FROM": DAYS[0], "RECOVER_TO": DAYS[0]}
+    add_song(world, "tA", "Good Artist", "Good Tune", DAYS[0], 8, 30)
+    add_song(world, "tB", "Bad Artist", "Bad Tune", DAYS[0], 9, 0)
+    world.search_fail_artists = {"Bad Artist"}
+
+    run(world, NOW, **one_day)
+    assert [t["id"] for t in world.playlist] == ["sptA"]       # progress kept
+    seen = read_seen()
+    assert "jr::tA" in seen["keys"] and "jr::tB" not in seen["keys"]
+    assert not seen["flags"].get(f"recover_done_{DAYS[0]}")
+    p = plan()
+    assert p["days_processed"] == [] and p["days_remaining"] == 1
+
+    world.search_fail_artists = set()
+    world.calls.clear()
+    run(world, NOW, **one_day)
+    assert [c["json"]["uris"] for c in world.playlist_posts()] == [["spotify:track:sptB"]]
+    assert sorted(t["id"] for t in world.playlist) == ["sptA", "sptB"]
+    assert read_seen()["flags"][f"recover_done_{DAYS[0]}"] is True
+    assert plan()["days_remaining"] == 0
+
+
 def test_canary_success_adds_exactly_one_and_verifies(world, capsys):
     seed_week(world)
+    # A later-dated item so the candidate lands before it (not an append).
+    late = make_track("late", "Late Artist", "Late Tune")
+    late["album"] = {"release_date": "2015-01-01", "release_date_precision": "day"}
+    world.playlist = [late]
     run(world, NOW, RECOVER_CANARY="1", **REC)
 
     posts = world.playlist_posts()
@@ -169,8 +207,9 @@ def test_canary_success_adds_exactly_one_and_verifies(world, capsys):
                      if c["method"] == "get" and c["url"].endswith("/tracks")]
     assert len(playlist_gets) == 2                   # prefetch + canary re-fetch
     assert "canary OK" in capsys.readouterr().out
+    assert plan()["canary"] == "ok"
     assert day_starts(world) == DAYS[:1]             # stopped after the canary
-    assert len(world.playlist) == 1
+    assert [t["id"] for t in world.playlist] == ["spt0", "late"]
     assert [e["spotify_id"] for e in ledger_mod.read("data/ledger.jsonl")] == ["spt0"]
     assert read_seen()["keys"] == ["jr::t0"]
     assert not os.path.exists("docs/feed.xml")

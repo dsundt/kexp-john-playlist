@@ -280,6 +280,49 @@ def test_search_error_not_marked_seen_and_retried_by_sweep(world):
     assert "jr::t1" in read_seen()["keys"]
 
 
+def test_forced_early_sweep_does_not_mark_scheduled_sweep_done(world):
+    add_song(world, "t1", "Band A", "Early Song", THU, 7, 30)
+    run(world, at(THU, 8, 0), RUN_MODE="sweep")
+    assert f"sweep_done_{THU}" not in read_seen()["flags"]
+
+    add_song(world, "t2", "Band B", "Missed Song", THU, 9, 30)   # after the forced sweep
+    run(world, at(THU, 10, 6))                       # live window 09:36+ misses it
+    titles = [e["song"] for e in ledger_mod.read("data/ledger.jsonl")]
+    assert "Missed Song" in titles
+    assert read_seen()["flags"][f"sweep_done_{THU}"] is True
+
+
+def test_search_error_during_sweep_keeps_sweep_open_until_retry_succeeds(world):
+    add_song(world, "t1", "Bad Artist", "Flaky Song", THU, 8, 50)
+    world.search_fail_artists = {"Bad Artist"}
+    run(world, at(THU, 10, 6))                       # sweep sees a Spotify 500
+    assert f"sweep_done_{THU}" not in read_seen()["flags"]
+    assert read_seen()["keys"] == []
+    assert world.playlist == []
+
+    world.search_fail_artists = set()
+    run(world, at(THU, 10, 16))                      # next tick re-sweeps
+    assert [e["song"] for e in ledger_mod.read("data/ledger.jsonl")] == ["Flaky Song"]
+    assert read_seen()["flags"][f"sweep_done_{THU}"] is True
+    assert len(world.playlist) == 1
+
+
+def test_search_error_during_catchup_leaves_catchup_flag_unset(world):
+    mon = "2026-07-27"
+    add_song(world, "t1", "Bad Artist", "Flaky Song", "2026-07-22", 8, 30)
+    world.search_fail_artists = {"Bad Artist"}
+    run(world, at(mon, 10, 6))
+    flags = read_seen()["flags"]
+    assert f"catchup_done_{mon}" not in flags
+    assert f"sweep_done_{mon}" not in flags
+
+    world.search_fail_artists = set()
+    run(world, at(mon, 10, 16))
+    flags = read_seen()["flags"]
+    assert flags[f"catchup_done_{mon}"] is True and flags[f"sweep_done_{mon}"] is True
+    assert [e["song"] for e in ledger_mod.read("data/ledger.jsonl")] == ["Flaky Song"]
+
+
 def test_not_found_is_marked_seen(world):
     add_song(world, "t1", "Nobody", "Missing Song", THU, 8, 0, in_catalog=False)
     run(world, at(THU, 10, 6))

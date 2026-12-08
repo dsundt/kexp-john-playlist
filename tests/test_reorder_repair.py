@@ -251,11 +251,23 @@ def test_restore_move_raises_sends_critical_alert(tmp_path, alerts):
 def test_allow_full_replace_uses_old_replace_and_logs(tmp_path, capsys):
     pl = FakePlaylist(_drifted())
     want = _desired(pl.items)
-    changed, reason = _run(pl, tmp_path, apply=True, allow_full_replace=True)
+    changed, reason = _run(pl, tmp_path, apply=True, allow_full_replace=True, max_moves=0)
     assert changed is True, reason
     assert _uris(pl) == want
     assert pl.calls == [("PUT", {"uris": want})]
     assert "[reorder] ALLOW_FULL_REPLACE=1: using full replace (last resort)" in capsys.readouterr().err
+
+
+def test_allow_full_replace_within_max_moves_still_uses_moves(tmp_path, capsys):
+    pl = FakePlaylist(_drifted())
+    want = _desired(pl.items)
+    changed, reason = _run(pl, tmp_path, apply=True, allow_full_replace=True)
+    assert changed is True, reason
+    assert _uris(pl) == want
+    assert pl.calls
+    for verb, body in pl.calls:
+        assert "uris" not in body
+    assert "full replace" not in capsys.readouterr().err
 
 
 def test_full_replace_requires_apply(tmp_path):
@@ -273,7 +285,7 @@ def test_full_replace_verify_failure_restores_via_reorder(tmp_path, alerts):
         raise PlaylistVerifyError("post-replace verify failed")
 
     pl.replace_with_verify = bad_replace
-    changed, reason = _run(pl, tmp_path, apply=True, allow_full_replace=True)
+    changed, reason = _run(pl, tmp_path, apply=True, allow_full_replace=True, max_moves=0)
     assert changed is False and "restored" in reason.lower()
     assert pl.reorder_calls == 1 and _uris(pl) == original
     assert len(alerts) == 1
@@ -291,7 +303,96 @@ def test_full_replace_restore_failure_is_critical(tmp_path, alerts):
 
     pl.replace_with_verify = bad_replace
     pl.reorder = bad_reorder
-    changed, reason = _run(pl, tmp_path, apply=True, allow_full_replace=True)
+    changed, reason = _run(pl, tmp_path, apply=True, allow_full_replace=True, max_moves=0)
     assert changed is False and "FAILED" in reason and pl.reorder_calls == 1
     assert len(alerts) == 1 and "RESTORE FAILED" in alerts[0][0]
     assert "playlist-20260723T104000.json" in alerts[0][1]
+
+
+# --- restore must itself be verified ------------------------------------- #
+def test_moves_restore_acked_but_wrong_order_is_critical(tmp_path, alerts):
+    pl = FakePlaylist(_reversed(), move_raises_at=1)    # forward write fails midway
+    real_move = pl.move_items
+    state = {"restoring": False}
+
+    def silent_move(token, rs, ib, rl, snap):
+        if state["restoring"]:                 # acknowledged, but does nothing
+            pl.n_moves += 1
+            pl.snap += 1
+            return f"S{pl.snap}"
+        return real_move(token, rs, ib, rl, snap)
+
+    real_fetch = pl.fetch_playlist
+
+    def fetch(token):
+        if pl.n_moves >= 2:                    # restore phase begins after the failure
+            state["restoring"] = True
+        return real_fetch(token)
+
+    pl.move_items = silent_move
+    pl.fetch_playlist = fetch
+    changed, reason = _run(pl, tmp_path, apply=True)
+    assert changed is False and "restore FAILED" in reason
+    assert "restored" not in reason.lower().replace("restore failed", "")
+    assert len(alerts) == 1 and "RESTORE FAILED" in alerts[0][0]
+    assert "order differs from backup" in alerts[0][1]
+
+
+def test_full_replace_restore_acked_but_wrong_order_is_critical(tmp_path, alerts):
+    pl = FakePlaylist(_drifted())
+
+    def bad_replace(token, ordered_uris, expected_set):
+        raise PlaylistVerifyError("post-replace verify failed")
+
+    def silent_reorder(token, ordered_uris):   # acknowledged, order left wrong
+        pl.reorder_calls += 1
+        pl.items = list(reversed(pl.items))
+
+    pl.replace_with_verify = bad_replace
+    pl.reorder = silent_reorder
+    changed, reason = _run(pl, tmp_path, apply=True, allow_full_replace=True, max_moves=0)
+    assert changed is False and "restore FAILED" in reason
+    assert len(alerts) == 1 and "RESTORE FAILED" in alerts[0][0]
+    assert "order differs from backup" in alerts[0][1]
+
+
+# --- provisional (edition-dated) reporting -------------------------------- #
+class _OrigResolver(_Resolver):
+    mode = "original"
+
+
+def _run_orig(pl, tmp_path, **kw):
+    kw.setdefault("dry_run", False)
+    return run_reorder(pl, _cfg(), "tok", str(tmp_path / "backups"),
+                       now_str="20260723T104000", resolver=_OrigResolver(), **kw)
+
+
+_PROV = "2 item(s) provisionally ordered by Spotify album date (no original-date record)"
+
+
+def test_provisional_reported_when_in_order(tmp_path, capsys):
+    pl = FakePlaylist([_item("a", 1990, artist="AA", name="one"), _item("b", 2000)])
+    changed, reason = _run_orig(pl, tmp_path, apply=True)
+    assert changed is False and reason == "In order; " + _PROV
+    err = capsys.readouterr().err
+    assert "[reorder] provisional date: AA — one (1990)" in err
+
+
+def test_provisional_appended_to_report_and_applied_reasons(tmp_path):
+    pl = FakePlaylist([_item("b", 2000), _item("a", 1990)])
+    _c, reason = _run_orig(pl, tmp_path, apply=False)
+    assert reason.endswith("; " + _PROV)
+    changed, reason = _run_orig(pl, tmp_path, apply=True)
+    assert changed is True and reason.endswith("; " + _PROV)
+
+
+def test_provisional_prints_at_most_20(tmp_path, capsys):
+    pl = FakePlaylist([_item(f"u{i:02d}", 1950 + i) for i in range(25)])
+    _c, reason = _run_orig(pl, tmp_path, apply=True)
+    assert "25 item(s) provisionally" in reason
+    assert capsys.readouterr().err.count("[reorder] provisional date:") == 20
+
+
+def test_no_provisional_note_outside_original_mode(tmp_path):
+    pl = FakePlaylist([_item("a", 1990), _item("b", 2000)])
+    assert _run(pl, tmp_path, apply=True) == (False, "In order")

@@ -185,7 +185,7 @@ class SpotifyClient:
         items = []
         headers = {"Authorization": f"Bearer {token}"}
 
-        limit = 100
+        limit = 50
         offset = 0
         position = 0
         while True:
@@ -194,9 +194,10 @@ class SpotifyClient:
                 headers=headers, params={"limit": limit, "offset": offset}, timeout=30,
             )
             data = r.json()
-            for it in (data.get("items") or []):
-                tr = it.get("track") or {}
-                if not tr:
+            rows = data.get("items") or []
+            for it in rows:
+                tr = it.get("item") or it.get("track") if isinstance(it, dict) else None
+                if not isinstance(tr, dict) or not tr:
                     position += 1
                     continue
                 album = tr.get("album") or {}
@@ -214,8 +215,8 @@ class SpotifyClient:
                     "position": position,
                 })
                 position += 1
-            if data.get("next"):
-                offset += limit
+            if data.get("next") and rows:
+                offset += len(rows)
             else:
                 break
         return items

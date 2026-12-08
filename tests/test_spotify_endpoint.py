@@ -81,3 +81,44 @@ def test_non_404_errors_do_not_switch(fake_session, status):
         _client(fake_session).insert_items("tok", ["u"], 0)
     assert all(c["url"].endswith("/tracks") for c in fake_session.calls)
     assert spotify_client._endpoint_state["resolved"] is None
+
+
+# ------------------------------------------------------------ _page_items parsing
+
+def _trk(i):
+    return {"uri": f"spotify:track:{i}", "id": str(i), "name": f"S{i}",
+            "artists": [{"name": "X"}], "album": {"release_date": "2020"},
+            "external_ids": {"isrc": f"I{i}"}}
+
+
+def test_page_items_reads_item_key_and_requests_limit_50(fake_session):
+    fake_session.queue("get", FakeResponse(200, {"items": [{"item": _trk(1)}, {"item": _trk(2)}],
+                                                 "next": None}))
+    items = _client(fake_session)._page_items("tok")
+    assert [(i["id"], i["position"]) for i in items] == [("1", 0), ("2", 1)]
+    assert items[0]["isrc"] == "I1" and items[0]["album_release_date"] == "2020"
+    assert fake_session.calls[0]["params"] == {"limit": 50, "offset": 0}
+
+
+def test_page_items_mixed_track_and_item_and_bad_rows_advance_position(fake_session):
+    fake_session.queue("get", FakeResponse(200, {"items": [
+        {"track": _trk(1)}, None, {"item": None}, "junk", {"item": "x"},
+        {"item": _trk(2)}, {"track": None, "item": None}, {"track": _trk(3)}], "next": None}))
+    items = _client(fake_session)._page_items("tok")
+    assert [(i["id"], i["position"]) for i in items] == [("1", 0), ("2", 5), ("3", 7)]
+
+
+def test_page_items_short_page_with_next_uses_returned_row_count_as_offset(fake_session):
+    fake_session.queue(
+        "get",
+        FakeResponse(200, {"items": [{"item": _trk(i)} for i in range(30)], "next": "more"}),
+        FakeResponse(200, {"items": [{"item": _trk(i)} for i in range(30, 45)], "next": None}))
+    items = _client(fake_session)._page_items("tok")
+    assert [c["params"]["offset"] for c in fake_session.calls] == [0, 30]
+    assert [i["position"] for i in items] == list(range(45))
+
+
+def test_page_items_empty_page_with_next_does_not_loop(fake_session):
+    fake_session.queue("get", FakeResponse(200, {"items": [], "next": "more"}))
+    assert _client(fake_session)._page_items("tok") == []
+    assert len(fake_session.calls) == 1

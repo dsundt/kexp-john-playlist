@@ -460,7 +460,7 @@ class ReleaseDateResolver:
         first_aired_at = first_aired_at or kexp.get("first_aired_at")
         self._err = False
         rec = self._compute(item, kexp, first_aired_at)
-        if self._err and not _is_mb(rec["source"]):
+        if self._err:
             rec["retry"] = True
         if sid:
             if self.cache["tracks"].get(sid) != rec:
@@ -493,6 +493,11 @@ class ReleaseDateResolver:
 
         cands = []
         rg_distinct = False
+        # identity can be checked only when the played recording is confirmed
+        played_id = kexp.get("recording_id")
+        confirmed = (distinct and bool(played_id) and isinstance(rec_body, dict)
+                     and bool(ordering.date_info(rec_body.get("first-release-date"),
+                                               source="mb_recording")["date"]))
         # mb_recording: it IS the played recording
         if isinstance(rec_body, dict):
             info = ordering.date_info(rec_body.get("first-release-date"), source="mb_recording")
@@ -524,9 +529,13 @@ class ReleaseDateResolver:
             if not info["date"]:
                 continue
             rkind, _ = classify_version(mb_recording=r)
-            ok = rkind == kind
-            cands.append(_cand(info, "mb_isrc", ok, None if ok else "distinct_version",
-                               mbid=r.get("id")))
+            if confirmed:
+                ok = r.get("id") == played_id
+                why = None if ok else "different_recording"
+            else:
+                ok = rkind == kind
+                why = None if ok else "distinct_version"
+            cands.append(_cand(info, "mb_isrc", ok, why, mbid=r.get("id")))
         # kexp
         info = ordering.date_info(kexp.get("release_date"), source="kexp")
         if info["date"]:
@@ -541,8 +550,13 @@ class ReleaseDateResolver:
                                       spotify_album=item.get("album_name"))
         sp = self.spotify_info(item)
         if sp["date"]:
-            ok = sp_kind == kind
-            cands.append(_cand(sp, "spotify_album", ok, None if ok else "distinct_version"))
+            if confirmed:
+                ok = any(isinstance(r, dict) and r.get("id") == played_id for r in isrc_recs)
+                why = None if ok else "different_recording"
+            else:
+                ok = sp_kind == kind
+                why = None if ok else "distinct_version"
+            cands.append(_cand(sp, "spotify_album", ok, why))
 
         # artist-debut guard, only when credible candidates disagree by > 1 year
         def credible():

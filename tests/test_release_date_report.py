@@ -178,6 +178,16 @@ def test_save_cache_only_when_asked(tmp_path):
     assert data["tracks"]["sp1"]["date"] == "1971-11-08"
 
 
+def test_offline_with_save_cache_is_rejected_and_writes_nothing(tmp_path):
+    make_inputs(tmp_path)
+    with pytest.raises(SystemExit) as e:
+        rep.main(argv(tmp_path, "--offline", "--save-cache"), env={},
+                 mb_session=ExplodingSession())
+    assert e.value.code == 2
+    assert not (tmp_path / "rd_cache.json").exists()
+    assert not (tmp_path / "out").exists()
+
+
 def test_at_least_five_distinct_versions_in_examples(tmp_path):
     items = {}
     ledger = {}

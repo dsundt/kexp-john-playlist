@@ -505,11 +505,13 @@ def test_artist_lookup_only_on_disagreement_and_cached(tmp_path):
 
 def test_artist_lookup_outage_is_not_cached(tmp_path):
     r, s = resolver(tmp_path, {"/recording/rec": rec_body("1950"),
+                               "/isrc/ISRC1": {"recordings": [rec_body("2004", id="i1")]},
                                "/release-group": [FakeResponse(503)]})
     info = r.resolve(ITEM, KEXP, AIRED)
+    assert "/release-group" in s.paths()  # the artist lookup really ran and failed
     assert r.cache["artists"] == {}
     assert info["date"] == "1950"
-    assert "retry" not in r.cache["tracks"]["sp1"]  # chosen source is MB
+    assert r.cache["tracks"]["sp1"]["retry"] is True  # an MB lookup failed: re-check later
 
 
 def test_agreement_values(tmp_path):
@@ -815,3 +817,84 @@ def test_first_aired_at_taken_from_kexp_dict(tmp_path):
     info = r.resolve({"id": "q", "name": "S (Demo)"},
                      {"song": "S (Demo)", "first_aired_at": "2026-02-02T08:00:00-08:00"})
     assert info["date"] == "2026-02-02" and info["source"] == "kexp_first_air"
+
+
+# ------------------------------------------- retry on any failed MB source
+
+RG2008 = {"first-release-date": "2008", "title": "Album", "secondary-types": []}
+
+
+def test_recording_outage_with_release_group_winner_is_retried_not_final(tmp_path):
+    kexp = {k: v for k, v in KEXP.items() if k != "release_date"}
+    r, _ = resolver(tmp_path, {"/recording/rec": [FakeResponse(503)],
+                               "/release-group/rg": RG2008})
+    info = r.resolve(ITEM, kexp, AIRED)
+    assert info["source"] == "mb_release_group" and info["date"] == "2008"
+    assert r.cache["tracks"]["sp1"]["retry"] is True
+    r.save()
+    # a fresh resolver over the same cache re-queries the recording
+    r2, s2 = resolver(tmp_path, {"/recording/rec": rec_body("1970"),
+                                 "/release-group/rg": RG2008})
+    info2 = r2.resolve(ITEM, kexp, AIRED)
+    assert "/recording/rec" in s2.paths()
+    assert info2["date"] == "1970" and info2["source"] == "mb_recording"
+    assert "retry" not in r2.cache["tracks"]["sp1"]
+
+
+def test_recording_404_with_release_group_caches_without_retry(tmp_path):
+    kexp = {k: v for k, v in KEXP.items() if k != "release_date"}
+    r, _ = resolver(tmp_path, {"/release-group/rg": RG2008})
+    info = r.resolve(ITEM, kexp, AIRED)
+    assert info["source"] == "mb_release_group"
+    assert "retry" not in r.cache["tracks"]["sp1"]
+
+
+# ------------------------------------------- distinct-version identity
+
+LIVE_KEXP = dict(KEXP, song="Song (Live on KEXP)", release_date="2020-01-01")
+LIVE_ITEM = dict(ITEM, name="Song (Live)", album_release_date="2005-01-01")
+LIVE_AIRED = "2020-03-03T09:00:00-08:00"
+
+
+def _cands(r):
+    by = {}
+    for c in r.cache["tracks"]["sp1"]["candidates"]:
+        by.setdefault(c["source"], c)
+    return by
+
+
+def test_distinct_play_ignores_other_distinct_recording_and_spotify_match(tmp_path):
+    r, _ = resolver(tmp_path, {
+        "/recording/rec": rec_body("2020", title="Song (Live on KEXP)", id="rec"),
+        "/isrc/ISRC1": {"recordings": [rec_body("2005", id="other", title="Song (Live)")]},
+    })
+    info = r.resolve(LIVE_ITEM, LIVE_KEXP, LIVE_AIRED)
+    assert info["version"] == "distinct_version"
+    assert info["date"] == "2020" and info["source"] == "mb_recording"
+    by = _cands(r)
+    assert by["mb_isrc"]["credible"] is False and by["mb_isrc"]["why"] == "different_recording"
+    assert by["spotify_album"]["credible"] is False
+    assert by["spotify_album"]["why"] == "different_recording"
+
+
+def test_distinct_play_spotify_credible_when_isrc_maps_to_played_recording(tmp_path):
+    r, _ = resolver(tmp_path, {
+        "/recording/rec": rec_body("2020", title="Song (Live on KEXP)", id="rec"),
+        "/isrc/ISRC1": {"recordings": [rec_body("2020-02-02", id="rec",
+                                                title="Song (Live on KEXP)")]},
+    })
+    r.resolve(dict(LIVE_ITEM, album_release_date="2020-06-06"), LIVE_KEXP, LIVE_AIRED)
+    by = _cands(r)
+    assert by["spotify_album"]["credible"] is True
+    assert by["mb_isrc"]["credible"] is True
+
+
+def test_distinct_play_without_recording_id_keeps_old_behaviour(tmp_path):
+    kexp = {k: v for k, v in LIVE_KEXP.items() if k != "recording_id"}
+    r, _ = resolver(tmp_path, {
+        "/isrc/ISRC1": {"recordings": [rec_body("2005", id="other", title="Song (Live)")]},
+    })
+    info = r.resolve(LIVE_ITEM, kexp, LIVE_AIRED)
+    by = _cands(r)
+    assert by["mb_isrc"]["credible"] is True and by["spotify_album"]["credible"] is True
+    assert info["date"].startswith("2005")

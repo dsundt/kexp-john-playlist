@@ -368,6 +368,9 @@ def main(argv=None, env=None, mb_session=None, client_factory=None):
     p.add_argument("--offline", action="store_true", help="never contact MusicBrainz")
     p.add_argument("--save-cache", action="store_true")
     args = p.parse_args(argv)
+    if args.offline and args.save_cache:
+        p.error("--save-cache cannot be combined with --offline "
+                "(offline results are fallbacks, not resolutions)")
     arg_text = " ".join(argv if argv is not None else sys.argv[1:])
 
     try:

@@ -46,3 +46,13 @@ def _no_network(monkeypatch):
 @pytest.fixture
 def fake_session():
     return FakeSession()
+
+
+@pytest.fixture(autouse=True)
+def _reset_playlist_endpoint(monkeypatch):
+    """Keep the process-wide /tracks -> /items fallback from leaking across tests."""
+    from kexp import spotify_client
+    monkeypatch.delenv("PLAYLIST_ITEMS_ENDPOINT", raising=False)
+    spotify_client._reset_endpoint_state()
+    yield
+    spotify_client._reset_endpoint_state()

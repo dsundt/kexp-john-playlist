@@ -12,6 +12,8 @@ resulting URI set before returning success — callers must back up first and re
 from that backup if `PlaylistVerifyError` is raised.
 """
 import json
+import os
+import re
 import sys
 import time
 
@@ -22,8 +24,35 @@ from kexp.http import request_json
 
 TOKEN_URL = "https://accounts.spotify.com/api/token"
 PLAYLIST_ITEMS_TPL = "https://api.spotify.com/v1/playlists/{playlist_id}/tracks"
+PLAYLIST_ITEMS_NEW_TPL = "https://api.spotify.com/v1/playlists/{playlist_id}/items"
 PLAYLIST_OBJECT_TPL = "https://api.spotify.com/v1/playlists/{playlist_id}"
 PLAYLIST_CACHE_PATH = "data/playlist_cache.json"
+
+# Process-wide endpoint choice for playlist-item calls. None = undecided (use
+# /tracks); "items" once Spotify has been seen to remove /tracks.
+_endpoint_state = {"resolved": None}
+_REMOVED_BODY_RE = re.compile(
+    r"(endpoint|resource|api).{0,60}(removed|deprecated|no longer)"
+    r"|no longer (available|supported)", re.I | re.S)
+
+
+def _reset_endpoint_state():
+    """Forget a runtime fallback to /items (used by tests)."""
+    _endpoint_state["resolved"] = None
+
+
+def _endpoint_mode() -> str:
+    mode = (os.environ.get("PLAYLIST_ITEMS_ENDPOINT") or "auto").strip().lower()
+    return mode if mode in ("tracks", "items", "auto") else "auto"
+
+
+def _looks_removed(exc) -> bool:
+    r = getattr(exc, "response", None)
+    if r is None:
+        return False
+    if r.status_code in (404, 410):
+        return True
+    return 400 <= r.status_code < 500 and bool(_REMOVED_BODY_RE.search(r.text or ""))
 
 
 class PlaylistVerifyError(RuntimeError):
@@ -35,6 +64,33 @@ class SpotifyClient:
         self.session = session
         self.config = config
         self.sleep = sleep
+
+    def _playlist_items_url(self):
+        mode = _endpoint_mode()
+        use_items = mode == "items" or (mode == "auto" and _endpoint_state["resolved"] == "items")
+        tpl = PLAYLIST_ITEMS_NEW_TPL if use_items else PLAYLIST_ITEMS_TPL
+        return tpl.format(playlist_id=self.config.playlist_id)
+
+    def _items_request(self, method, **kw):
+        """Single resolver for every playlist-items call (get/post/put/delete).
+
+        Uses /tracks by default. In auto mode, a 404/410 (or a 4xx whose body says
+        the endpoint was removed) switches the whole client to /items for the rest
+        of the process and retries exactly once. Other errors propagate unchanged.
+        """
+        try:
+            return request_json(self.session, method, self._playlist_items_url(),
+                                sleep=self.sleep, **kw)
+        except requests.HTTPError as e:
+            if (_endpoint_mode() != "auto" or _endpoint_state["resolved"] == "items"
+                    or not _looks_removed(e)):
+                raise
+            _endpoint_state["resolved"] = "items"
+            print("[spotify] WARNING: /playlists/{id}/tracks appears to be removed "
+                  f"(HTTP {e.response.status_code}); switching to /playlists/{{id}}/items "
+                  "for the rest of this process", file=sys.stderr)
+            return request_json(self.session, method, self._playlist_items_url(),
+                                sleep=self.sleep, **kw)
 
     def _auth_headers(self, token):
         return {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
@@ -129,13 +185,12 @@ class SpotifyClient:
         items = []
         headers = {"Authorization": f"Bearer {token}"}
 
-        url = PLAYLIST_ITEMS_TPL.format(playlist_id=self.config.playlist_id)
         limit = 100
         offset = 0
         position = 0
         while True:
-            r = request_json(
-                self.session, "get", url, expect=200, sleep=self.sleep,
+            r = self._items_request(
+                "get", expect=200,
                 headers=headers, params={"limit": limit, "offset": offset}, timeout=30,
             )
             data = r.json()
@@ -169,9 +224,8 @@ class SpotifyClient:
         """Insert `uris` at `position` (POST, <=100 uris). Returns new snapshot_id."""
         if len(uris) > 100:
             raise ValueError("insert_items takes at most 100 uris per call")
-        url = PLAYLIST_ITEMS_TPL.format(playlist_id=self.config.playlist_id)
-        r = request_json(
-            self.session, "post", url, expect=201, sleep=self.sleep,
+        r = self._items_request(
+            "post", expect=201,
             headers=self._auth_headers(token),
             json={"uris": list(uris), "position": position}, timeout=30,
         )
@@ -179,9 +233,8 @@ class SpotifyClient:
 
     def move_items(self, token, range_start, insert_before, range_length, snapshot_id):
         """Reorder in place (PUT range_start/insert_before/range_length). Returns new snapshot_id."""
-        url = PLAYLIST_ITEMS_TPL.format(playlist_id=self.config.playlist_id)
-        r = request_json(
-            self.session, "put", url, expect=200, sleep=self.sleep,
+        r = self._items_request(
+            "put", expect=200,
             headers=self._auth_headers(token),
             json={"range_start": range_start, "insert_before": insert_before,
                   "range_length": range_length, "snapshot_id": snapshot_id},
@@ -211,14 +264,13 @@ class SpotifyClient:
         truncate the playlist regardless of how many batches it takes.
         """
         headers = self._auth_headers(token)
-        url = PLAYLIST_ITEMS_TPL.format(playlist_id=self.config.playlist_id)
 
         delete_objs = [{"uri": r["uri"]} for r in removals]
         for i in range(0, len(delete_objs), 100):
             batch = delete_objs[i:i + 100]
             body = {"tracks": batch, "snapshot_id": snapshot_id}
-            request_json(
-                self.session, "delete", url, expect=200, sleep=self.sleep,
+            self._items_request(
+                "delete", expect=200,
                 headers=headers, json=body, timeout=30,
             )
 
@@ -229,25 +281,24 @@ class SpotifyClient:
                 readd.extend([r["uri"]] * keep)
         for i in range(0, len(readd), 100):
             batch = readd[i:i + 100]
-            request_json(
-                self.session, "post", url, expect=201, sleep=self.sleep,
+            self._items_request(
+                "post", expect=201,
                 headers=headers, json={"uris": batch}, timeout=30,
             )
 
     def reorder(self, token, ordered_uris) -> None:
         """Caller-supplied full reorder (PUT first 100 + POST rest). NOT used by dedupe."""
         headers = self._auth_headers(token)
-        url = PLAYLIST_ITEMS_TPL.format(playlist_id=self.config.playlist_id)
         first = ordered_uris[:100]
         rest = ordered_uris[100:]
-        request_json(
-            self.session, "put", url, expect=200, sleep=self.sleep,
+        self._items_request(
+            "put", expect=200,
             headers=headers, json={"uris": first}, timeout=30,
         )
         for i in range(0, len(rest), 100):
             batch = rest[i:i + 100]
-            request_json(
-                self.session, "post", url, expect=201, sleep=self.sleep,
+            self._items_request(
+                "post", expect=201,
                 headers=headers, json={"uris": batch}, timeout=30,
             )
 

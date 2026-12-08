@@ -290,6 +290,7 @@ clock — fully offline. A conftest fixture blocks real network access in every 
 | `REORDER_APPLY` | `0` | `1` = repair drift with in-place moves |
 | `REORDER_MAX_MOVES` | `200` | Max in-place moves applied per run; larger plans are only reported |
 | `ALLOW_FULL_REPLACE` | `0` | `1` = permit the full PUT-replace last resort |
+| `PLAYLIST_ITEMS_ENDPOINT` | `auto` | Spotify playlist-items endpoint: `tracks` (deprecated `/playlists/{id}/tracks`), `items` (`/playlists/{id}/items`), or `auto` = start with `/tracks` and, on a 404/410 (endpoint removed), switch to `/items` for the rest of the process and retry once |
 
 **Run mode, sweep and recovery:**
 

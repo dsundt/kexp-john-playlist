@@ -35,19 +35,33 @@ def play_key(p) -> str:
     return f'jr::{p.get("track_id") or (artist.lower() + "::" + song.lower())}'
 
 
-def john_trackplays(kx, plays, *, skip_host_check):
-    """Plays that count for the playlist, in the original process_window order."""
+def john_trackplays(kx, plays, *, skip_host_check, lookup_errored=None):
+    """Plays that count for the playlist, in the original process_window order.
+
+    If `lookup_errored` (a list) is given, otherwise-valid plays whose show-host
+    lookup *errored* (not a definitive "not John") are appended to it instead of
+    being silently dropped, so callers like the audit can treat them as unknown.
+    """
     out = []
     for p in plays:
         if p.get("play_type") != "trackplay":
             continue
         if not is_morning_show_airdate(p.get("airdate") or ""):
             continue
-        if not skip_host_check and not kx.is_john_show(p.get("show_uri")):
-            continue
+        errored = False
+        if not skip_host_check:
+            before = getattr(kx, "lookup_failures", 0)
+            is_john = kx.is_john_show(p.get("show_uri"))
+            errored = getattr(kx, "lookup_failures", 0) > before
+            if not is_john and not errored:
+                continue
         artist = (p.get("artist") or "").strip()
         song = clean_title(p.get("song") or "")
         if not artist or not song:
+            continue
+        if errored:
+            if lookup_errored is not None:
+                lookup_errored.append(p)
             continue
         out.append(p)
     return out

@@ -8,7 +8,8 @@ from kexp import alerting, audit
 from kexp.config import Config
 from kexp.kexp_client import KexpClient
 from kexp.plays import play_key
-from tests.test_sweep import BASE_ENV, add_song, at, make_play, read_seen, run, world  # noqa: F401
+from tests.test_sweep import (BASE_ENV, FakeResponse, World, add_song, at,  # noqa: F401
+                              make_play, read_seen, run, world)
 
 WED = date(2026, 7, 22)
 WED_S = "2026-07-22"
@@ -98,6 +99,41 @@ def test_sweep_writes_coverage_into_heartbeat(world):
     assert cov["date"] == WED_S
     assert cov["plays"] == 1 and cov["unexamined"] == 1
     assert "jr::t1" in read_seen()["keys"]
+
+
+def _shows_fail(monkeypatch):
+    real_get = World.get
+
+    def get(self, url, **kw):
+        if "/v2/shows/" in url:
+            self.calls.append({"method": "get", "url": url, **kw})
+            return FakeResponse(404, None, text="nope")
+        return real_get(self, url, **kw)
+
+    monkeypatch.setattr(World, "get", get)
+
+
+def test_host_lookup_errors_count_as_unexamined_and_alert(world, config, alerts, monkeypatch):
+    ten_plays(world)
+    _shows_fail(monkeypatch)
+    # Every play examined, but every host lookup errors -> all unknown.
+    r = audit.run_coverage_audit(KexpClient(world), config, WED, keys(world, 10),
+                                 skip_host_check=False)
+    assert r["host_lookup_errors"] == 10
+    assert r["plays"] == 10 and r["unexamined"] == 10
+    assert r["unexamined_pct"] == pytest.approx(1.0)
+    assert len(alerts) == 1
+    assert "10 of those had a failed show-host lookup" in alerts[0][1]
+    assert json.load(open("data/coverage.json"))[WED_S]["host_lookup_errors"] == 10
+
+
+def test_successful_non_john_plays_do_not_count(world, config, alerts):
+    ten_plays(world)
+    r = audit.run_coverage_audit(KexpClient(world), config, WED, set(),
+                                 skip_host_check=False)   # lookups succeed -> not John
+    assert r["plays"] == 0 and r["host_lookup_errors"] == 0
+    assert r["unexamined_pct"] == 0.0
+    assert alerts == []
 
 
 def test_save_result_keeps_only_last_keep_days(tmp_path):

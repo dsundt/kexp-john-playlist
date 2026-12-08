@@ -586,19 +586,51 @@ def _plan_for(state, resolver, cands):
     return ordering.plan_insertions(_state_keys(state, resolver), new)
 
 
+def _physical_position(items, i):
+    """Map logical index `i` (into state.items) to a physical playlist position.
+
+    Null/empty rows are skipped when the playlist is read, but each item keeps
+    its PHYSICAL `position`; Spotify's insert position is physical.
+    """
+    if i < len(items):
+        pos = items[i].get("position")
+        return i if pos is None else pos
+    if not items:
+        return 0
+    last = items[-1].get("position")
+    return (len(items) - 1 if last is None else last) + 1
+
+
+def _insert_physical(items, i, new_items):
+    """Insert `new_items` at logical `i`, keeping physical `position` fields right."""
+    p = _physical_position(items, i)
+    k = len(new_items)
+    out = list(items)
+    for j, it in enumerate(new_items):
+        it["position"] = p + j
+    out[i:i] = new_items
+    for it in out[i + k:]:
+        it["position"] = (it.get("position") if it.get("position") is not None else 0) + k
+    return out
+
+
 def _state_item(c):
     d = _item_view(c)
     d["uri"] = c["uri"]
     return d
 
 
-def reconcile_pending(state_uris, seen_keys, *, config, now_pt, ledger_path=None):
+def reconcile_pending(state_uris, seen_keys, *, config, now_pt, ledger_path=None,
+                      allow_feed=True, allow_daily_csv=True):
     """Redo local outputs for journaled inserts that actually landed.
 
     Entries whose uri is in the live playlist get their ledger row, feed item,
     daily CSV row and seen key (each idempotently). Entries whose uri is absent
     never landed: dropped without outputs, so the play stays eligible for retry.
-    Clears the journal; returns the number reconciled.
+    Clears the journal; returns the number reconciled. With `allow_feed` /
+    `allow_daily_csv` False (recovery), those outputs are not written and any
+    entry still owing one is KEPT in the journal (flags intact) for the next
+    live run.
     """
     entries = pending_mod.load(PENDING_PATH)
     if not entries:
@@ -606,18 +638,22 @@ def reconcile_pending(state_uris, seen_keys, *, config, now_pt, ledger_path=None
     ledger_path = ledger_path or ledger_mod.LEDGER_PATH
     present = set(state_uris)
     n = 0
+    retained = []
     for c in entries:
         if c.get("uri") not in present:
             continue
         sinks_d = c.get("sinks") or {}
+        if ((sinks_d.get("feed") and not allow_feed)
+                or (sinks_d.get("daily_csv") and not allow_daily_csv)):
+            retained.append(c)
         e_now = datetime.fromisoformat(c["now"]) if c.get("now") else now_pt
         day = _parse_ymd(c["day"]) if c.get("day") else e_now.date()
         title = f'{c["display_artist"]} — {c["display_song"]}'
         ledger_mod.append(ledger_path, [ledger_mod.entry_from_candidate(c, e_now)])
-        if sinks_d.get("feed") and not feed_mod.has_guid(FEED_PATH, c["id"] or title):
+        if allow_feed and sinks_d.get("feed") and not feed_mod.has_guid(FEED_PATH, c["id"] or title):
             feed_mod.append_item(FEED_PATH, title, c["track_url"], c["id"] or title,
                                  c["first_aired_at"], max_items=config.feed_max_items)
-        if sinks_d.get("daily_csv"):
+        if allow_daily_csv and sinks_d.get("daily_csv"):
             rows = read_daily_rows(day)
             if not any((r.get("spotify_id") == c["id"]) if c.get("id")
                        else (r.get("artist") == c["display_artist"]
@@ -626,18 +662,20 @@ def reconcile_pending(state_uris, seen_keys, *, config, now_pt, ledger_path=None
                                  c["track_url"], c["id"], now_pt=e_now)
         seen_keys.add(c["seen_key"])
         n += 1
-    pending_mod.save(PENDING_PATH, [])
+    pending_mod.save(PENDING_PATH, retained)
     if n:
         print(f"[pending] reconciled local outputs for {n} inserted track(s)",
               file=sys.stderr)
     return n
 
 
-def _reconcile_pending_and_save(state, config, now_pt):
+def _reconcile_pending_and_save(state, config, now_pt, *, allow_feed=True,
+                                allow_daily_csv=True):
     seen = load_seen()
     keys = set(seen.get("keys", []))
     if reconcile_pending([it["uri"] for it in state.items], keys,
-                         config=config, now_pt=now_pt) and keys != set(seen["keys"]):
+                         config=config, now_pt=now_pt, allow_feed=allow_feed,
+                         allow_daily_csv=allow_daily_csv) and keys != set(seen["keys"]):
         seen["keys"] = sorted(keys)
         save_seen(seen)
 
@@ -704,7 +742,10 @@ def commit_adds(session, token, config, state, candidates, seen_keys, *, dry_run
                          day=today_pt.isoformat(), now=now_pt.isoformat())
                     for c in group])
             if client is not None:
-                snap = client.insert_items(token, op["uris"], op["position"])
+                snap = client.insert_items(
+                    token, op["uris"],
+                    _physical_position(state.items if state is not None else [],
+                                       op["position"]))
                 if state is not None and snap:
                     state.snapshot_id = snap
             commit_group(group)
@@ -712,13 +753,9 @@ def commit_adds(session, token, config, state, candidates, seen_keys, *, dry_run
                 pending_mod.remove_uris(PENDING_PATH, [c["uri"] for c in group])
             done += len(group)
             if state is not None:
-                state.items = ordering.apply_insertions(
-                    state.items,
-                    [{"position": op["position"], "uris": [_state_item(c) for c in group]}])
+                state.items = _insert_physical(
+                    state.items, op["position"], [_state_item(c) for c in group])
     finally:
-        if state is not None:
-            for i, it in enumerate(state.items):
-                it["position"] = i
         if persist:
             if resolver.new_anomalies:
                 release_dates.record_anomalies(ANOMALIES_PATH, resolver.new_anomalies)
@@ -921,7 +958,8 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
                     "release_date": rel.get("date"),
                     "release_date_source": rel.get("source"),
                     "version": rel.get("version"),
-                    "planned_position": ops[0]["position"],
+                    "planned_position": _physical_position(
+                        state.items if state is not None else [], ops[0]["position"]),
                 })
             songs.append(entry)
             month = (c["first_aired_at"] or "")[:7]
@@ -939,6 +977,7 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
     canary_result = None
     for d in days:
         start_pt, end_pt = show_window(d)
+        snap_membership = [set(m) for m in membership] if canary else None
         try:
             res = process_window(kx, session, token, config, start_pt, end_pt,
                                  seen_keys, membership, dry_run=dry_run, opts=opts,
@@ -969,12 +1008,18 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
                     picked = (cand, pos)
                     break
             if picked is None:
+                # Nothing was posted: undo the membership process_window added
+                # (in place; the sets are shared) so later days can still add them.
+                for live, saved in zip(membership, snap_membership):
+                    live.clear()
+                    live.update(saved)
                 continue   # nothing insertable here; day stays open
             c, p = picked
             old = [it["uri"] for it in state.items]
             expected = old[:p] + [c["uri"]] + old[p:]
             sp_client = SpotifyClient(session, config)
-            snap = sp_client.insert_items(token, [c["uri"]], p)
+            snap = sp_client.insert_items(
+                token, [c["uri"]], _physical_position(state.items, p))
             if snap:
                 state.snapshot_id = snap
             _snap, fresh = sp_client.fetch_playlist(token)
@@ -1236,7 +1281,8 @@ def main(session=None, env=None, now=None):
             state = PlaylistState(snap, pl_items)
             state.resolver = resolver
             if not dry_run:
-                _reconcile_pending_and_save(state, config, now_pt)
+                _reconcile_pending_and_save(state, config, now_pt, allow_feed=False,
+                                            allow_daily_csv=False)
             plan = run_recovery(kx, session, token, config, load_seen(), state,
                                 build_membership(state.items), opts=opts,
                                 now_pt=now_pt, dry_run=dry_run)

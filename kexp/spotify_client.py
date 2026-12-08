@@ -11,16 +11,48 @@ read. `replace_with_verify` is for reorder only, and re-fetches + compares the
 resulting URI set before returning success — callers must back up first and restore
 from that backup if `PlaylistVerifyError` is raised.
 """
+import json
+import os
+import re
 import sys
 import time
 
 import requests
 
+from kexp.fileutil import atomic_write_json
 from kexp.http import request_json
 
 TOKEN_URL = "https://accounts.spotify.com/api/token"
 PLAYLIST_ITEMS_TPL = "https://api.spotify.com/v1/playlists/{playlist_id}/tracks"
+PLAYLIST_ITEMS_NEW_TPL = "https://api.spotify.com/v1/playlists/{playlist_id}/items"
 PLAYLIST_OBJECT_TPL = "https://api.spotify.com/v1/playlists/{playlist_id}"
+PLAYLIST_CACHE_PATH = "data/playlist_cache.json"
+
+# Process-wide endpoint choice for playlist-item calls. None = undecided (use
+# /tracks); "items" once Spotify has been seen to remove /tracks.
+_endpoint_state = {"resolved": None}
+_REMOVED_BODY_RE = re.compile(
+    r"(endpoint|resource|api).{0,60}(removed|deprecated|no longer)"
+    r"|no longer (available|supported)", re.I | re.S)
+
+
+def _reset_endpoint_state():
+    """Forget a runtime fallback to /items (used by tests)."""
+    _endpoint_state["resolved"] = None
+
+
+def _endpoint_mode() -> str:
+    mode = (os.environ.get("PLAYLIST_ITEMS_ENDPOINT") or "auto").strip().lower()
+    return mode if mode in ("tracks", "items", "auto") else "auto"
+
+
+def _looks_removed(exc) -> bool:
+    r = getattr(exc, "response", None)
+    if r is None:
+        return False
+    if r.status_code in (404, 410):
+        return True
+    return 400 <= r.status_code < 500 and bool(_REMOVED_BODY_RE.search(r.text or ""))
 
 
 class PlaylistVerifyError(RuntimeError):
@@ -32,6 +64,33 @@ class SpotifyClient:
         self.session = session
         self.config = config
         self.sleep = sleep
+
+    def _playlist_items_url(self):
+        mode = _endpoint_mode()
+        use_items = mode == "items" or (mode == "auto" and _endpoint_state["resolved"] == "items")
+        tpl = PLAYLIST_ITEMS_NEW_TPL if use_items else PLAYLIST_ITEMS_TPL
+        return tpl.format(playlist_id=self.config.playlist_id)
+
+    def _items_request(self, method, **kw):
+        """Single resolver for every playlist-items call (get/post/put/delete).
+
+        Uses /tracks by default. In auto mode, a 404/410 (or a 4xx whose body says
+        the endpoint was removed) switches the whole client to /items for the rest
+        of the process and retries exactly once. Other errors propagate unchanged.
+        """
+        try:
+            return request_json(self.session, method, self._playlist_items_url(),
+                                sleep=self.sleep, **kw)
+        except requests.HTTPError as e:
+            if (_endpoint_mode() != "auto" or _endpoint_state["resolved"] == "items"
+                    or not _looks_removed(e)):
+                raise
+            _endpoint_state["resolved"] = "items"
+            print("[spotify] WARNING: /playlists/{id}/tracks appears to be removed "
+                  f"(HTTP {e.response.status_code}); switching to /playlists/{{id}}/items "
+                  "for the rest of this process", file=sys.stderr)
+            return request_json(self.session, method, self._playlist_items_url(),
+                                sleep=self.sleep, **kw)
 
     def _auth_headers(self, token):
         return {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
@@ -69,36 +128,76 @@ class SpotifyClient:
             self.sleep(2 * (attempt + 1))
         raise last_exc
 
+    def get_snapshot_id(self, token):
+        """Single `GET .../playlists/{id}?fields=snapshot_id` call."""
+        obj_url = PLAYLIST_OBJECT_TPL.format(playlist_id=self.config.playlist_id)
+        obj_r = request_json(
+            self.session, "get", obj_url, expect=200, sleep=self.sleep,
+            headers={"Authorization": f"Bearer {token}"},
+            params={"fields": "snapshot_id"}, timeout=30,
+        )
+        return obj_r.json().get("snapshot_id")
+
+    def fetch_playlist_cached(self, token, cache_path=PLAYLIST_CACHE_PATH):
+        """Return (snapshot_id, items), paging only when the snapshot changed.
+
+        Reads the snapshot id first (one call). If `cache_path` holds the same
+        snapshot_id its items are returned with no paging; otherwise (changed,
+        missing or corrupt cache) the playlist is paged and the cache rewritten
+        atomically.
+        """
+        snapshot_id = self.get_snapshot_id(token)
+        if snapshot_id:
+            try:
+                with open(cache_path, encoding="utf-8") as f:
+                    cached = json.load(f)
+                if (isinstance(cached, dict) and cached.get("snapshot_id") == snapshot_id
+                        and isinstance(cached.get("items"), list)):
+                    return snapshot_id, cached["items"]
+            except FileNotFoundError:
+                pass
+            except (OSError, ValueError) as e:
+                print(f"[playlist-cache] unreadable {cache_path}: {e}; re-paging",
+                      file=sys.stderr)
+        items = self._page_items(token)
+        if snapshot_id:
+            try:
+                atomic_write_json(cache_path, {"snapshot_id": snapshot_id, "items": items},
+                                  indent=None)
+            except OSError as e:
+                print(f"[playlist-cache] could not write {cache_path}: {e}", file=sys.stderr)
+        return snapshot_id, items
+
     def fetch_playlist(self, token):
-        """Return (snapshot_id, items). Each item: uri,id,isrc,name,artist,album_release_date,position.
+        """Return (snapshot_id, items), always a full uncached read.
+
+        Item keys: uri,id,isrc,name,artist,album_release_date,album_name,
+        album_type,album_release_date_precision,position.
 
         `snapshot_id` is NOT present on the `GET .../tracks` paging response
         (only `items`/`next`) -- it lives on the playlist object itself, so
         it's fetched with a separate `GET .../playlists/{id}?fields=snapshot_id`.
         """
+        snapshot_id = self.get_snapshot_id(token)
+        return snapshot_id, self._page_items(token)
+
+    def _page_items(self, token):
         items = []
         headers = {"Authorization": f"Bearer {token}"}
 
-        obj_url = PLAYLIST_OBJECT_TPL.format(playlist_id=self.config.playlist_id)
-        obj_r = request_json(
-            self.session, "get", obj_url, expect=200, sleep=self.sleep,
-            headers=headers, params={"fields": "snapshot_id"}, timeout=30,
-        )
-        snapshot_id = obj_r.json().get("snapshot_id")
-
-        url = PLAYLIST_ITEMS_TPL.format(playlist_id=self.config.playlist_id)
-        limit = 100
+        limit = 50
         offset = 0
         position = 0
         while True:
-            r = request_json(
-                self.session, "get", url, expect=200, sleep=self.sleep,
+            r = self._items_request(
+                "get", expect=200,
                 headers=headers, params={"limit": limit, "offset": offset}, timeout=30,
             )
             data = r.json()
-            for it in (data.get("items") or []):
-                tr = it.get("track") or {}
-                if not tr:
+            rows = data.get("items") or []
+            for it in rows:
+                tr = it.get("item") or it.get("track") if isinstance(it, dict) else None
+                if not isinstance(tr, dict) or not tr:
                     position += 1
                     continue
                 album = tr.get("album") or {}
@@ -110,14 +209,39 @@ class SpotifyClient:
                     "name": tr.get("name"),
                     "artist": ", ".join([a.get("name", "") for a in (tr.get("artists") or [])]),
                     "album_release_date": album.get("release_date") or "",
+                    "album_name": album.get("name") or "",
+                    "album_type": album.get("album_type") or "",
+                    "album_release_date_precision": album.get("release_date_precision") or "",
                     "position": position,
                 })
                 position += 1
-            if data.get("next"):
-                offset += limit
+            if data.get("next") and rows:
+                offset += len(rows)
             else:
                 break
-        return snapshot_id, items
+        return items
+
+    def insert_items(self, token, uris, position):
+        """Insert `uris` at `position` (POST, <=100 uris). Returns new snapshot_id."""
+        if len(uris) > 100:
+            raise ValueError("insert_items takes at most 100 uris per call")
+        r = self._items_request(
+            "post", expect=201,
+            headers=self._auth_headers(token),
+            json={"uris": list(uris), "position": position}, timeout=30,
+        )
+        return r.json().get("snapshot_id")
+
+    def move_items(self, token, range_start, insert_before, range_length, snapshot_id):
+        """Reorder in place (PUT range_start/insert_before/range_length). Returns new snapshot_id."""
+        r = self._items_request(
+            "put", expect=200,
+            headers=self._auth_headers(token),
+            json={"range_start": range_start, "insert_before": insert_before,
+                  "range_length": range_length, "snapshot_id": snapshot_id},
+            timeout=30,
+        )
+        return r.json().get("snapshot_id")
 
     def remove_duplicate_uris(self, token, snapshot_id, removals) -> None:
         """Remove duplicate occurrences of uris, uri-based (NOT positional).
@@ -141,14 +265,13 @@ class SpotifyClient:
         truncate the playlist regardless of how many batches it takes.
         """
         headers = self._auth_headers(token)
-        url = PLAYLIST_ITEMS_TPL.format(playlist_id=self.config.playlist_id)
 
         delete_objs = [{"uri": r["uri"]} for r in removals]
         for i in range(0, len(delete_objs), 100):
             batch = delete_objs[i:i + 100]
             body = {"tracks": batch, "snapshot_id": snapshot_id}
-            request_json(
-                self.session, "delete", url, expect=200, sleep=self.sleep,
+            self._items_request(
+                "delete", expect=200,
                 headers=headers, json=body, timeout=30,
             )
 
@@ -159,25 +282,24 @@ class SpotifyClient:
                 readd.extend([r["uri"]] * keep)
         for i in range(0, len(readd), 100):
             batch = readd[i:i + 100]
-            request_json(
-                self.session, "post", url, expect=201, sleep=self.sleep,
+            self._items_request(
+                "post", expect=201,
                 headers=headers, json={"uris": batch}, timeout=30,
             )
 
     def reorder(self, token, ordered_uris) -> None:
         """Caller-supplied full reorder (PUT first 100 + POST rest). NOT used by dedupe."""
         headers = self._auth_headers(token)
-        url = PLAYLIST_ITEMS_TPL.format(playlist_id=self.config.playlist_id)
         first = ordered_uris[:100]
         rest = ordered_uris[100:]
-        request_json(
-            self.session, "put", url, expect=200, sleep=self.sleep,
+        self._items_request(
+            "put", expect=200,
             headers=headers, json={"uris": first}, timeout=30,
         )
         for i in range(0, len(rest), 100):
             batch = rest[i:i + 100]
-            request_json(
-                self.session, "post", url, expect=201, sleep=self.sleep,
+            self._items_request(
+                "post", expect=201,
                 headers=headers, json={"uris": batch}, timeout=30,
             )
 

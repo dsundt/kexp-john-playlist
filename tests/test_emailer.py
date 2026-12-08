@@ -25,6 +25,22 @@ def test_subject_zero_tracks_and_empty_body_placeholder():
     assert "No tracks" in body
 
 
+def test_anomaly_section_rendered_and_capped():
+    an = [{"artist": f"A{i}", "song": f"S{i}", "anomalies": ["sources_disagree", "after_first_air"],
+           "date": "1971", "source": "mb_recording"} for i in range(25)]
+    _, body = render_daily([], [], date_str="2026-07-23", prefix="KEXP", anomalies=an)
+    assert "Release dates — needs a look" in body
+    assert "- A0 — S0: sources_disagree, after_first_air (1971, mb_recording)" in body
+    assert "A19 — S19" in body and "A20 — S20" not in body
+    assert "+5 more" in body
+
+
+def test_no_anomaly_section_without_anomalies():
+    for an in (None, []):
+        _, body = render_daily([], [], date_str="2026-07-23", prefix="KEXP", anomalies=an)
+        assert "needs a look" not in body
+
+
 def test_near_dupe_section_appears_only_when_report_nonempty():
     report = [
         {

@@ -13,6 +13,7 @@ class KexpClient:
     def __init__(self, session):
         self.session = session
         self._show_is_john_cache = {}  # show_uri -> bool; only successful lookups cached
+        self.lookup_failures = 0  # failed (not definitive) host lookups this run
 
     def fetch_plays(self, after_iso, before_iso, limit=200) -> list:
         params = {"airdate_after": after_iso, "airdate_before": before_iso, "limit": limit}
@@ -38,6 +39,7 @@ class KexpClient:
             # Do NOT memoize failures: a persistent error must not mark this show
             # not-John for the rest of the run (would silently drop later plays).
             print(f"[is_john_show] lookup failed for {show_uri}: {e}", file=sys.stderr)
+            self.lookup_failures += 1
             return False
         hosts = data.get("hosts") or []
         host_names = [h.lower() for h in (data.get("host_names") or [])]

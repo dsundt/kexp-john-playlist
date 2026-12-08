@@ -4,8 +4,37 @@ on:
   schedule:
     # Runs every 10 minutes (UTC). Script itself gates to 7–10am PT, Mon–Fri, and emails once/day after 10:10am PT.
     - cron: "*/10 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "live = normal tick, sweep = force the post-show sweep, recover = replay past show days"
+        type: choice
+        options: [live, sweep, recover]
+        default: live
+      recover_from:
+        description: "recover mode: first show day, YYYY-MM-DD"
+        type: string
+        default: ""
+      recover_to:
+        description: "recover mode: last show day, YYYY-MM-DD (empty = previous weekday)"
+        type: string
+        default: ""
+      recover_max_days:
+        description: "recover mode: max show days processed per run"
+        type: string
+        default: "30"
+      canary:
+        description: "recover mode: perform exactly one real insertion, verify its position, then stop"
+        type: boolean
+        default: false
+      dry_run:
+        description: "manual runs only: do not touch the playlist (recover mode then only writes data/recovery_plan.json)"
+        type: boolean
+        default: true
 
+# Serialises runs: only one job in this group executes at a time and a running
+# job is never cancelled. GitHub keeps at most ONE pending run per group; a newer
+# pending run replaces an older pending one, so a burst of cron ticks collapses.
 concurrency:
   group: kexp-feed
   cancel-in-progress: false
@@ -16,6 +45,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -30,6 +60,19 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      # The playlist membership cache (~1 MB) lives in the Actions cache, not in git,
+      # so the repo does not grow with every changed snapshot. A miss is safe: the
+      # playlist is simply re-paged once. Restore takes the most recent cache via the
+      # prefix; the save step below is keyed by the file's content hash, so an
+      # unchanged file maps to an existing key and nothing is re-uploaded each tick.
+      - name: Restore playlist membership cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/playlist_cache.json
+          key: playlist-cache-none
+          restore-keys: |
+            playlist-cache-
 
       - name: Run script
         env:
@@ -55,15 +98,35 @@ jobs:
           MAIL_SUBJECT_PREFIX: ${{ secrets.MAIL_SUBJECT_PREFIX }}
 
           # Optional toggles
-          DO_SPOTIFY_ADDS: "1"   # set "0" to NOT touch the playlist (for testing)
+          # "0" ONLY for a manual (workflow_dispatch) run with dry_run=true; scheduled runs always add.
+          DO_SPOTIFY_ADDS: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '0' || '1' }}
           JR_DEBUG: "0"          # set "1" for verbose logs
           JR_SKIP_HOST_CHECK: "0"
           EMAIL_TEST_MODE: "0"
+          FEED_MAX_ITEMS: "200"  # max items kept in docs/feed.xml
 
-          # Reorder controls
-          DO_REORDER: "1"             # set "0" to disable daily reorder
-          REORDER_AFTER_HOUR_PT: "10" # reorder once after 10:20 AM PT
+          # Run mode (workflow_dispatch inputs; scheduled runs are always "live")
+          RUN_MODE: ${{ inputs.mode || 'live' }}  # live | sweep | recover
+          RECOVER_FROM: ${{ (inputs.mode == 'recover' && inputs.recover_from) || '' }}  # first show day to replay
+          RECOVER_TO: ${{ (inputs.mode == 'recover' && inputs.recover_to) || '' }}      # last show day (empty = previous weekday)
+          RECOVER_MAX_DAYS: ${{ inputs.recover_max_days || '30' }}  # show days processed per run (bounded)
+          RECOVER_CANARY: ${{ inputs.canary && '1' || '0' }}        # "1" = one real insert, verify position, stop
+
+          # Post-show sweep (re-walks today's 07:00-10:00 PT show; Mondays also the previous 7 days)
+          SWEEP_AFTER_HOUR_PT: "10"   # sweep once per weekday after 10:05 AM PT
+          SWEEP_AFTER_MIN_PT: "5"
+          SWEEP_CATCHUP: "0"          # "1" = also run the 7-day catch-up on a forced sweep (not only Mondays)
+
+          # Release-date model
+          RELEASE_DATE_SOURCE: "original"  # original (earliest credible date) | spotify_album (album date only)
+
+          # Reorder (repair-only; drift is reported daily, nothing moves unless enabled)
+          DO_REORDER: "1"             # set "0" to disable the daily drift check
+          REORDER_AFTER_HOUR_PT: "10" # drift check after 10:20 AM PT
           REORDER_AFTER_MIN_PT: "20"
+          REORDER_APPLY: "0"          # "1" = fix drift with in-place moves (no re-adds)
+          REORDER_MAX_MOVES: "200"    # cap on in-place moves per run
+          ALLOW_FULL_REPLACE: "0"     # "1" = permit the full PUT-replace last resort (rewrites added_at)
 
           # Duplicate review controls
           DO_DEDUPE: "1"              # set "0" to skip daily duplicate removal
@@ -76,25 +139,54 @@ jobs:
           echo "---- tail -n 40 docs/feed.xml ----" && tail -n 40 docs/feed.xml || true
           echo "---- today CSV ----" && ls -l data/daily || true
 
+      - name: Save playlist membership cache
+        if: always() && hashFiles('data/playlist_cache.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/playlist_cache.json
+          key: playlist-cache-${{ hashFiles('data/playlist_cache.json') }}
+
       - name: Ensure data directory and CSV exist (optional)
+        if: always()
         run: |
           mkdir -p data
           [ -f data/not_found.csv ] || echo "timestamp_pt,artist,song,reason" > data/not_found.csv
           mkdir -p docs
           [ -f docs/.nojekyll ] || : > docs/.nojekyll
 
+      # Runs even when the script failed or timed out: the pipeline checkpoints
+      # completed work (seen keys, ledger, recovery_done flags, pending outputs)
+      # before it raises, and that state must survive the runner. The job still
+      # ends red because the "Run script" step failed. Dry-run staging is unchanged.
       - name: Commit & push if changed (existence-aware)
+        if: always()
+        env:
+          # "1" for a manual run with dry_run=true. Such a run may still mark plays
+          # seen in data/seen.json without adding them, so it must never persist state.
+          DISPATCH_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
         run: |
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          # Stage files only if they exist
-          [ -f docs/feed.xml ] && git add docs/feed.xml
-          [ -f docs/.nojekyll ] && git add docs/.nojekyll
-          [ -f data/seen.json ] && git add data/seen.json
-          [ -f data/not_found.csv ] && git add data/not_found.csv
-          git add data/daily || true
+          if [ "${DISPATCH_DRY_RUN}" = "1" ]; then
+            # Manual dry run: commit nothing except the recovery plan.
+            echo "Dry-run dispatch: staging only data/recovery_plan.json."
+            if [ -f data/recovery_plan.json ]; then git add data/recovery_plan.json; fi
+          else
+            # Stage files only if they exist
+            [ -f docs/feed.xml ] && git add docs/feed.xml
+            [ -f docs/.nojekyll ] && git add docs/.nojekyll
+            [ -f data/seen.json ] && git add data/seen.json
+            [ -f data/not_found.csv ] && git add data/not_found.csv
+            git add data/daily || true
+            for f in data/ledger.jsonl data/release_dates.json data/release_anomalies.jsonl \
+                     data/coverage.json data/recovery_plan.json data/release_overrides.json; do
+              if [ -f "$f" ]; then git add "$f"; fi
+            done
+            # The pending-output journal is deleted once reconciled: stage removals too.
+            git add -A -- data/pending_outputs.json 2>/dev/null || true
+          fi
 
           if git diff --cached --quiet; then
             echo "No changes to commit."
@@ -102,9 +194,24 @@ jobs:
           fi
 
           git commit -m "Update feed & data $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
-          git push
+
+          # Rebase-safe push: another run (or a person) may have pushed meanwhile.
+          # --autostash: unstaged tracked changes (e.g. seen.json in a dry-run dispatch)
+          # would otherwise make `pull --rebase` refuse to run.
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "Pushed on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed."
+            git rebase --abort 2>/dev/null || true
+            if [ "${attempt}" -lt 3 ]; then sleep $((attempt * 10)); fi
+          done
+          echo "Failed to push after 3 attempts." >&2
+          exit 1
 
       - name: Upload artifacts (feed & data snapshot)
+        if: always()
         uses: actions/upload-artifact@v5
         with:
           name: feed-and-data
@@ -113,4 +220,11 @@ jobs:
             data/seen.json
             data/not_found.csv
             data/daily/
+            data/ledger.jsonl
+            data/release_dates.json
+            data/release_anomalies.jsonl
+            data/coverage.json
+            data/recovery_plan.json
+            data/release_overrides.json
+            data/pending_outputs.json
           if-no-files-found: ignore

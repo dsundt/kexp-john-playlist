@@ -32,6 +32,27 @@ class FakeSession:
     def delete(self, url, **kw): return self._next("delete", url, **kw)
     def queue(self, method, *responses): self.queues[method].extend(responses)
 
+@pytest.fixture(autouse=True)
+def _no_network(monkeypatch):
+    """Block real network access in every test (FakeSession never reaches it)."""
+    import requests.adapters
+
+    def _blocked(self, request, **kw):
+        raise RuntimeError("network disabled in tests")
+
+    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", _blocked)
+
+
 @pytest.fixture
 def fake_session():
     return FakeSession()
+
+
+@pytest.fixture(autouse=True)
+def _reset_playlist_endpoint(monkeypatch):
+    """Keep the process-wide /tracks -> /items fallback from leaking across tests."""
+    from kexp import spotify_client
+    monkeypatch.delenv("PLAYLIST_ITEMS_ENDPOINT", raising=False)
+    spotify_client._reset_endpoint_state()
+    yield
+    spotify_client._reset_endpoint_state()

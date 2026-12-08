@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  auto_approvals:
+    enabled: false
+  review_progress: false
+  poem: false
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+  path_filters:
+    - "!data/**"
+    - "!docs/feed.xml"
+  path_instructions:
+    - path: "kexp/pipeline.py"
+      instructions: |
+        Prioritize paths that could lose or duplicate playlist tracks, mark a play as seen
+        when its Spotify call failed, write to the public RSS feed during recovery, or
+        mutate the playlist when a dry run is requested.
+    - path: "kexp/release_dates.py"
+      instructions: |
+        Check that the original release date wins over remaster, reissue or compilation
+        dates, that distinct versions (live, session, acoustic, remix, cover) keep their
+        own date, and that failures fall through to the next source instead of raising.
+    - path: ".github/workflows/**"
+      instructions: |
+        Check token scope, overlapping runs, push races and that dry_run defaults to true.

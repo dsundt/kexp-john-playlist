@@ -9,12 +9,13 @@ import smtplib
 from email.message import EmailMessage
 
 
-def write_heartbeat(path, *, now_str, counts) -> str:
-    """Write `path` with `{timestamp, counts}` JSON; return the path."""
+def write_heartbeat(path, *, now_str, counts, extra=None) -> str:
+    """Write `path` with `{timestamp, counts, **extra}` JSON; return the path."""
     dirname = os.path.dirname(path)
     if dirname:
         os.makedirs(dirname, exist_ok=True)
     payload = {"timestamp": now_str, "counts": dict(counts)}
+    payload.update(extra or {})
     with open(path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
     return path

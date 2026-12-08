@@ -22,6 +22,7 @@ BASE_ENV = {
     "SPOTIFY_REFRESH_TOKEN": "r", "SPOTIFY_PLAYLIST_ID": "pl",
     "DO_EMAIL": "0", "DO_REORDER": "0", "DO_DEDUPE": "0",
     "JR_SKIP_HOST_CHECK": "1",
+    "RELEASE_DATE_SOURCE": "spotify_album",   # keep MusicBrainz out of offline tests
 }
 
 
@@ -57,7 +58,9 @@ class World:
         self.kexp_fail = lambda after_iso: False
         self.search_fail_artists = set()
         self.post_status = 201
-        self.post_position = "end"   # or "front" (simulates a mis-positioned insert)
+        self.post_position = "honor"  # or "end" / "front" (a mis-positioned insert)
+        self.post_ok_before_fail = None   # N: the (N+1)th playlist POST fails with 500
+        self.snapshot_n = 1
         self.calls = []
 
     # -- helpers for assertions
@@ -96,7 +99,7 @@ class World:
         if "/tracks" in url:
             return FakeResponse(200, {"items": [{"track": t} for t in self.playlist]})
         if "api.spotify.com/v1/playlists" in url:
-            return FakeResponse(200, {"snapshot_id": "S1"})
+            return FakeResponse(200, {"snapshot_id": f"S{self.snapshot_n}"})
         return FakeResponse(200, {})
 
     def post(self, url, **kw):
@@ -104,15 +107,21 @@ class World:
         if "accounts.spotify.com/api/token" in url:
             return FakeResponse(200, {"access_token": "tok"})
         if "/tracks" in url:
-            if self.post_status != 201:
-                return FakeResponse(self.post_status, None, text="fail")
+            ok_posts = len(self.playlist_posts()) - 1   # this call is already logged
+            if self.post_status != 201 or (self.post_ok_before_fail is not None
+                                           and ok_posts >= self.post_ok_before_fail):
+                return FakeResponse(self.post_status if self.post_status != 201 else 500,
+                                    None, text="fail")
             by_uri = {t["uri"]: t for t in self.catalog}
             new = [by_uri[u] for u in kw["json"]["uris"]]
+            pos = kw["json"].get("position")
             if self.post_position == "front":
-                self.playlist = new + self.playlist
-            else:
-                self.playlist = self.playlist + new
-            return FakeResponse(201, {"snapshot_id": "S2"})
+                pos = 0
+            elif self.post_position == "end" or pos is None:
+                pos = len(self.playlist)
+            self.playlist = self.playlist[:pos] + new + self.playlist[pos:]
+            self.snapshot_n += 1
+            return FakeResponse(201, {"snapshot_id": f"S{self.snapshot_n}"})
         return FakeResponse(201, {})
 
     def put(self, url, **kw):
@@ -131,7 +140,6 @@ def world(tmp_path, monkeypatch):
     nosleep = lambda *_: None  # noqa: E731
     monkeypatch.setitem(http.request_json.__kwdefaults__, "sleep", nosleep)
     monkeypatch.setattr(pipeline._make_search_fn, "__defaults__", (nosleep,))
-    monkeypatch.setattr(pipeline._add_uris, "__defaults__", (nosleep,))
     monkeypatch.setattr(SpotifyClient.__init__, "__defaults__", (nosleep,))
     os.makedirs("data", exist_ok=True)
     write_seen({"keys": [], "flags": {"backfill_done_range": True}})

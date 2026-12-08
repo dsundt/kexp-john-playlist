@@ -9,7 +9,8 @@ safety behaviors:
 
   * dedupe via snapshot-guarded uri-based DELETE + kept-copy re-add (never
     full-replace/truncate; only removed uris are touched);
-  * reorder via backup -> replace_with_verify -> auto-restore on verify failure;
+  * reorder is a report-only-by-default repair (REORDER_APPLY=1): backup ->
+    in-place moves -> verify -> auto-restore on failure;
   * add-time dedupe (skip candidates already in the playlist by id/ISRC/safe key);
   * a failure-alert email wrapped around the whole run (then re-raise so the
     GitHub Action still shows red).
@@ -45,6 +46,9 @@ from kexp.config import Config
 from kexp.dedupe import classify
 from kexp.http import make_session, request_json
 from kexp.kexp_client import KexpClient
+from kexp import ordering
+from kexp import release_dates
+from kexp.release_dates import ReleaseDateResolver, mode_from_env
 from kexp.matching import normalize_title, search_best
 from kexp.plays import (PT, clean_title, is_morning_show_airdate,  # noqa: F401 (re-exported)
                         john_trackplays, play_key, previous_weekday, show_window)
@@ -59,6 +63,7 @@ BACKUP_DIR = "data/backups"
 HEARTBEAT_PATH = "data/heartbeat.json"
 LEDGER_PATH = ledger_mod.LEDGER_PATH
 RECOVERY_PLAN_PATH = "data/recovery_plan.json"
+ANOMALIES_PATH = release_dates.ANOMALIES_PATH
 
 FEED_TITLE = "KEXP — John Richards — Spotify Matches"
 FEED_LINK = "https://www.kexp.org/schedule/"
@@ -94,6 +99,9 @@ class Options:
     recover_to: str = ""
     recover_max_days: int = 30
     recover_canary: bool = False
+    reorder_apply: bool = False
+    allow_full_replace: bool = False
+    reorder_max_moves: int = 200
 
 
 def options_from_env(env) -> Options:
@@ -116,6 +124,9 @@ def options_from_env(env) -> Options:
         recover_to=(env.get("RECOVER_TO", "") or "").strip(),
         recover_max_days=int(env.get("RECOVER_MAX_DAYS", "30") or "30"),
         recover_canary=env.get("RECOVER_CANARY") == "1",
+        reorder_apply=(env.get("REORDER_APPLY", "0") or "0") == "1",
+        allow_full_replace=(env.get("ALLOW_FULL_REPLACE", "0") or "0") == "1",
+        reorder_max_moves=int(env.get("REORDER_MAX_MOVES", "200") or "200"),
     )
 
 
@@ -178,15 +189,6 @@ def read_daily_rows(day_pt: date):
         return []
     with open(path, "r", encoding="utf-8") as f:
         return list(csv.DictReader(f))
-
-
-def _safe_year_from_release_date(date_str) -> int:
-    if not date_str:
-        return 9999
-    try:
-        return int(str(date_str)[:4])
-    except Exception:
-        return 9999
 
 
 # --------------------------------------------------------------------------- #
@@ -255,7 +257,8 @@ def run_dedupe(client, token, playlist_id, backup_dir, *, now_str, dry_run):
     and writes NO backup, but still returns what WOULD be removed + the
     version-distinct near-dupe report for operator review.
     """
-    snapshot_id, items = client.fetch_playlist(token)
+    fetch = getattr(client, "fetch_playlist_cached", None) or client.fetch_playlist
+    snapshot_id, items = fetch(token)
     plan = classify(items)
     removed = len(plan.remove_positions)
 
@@ -271,63 +274,88 @@ def run_dedupe(client, token, playlist_id, backup_dir, *, now_str, dry_run):
 
 
 # --------------------------------------------------------------------------- #
-# Reorder (backup -> replace_with_verify -> auto-restore on verify failure).
+# Reorder: a REPAIR, not a daily rewrite. Report-only unless explicitly applied.
+# Applied via in-place moves (range_start/insert_before/range_length); the old
+# full PUT-replace is only reachable with ALLOW_FULL_REPLACE=1.
 # --------------------------------------------------------------------------- #
-def _compute_reorder(items):
-    """Return de-duped, year-sorted ordered_uris (keep first id occurrence).
+def _restore_via_moves(client, token, backup_uris):
+    """Put the playlist back to `backup_uris` using in-place moves.
 
-    NOTE: the original sorted by (year, album, artist, track); the tested
-    SpotifyClient.fetch_playlist does not surface album *name*, so the album
-    tie-break is dropped -> (year, artist, track). See report §deviations.
+    Raises if the live playlist is not a permutation of the backup (or on any
+    API error); the caller turns that into the critical alert.
     """
-    sortable = []
-    for it in items:
-        year = _safe_year_from_release_date(it.get("album_release_date"))
-        artist = (it.get("artist") or "").lower()
-        name = (it.get("name") or "").lower()
-        sortable.append((year, artist, name, it["uri"], it.get("id")))
-    sortable.sort(key=lambda t: (t[0], t[1], t[2]))
-
-    seen_ids = set()
-    ordered = []
-    for (_, _, _, uri, tid) in sortable:
-        if tid and tid in seen_ids:
-            continue
-        if tid:
-            seen_ids.add(tid)
-        ordered.append(uri)
-    return ordered
+    snap, actual_items = client.fetch_playlist(token)
+    actual = [it["uri"] for it in actual_items]
+    if sorted(actual) != sorted(backup_uris):
+        raise RuntimeError(
+            f"playlist ({len(actual)} items) is not a permutation of the backup "
+            f"({len(backup_uris)} items); cannot restore by moves")
+    for m in ordering.plan_moves(actual, backup_uris):
+        snap = client.move_items(token, m["range_start"], m["insert_before"],
+                                 m["range_length"], snap)
 
 
-def run_reorder(client, config, token, backup_dir, *, now_str, dry_run):
-    """Backup -> replace_with_verify -> restore-on-verify-failure.
+def run_reorder(client, config, token, backup_dir, *, now_str, dry_run, resolver,
+                apply=False, allow_full_replace=False, max_moves=200):
+    """Detect drift from release-date order; optionally repair it in place.
 
-    Returns (changed, reason). On PlaylistVerifyError, restores the playlist to
-    the backed-up order and sends a failure alert (never leaves it truncated).
+    Returns (changed, reason). Report-only (changed=False, "[report-only] ...")
+    when dry_run, when `apply` is False (the default), or when the plan needs
+    more than `max_moves` moves. When applied: backup, move_items chain,
+    verify the exact uri order, and auto-restore (via moves) on any failure.
     """
-    snapshot_id, items = client.fetch_playlist(token)
+    snapshot_id, items = client.fetch_playlist_cached(token)
     if not items:
         return False, "No items"
 
+    # Stable sort: duplicates are kept (removing them is dedupe's job).
+    desired_items = sorted(items, key=lambda it: ordering.sort_key(it, resolver.info_for(it)))
     current_uris = [it["uri"] for it in items]
-    ordered_uris = _compute_reorder(items)
-    if ordered_uris == current_uris:
-        return False, "Already in year order (no dups)"
+    desired_uris = [it["uri"] for it in desired_items]
+    if desired_uris == current_uris:
+        return False, "In order"
+
+    moves = ordering.plan_moves(current_uris, desired_uris)
+    out_of_place = sum(1 for a, b in zip(current_uris, desired_uris) if a != b)
+    drift = f"{out_of_place} item(s) out of place, {len(moves)} move(s) needed"
 
     if dry_run:
-        return False, f"[dry-run] would reorder {len(ordered_uris)} items"
+        return False, f"[report-only] dry-run; {drift}"
+    if not apply:
+        return False, f"[report-only] {drift}; set REORDER_APPLY=1 to repair"
+    full_replace = bool(allow_full_replace)
+    if len(moves) > max_moves and not full_replace:
+        return False, (f"[report-only] {drift}; exceeds REORDER_MAX_MOVES={max_moves}, "
+                       "not applied (raise REORDER_MAX_MOVES or set ALLOW_FULL_REPLACE=1)")
 
     backup_path = backup_mod.write_backup(backup_dir, snapshot_id, current_uris, now_str=now_str)
-    expected_set = set(ordered_uris)
+    if full_replace:
+        print("[reorder] ALLOW_FULL_REPLACE=1: using full replace (last resort)",
+              file=sys.stderr)
+
     try:
-        client.replace_with_verify(token, ordered_uris, expected_set)
-    except PlaylistVerifyError as e:
-        # Verification failed — try to restore the original order from the backup.
+        if full_replace:
+            client.replace_with_verify(token, desired_uris, set(desired_uris))
+        else:
+            snap = snapshot_id
+            for m in moves:
+                snap = client.move_items(token, m["range_start"], m["insert_before"],
+                                         m["range_length"], snap)
+        _s, after = client.fetch_playlist(token)
+        actual_uris = [it["uri"] for it in after]
+        if actual_uris != desired_uris:
+            raise PlaylistVerifyError(
+                f"post-reorder verify failed: order differs from desired "
+                f"({len(actual_uris)} items vs {len(desired_uris)})")
+    except Exception as e:  # noqa: BLE001 - any failure mid-way must trigger restore
         try:
-            client.reorder(token, current_uris)
-        except Exception as restore_err:  # noqa: BLE001 - restore is best-effort
-            # CRITICAL: verify failed AND we couldn't put the playlist back. Do
-            # NOT claim a restore happened — the playlist may now be inconsistent.
+            if full_replace:
+                client.reorder(token, current_uris)
+            else:
+                _restore_via_moves(client, token, current_uris)
+        except Exception as restore_err:  # noqa: BLE001
+            # CRITICAL: the write failed AND we couldn't put the playlist back. Do
+            # NOT claim a restore happened -- the playlist may now be inconsistent.
             print(f"[reorder] restore FAILED after verify error: {restore_err}",
                   file=sys.stderr)
             alerting.send_failure_email(
@@ -341,7 +369,6 @@ def run_reorder(client, config, token, backup_dir, *, now_str, dry_run):
             )
             backup_mod.prune(backup_dir, keep=30)
             return False, f"Verify failed AND restore FAILED; backup at {backup_path} ({e})"
-        # Restore succeeded — alert that we recovered.
         alerting.send_failure_email(
             config,
             subject=f"{config.mail_subject_prefix} — REORDER VERIFY FAILED (restored)",
@@ -352,7 +379,8 @@ def run_reorder(client, config, token, backup_dir, *, now_str, dry_run):
         return False, f"Verify failed; restored ({e})"
 
     backup_mod.prune(backup_dir, keep=30)
-    return True, f"Reordered {len(ordered_uris)} items by year/artist/track (deduped)"
+    how = "full replace" if full_replace else f"{len(moves)} move(s)"
+    return True, f"Reordered {out_of_place} out-of-place item(s) via {how} ({drift})"
 
 
 # --------------------------------------------------------------------------- #
@@ -368,17 +396,6 @@ def _make_search_fn(session, token, sleep=time.sleep):
         return ((r.json().get("tracks") or {}).get("items")) or []
 
     return search_fn
-
-
-def _add_uris(session, token, playlist_id, uris, sleep=time.sleep):
-    if not uris:
-        return
-    url = PLAYLIST_ITEMS_TPL.format(playlist_id=playlist_id)
-    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-    for i in range(0, len(uris), 100):
-        batch = uris[i:i + 100]
-        request_json(session, "post", url, expect=201, sleep=sleep,
-                     headers=headers, json={"uris": batch}, timeout=30)
 
 
 @dataclass(frozen=True)
@@ -410,6 +427,7 @@ class PlaylistState:
     def __init__(self, snapshot_id=None, items=None):
         self.snapshot_id = snapshot_id
         self.items = list(items or [])
+        self.resolver = None
 
 
 def _log_nf(sinks, artist, song, reason, now_pt):
@@ -491,6 +509,8 @@ def process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
             "artist": tartist,
             "album_release_date": album.get("release_date") or "",
             "album_release_date_precision": album.get("release_date_precision"),
+            "album_name": album.get("name") or "",
+            "album_type": album.get("album_type") or "",
             "seen_key": key,
             "display_artist": artist,
             "display_song": song,
@@ -501,6 +521,10 @@ def process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
                 "recording_id": p.get("recording_id"),
                 "release_group_id": p.get("release_group_id"),
                 "release_date": p.get("release_date"),
+                "song": p.get("song"),
+                "album": p.get("album"),
+                "is_live": p.get("is_live"),
+                "artist_ids": p.get("artist_ids"),
             },
             "added_via": added_via,
         })
@@ -514,44 +538,113 @@ def process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
     return res
 
 
+def _item_view(c):
+    """The Spotify-side fields of a candidate, shaped like a playlist item."""
+    return {
+        "id": c.get("id"), "isrc": c.get("isrc"), "name": c.get("name"),
+        "artist": c.get("artist"),
+        "album_release_date": c.get("album_release_date"),
+        "album_release_date_precision": c.get("album_release_date_precision"),
+        "album_name": c.get("album_name"), "album_type": c.get("album_type"),
+    }
+
+
+def _resolve_candidate(resolver, c):
+    c["release"] = resolver.resolve(_item_view(c), kexp=c.get("kexp"),
+                                    first_aired_at=c.get("first_aired_at"))
+    return c["release"]
+
+
+def _state_keys(state, resolver):
+    items = state.items if state is not None else []
+    return [ordering.sort_key(it, resolver.info_for(it)) for it in items]
+
+
+def _plan_for(state, resolver, cands):
+    """Insertion ops for resolved `cands` against state.items (computed once)."""
+    new = [(ordering.sort_key(c, c["release"]), c["uri"]) for c in cands]
+    return ordering.plan_insertions(_state_keys(state, resolver), new)
+
+
+def _state_item(c):
+    d = _item_view(c)
+    d["uri"] = c["uri"]
+    return d
+
+
 def commit_adds(session, token, config, state, candidates, seen_keys, *, dry_run,
                 sinks, now_pt, ledger_path=None, resolver=None, skip_post=False):
     """The single place adds happen. Returns the number of candidates added.
 
-    POSTs first (unless dry_run / skip_post); only after that succeeds are the
-    feed, daily CSV, ledger, seen keys and in-memory playlist updated, so a
-    failed POST leaves every key unseen. `skip_post` is for callers that already
-    inserted the uris themselves (recovery canary).
+    Sorted insertion: every candidate's release date is resolved, the insertion
+    plan is computed ONCE against `state.items`, then ops are applied from the
+    END of the playlist backwards (POST with `position`). After each op
+    succeeds, its side effects (feed, daily CSV, ledger, seen key, in-memory
+    playlist) are committed, so a failure on op k leaves ops <k committed and
+    later candidates unseen for retry. `skip_post` is for callers that already
+    inserted the uris themselves (recovery canary). With no `state` the playlist
+    is treated as empty (production always passes state).
     """
     if not candidates:
         return 0
     ledger_path = ledger_path or ledger_mod.LEDGER_PATH
-    if not dry_run and not skip_post:
-        _add_uris(session, token, config.playlist_id,
-                  [c["uri"] for c in candidates if c.get("uri")])
-
+    resolver = ((state.resolver if state is not None else None) or resolver
+                or ReleaseDateResolver(mode="spotify_album"))
+    persist = sinks.persist and not dry_run
+    client = None if (dry_run or skip_post) else SpotifyClient(session, config)
     today_pt = now_pt.date()
-    entries = []
+
+    def commit_group(group):
+        entries = []
+        for c in group:
+            title = f'{c["display_artist"]} — {c["display_song"]}'
+            if sinks.feed:
+                feed_mod.append_item(FEED_PATH, title, c["track_url"], c["id"] or title,
+                                     c["first_aired_at"], max_items=config.feed_max_items)
+            if sinks.daily_csv:
+                daily_log_append(today_pt, c["display_artist"], c["display_song"],
+                                 c["track_url"], c["id"], now_pt=now_pt)
+            if persist:
+                entries.append(ledger_mod.entry_from_candidate(c, now_pt))
+            seen_keys.add(c["seen_key"])
+        if entries:
+            ledger_mod.append(ledger_path, entries)
+
     for c in candidates:
-        title = f'{c["display_artist"]} — {c["display_song"]}'
-        if sinks.feed:
-            feed_mod.append_item(FEED_PATH, title, c["track_url"], c["id"] or title,
-                                 c["first_aired_at"], max_items=config.feed_max_items)
-        if sinks.daily_csv:
-            daily_log_append(today_pt, c["display_artist"], c["display_song"],
-                             c["track_url"], c["id"], now_pt=now_pt)
-        if sinks.persist and not dry_run:
-            entries.append(ledger_mod.entry_from_candidate(c, now_pt))
-        seen_keys.add(c["seen_key"])
+        _resolve_candidate(resolver, c)
+    with_uri = [c for c in candidates if c.get("uri")]
+    by_uri = {}
+    for c in with_uri:
+        by_uri.setdefault(c["uri"], []).append(c)
+    ops = _plan_for(state, resolver, with_uri)
+
+    done = 0
+    try:
+        no_uri = [c for c in candidates if not c.get("uri")]
+        if no_uri:
+            commit_group(no_uri)
+            done += len(no_uri)
+        for op in ops:
+            if client is not None:
+                snap = client.insert_items(token, op["uris"], op["position"])
+                if state is not None and snap:
+                    state.snapshot_id = snap
+            group = [by_uri[u].pop(0) for u in op["uris"]]
+            commit_group(group)
+            done += len(group)
+            if state is not None:
+                state.items = ordering.apply_insertions(
+                    state.items,
+                    [{"position": op["position"], "uris": [_state_item(c) for c in group]}])
+    finally:
         if state is not None:
-            state.items.append({
-                "uri": c["uri"], "id": c["id"], "isrc": c["isrc"], "name": c["name"],
-                "artist": c["artist"], "album_release_date": c["album_release_date"],
-                "position": len(state.items),
-            })
-    if entries:
-        ledger_mod.append(ledger_path, entries)
-    return len(candidates)
+            for i, it in enumerate(state.items):
+                it["position"] = i
+        if persist:
+            if resolver.new_anomalies:
+                release_dates.record_anomalies(ANOMALIES_PATH, resolver.new_anomalies)
+            del resolver.new_anomalies[:]
+    return done
 
 
 # --------------------------------------------------------------------------- #
@@ -583,15 +676,22 @@ def run_backfill_if_needed(kx, session, token, config, seen, membership, *,
 
     seen_keys = set(seen.get("keys", []))
     total_feed = total_sp = 0
-    for d in _iter_weekdays(start_d, end_d):
-        start_pt, end_pt = show_window(d)
-        res = process_window(kx, session, token, config, start_pt, end_pt,
-                             seen_keys, membership, dry_run=dry_run,
-                             opts=opts, now_pt=now_pt)
-        n = commit_adds(session, token, config, state, res.candidates, seen_keys,
-                        dry_run=dry_run, sinks=LIVE_SINKS, now_pt=now_pt)
-        total_feed += n
-        total_sp += sum(1 for c in res.candidates if c.get("uri"))
+    try:
+        for d in _iter_weekdays(start_d, end_d):
+            start_pt, end_pt = show_window(d)
+            res = process_window(kx, session, token, config, start_pt, end_pt,
+                                 seen_keys, membership, dry_run=dry_run,
+                                 opts=opts, now_pt=now_pt)
+            n = commit_adds(session, token, config, state, res.candidates, seen_keys,
+                            dry_run=dry_run, sinks=LIVE_SINKS, now_pt=now_pt)
+            total_feed += n
+            total_sp += sum(1 for c in res.candidates if c.get("uri"))
+    except BaseException:
+        # Partially committed insertions must stay seen so a retry cannot re-add.
+        if not dry_run and seen.get("keys") != sorted(seen_keys):
+            seen["keys"] = sorted(seen_keys)
+            save_seen(seen)
+        raise
 
     if seen.get("keys") != sorted(seen_keys):
         seen["keys"] = sorted(seen_keys)
@@ -610,11 +710,14 @@ def run_live(kx, session, token, config, seen, membership, *, opts, now_pt, dry_
     res = process_window(kx, session, token, config, start_pt, end_pt,
                          seen_keys, membership, dry_run=dry_run,
                          opts=opts, now_pt=now_pt)
-    n = commit_adds(session, token, config, state, res.candidates, seen_keys,
-                    dry_run=dry_run, sinks=LIVE_SINKS, now_pt=now_pt)
-    if seen.get("keys") != sorted(seen_keys):
-        seen["keys"] = sorted(seen_keys)
-        save_seen(seen)
+    try:
+        n = commit_adds(session, token, config, state, res.candidates, seen_keys,
+                        dry_run=dry_run, sinks=LIVE_SINKS, now_pt=now_pt)
+    finally:
+        # Also on a mid-plan failure: earlier ops were committed and must stay seen.
+        if seen.get("keys") != sorted(seen_keys):
+            seen["keys"] = sorted(seen_keys)
+            save_seen(seen)
     return n, sum(1 for c in res.candidates if c.get("uri"))
 
 
@@ -635,11 +738,13 @@ def _sweep_window(kx, session, token, config, state, membership, seen, day, *,
         summary["failures"] += 1
         return
     summary["windows"] += 1
-    summary["added"] += commit_adds(session, token, config, state, res.candidates,
-                                    seen_keys, dry_run=dry_run, sinks=sinks,
-                                    now_pt=now_pt)
-    seen["keys"] = sorted(seen_keys)
-    save_seen(seen)
+    try:
+        summary["added"] += commit_adds(session, token, config, state, res.candidates,
+                                        seen_keys, dry_run=dry_run, sinks=sinks,
+                                        now_pt=now_pt)
+    finally:
+        seen["keys"] = sorted(seen_keys)
+        save_seen(seen)
 
 
 def maybe_sweep(kx, session, token, config, state, membership, *, now_pt, opts,
@@ -709,14 +814,31 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
     songs = []
     processed = []
 
+    resolver = (state.resolver if state is not None else None) \
+        or ReleaseDateResolver(mode="spotify_album")
+    dry_keys = []   # sort keys of the (unchanging) playlist, for dry-run planning
+    if dry_run:
+        dry_keys = _state_keys(state, resolver)
+
     def record(cands):
         for c in cands:
-            songs.append({
+            entry = {
                 "first_aired_at": c["first_aired_at"], "artist": c["display_artist"],
                 "song": c["display_song"], "spotify_id": c["id"], "uri": c["uri"],
                 "spotify_name": c["name"], "spotify_artist": c["artist"],
                 "album_release_date": c["album_release_date"],
-            })
+            }
+            if dry_run and c.get("uri"):
+                rel = _resolve_candidate(resolver, c)
+                ops = ordering.plan_insertions(
+                    dry_keys, [(ordering.sort_key(c, rel), c["uri"])])
+                entry.update({
+                    "release_date": rel.get("date"),
+                    "release_date_source": rel.get("source"),
+                    "version": rel.get("version"),
+                    "planned_position": ops[0]["position"],
+                })
+            songs.append(entry)
             month = (c["first_aired_at"] or "")[:7]
             per_month[month] = per_month.get(month, 0) + 1
             counts["new_songs"] += 1
@@ -755,12 +877,19 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
 
         if canary and cands:
             c = cands[0]
-            _add_uris(session, token, config.playlist_id, [c["uri"]])
-            _snap, fresh = SpotifyClient(session, config).fetch_playlist(token)
-            if not fresh or fresh[-1].get("uri") != c["uri"]:
+            _resolve_candidate(resolver, c)
+            p = _plan_for(state, resolver, [c])[0]["position"]
+            old = [it["uri"] for it in state.items]
+            expected = old[:p] + [c["uri"]] + old[p:]
+            sp_client = SpotifyClient(session, config)
+            snap = sp_client.insert_items(token, [c["uri"]], p)
+            if snap:
+                state.snapshot_id = snap
+            _snap, fresh = sp_client.fetch_playlist(token)
+            if [it.get("uri") for it in fresh] != expected:
                 msg = (f"canary failed: {c['uri']} ({c['display_artist']} — "
-                       f"{c['display_song']}) is not at the intended position "
-                       f"(end of playlist) after insertion")
+                       f"{c['display_song']}) is not at the intended position {p} "
+                       f"(of {len(old)} items) after insertion")
                 try:
                     alerting.send_failure_email(
                         config,
@@ -778,8 +907,14 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
             canary_done = True
             break
 
-        commit_adds(session, token, config, state, cands, seen_keys,
-                    dry_run=False, sinks=sinks, now_pt=now_pt)
+        try:
+            commit_adds(session, token, config, state, cands, seen_keys,
+                        dry_run=False, sinks=sinks, now_pt=now_pt)
+        except BaseException:
+            # Earlier ops of the plan were committed: keep them seen (day stays open).
+            seen["keys"] = sorted(seen_keys)
+            save_seen(seen)
+            raise
         record(cands)
         seen["keys"] = sorted(seen_keys)
         flags[f"recover_done_{d.isoformat()}"] = True
@@ -817,6 +952,21 @@ def _send_email(config, subject, body, smtp_factory=smtplib.SMTP):
         s.send_message(msg)
 
 
+def _todays_anomalies(now_pt):
+    """Release-date anomalies logged today (PT); a missing/odd file gives []."""
+    out = []
+    for e in ledger_mod.read(ANOMALIES_PATH):
+        try:
+            logged = datetime.fromisoformat(str(e.get("logged_at")))
+            if logged.tzinfo is None:
+                logged = logged.replace(tzinfo=timezone.utc)
+            if logged.astimezone(PT).date() == now_pt.date():
+                out.append(e)
+        except (TypeError, ValueError):
+            continue
+    return out
+
+
 def maybe_send_email(config, seen, near_report, *, now_pt, opts, smtp_factory=smtplib.SMTP):
     if not config.do_email:
         return False, "Email disabled"
@@ -840,7 +990,8 @@ def maybe_send_email(config, seen, near_report, *, now_pt, opts, smtp_factory=sm
 
     date_str = now_pt.date().isoformat()
     subject, body = emailer.render_daily(rows, near_report, date_str=date_str,
-                                         prefix=config.mail_subject_prefix)
+                                         prefix=config.mail_subject_prefix,
+                                         anomalies=_todays_anomalies(now_pt))
     if opts.email_test_mode:
         subject = "[TEST] " + subject
 
@@ -883,7 +1034,8 @@ def _spotify_work_pending(now_pt, seen) -> bool:
     return 7 <= now_pt.hour < 11
 
 
-def maybe_reorder(client, config, token, seen, *, now_pt, now_str, opts, dry_run):
+def maybe_reorder(client, config, token, seen, *, now_pt, now_str, opts, dry_run,
+                  resolver):
     if not config.do_reorder:
         return False, "Reorder disabled"
     ok, why = _gate_ok(now_pt, opts.reorder_hour, opts.reorder_min)
@@ -894,7 +1046,10 @@ def maybe_reorder(client, config, token, seen, *, now_pt, now_str, opts, dry_run
         return False, "Already reordered today"
 
     changed, reason = run_reorder(client, config, token, BACKUP_DIR,
-                                  now_str=now_str, dry_run=dry_run)
+                                  now_str=now_str, dry_run=dry_run, resolver=resolver,
+                                  apply=opts.reorder_apply,
+                                  allow_full_replace=opts.allow_full_replace,
+                                  max_moves=opts.reorder_max_moves)
     if not dry_run:
         seen.setdefault("flags", {})[key] = True
         save_seen(seen)
@@ -954,7 +1109,9 @@ def main(session=None, env=None, now=None):
         except ValueError:
             print("RECOVER_FROM / RECOVER_TO must be YYYY-MM-DD", file=sys.stderr)
             sys.exit(1)
+    resolver = None
     try:
+        resolver = ReleaseDateResolver(mode=mode_from_env(env))
         if recovery:
             # Recovery replaces the normal tick. A dry run touches nothing on
             # disk except data/recovery_plan.json (no dirs, feed, heartbeat).
@@ -965,6 +1122,7 @@ def main(session=None, env=None, now=None):
             token = sp.refresh_token()
             snap, pl_items = sp.fetch_playlist(token)
             state = PlaylistState(snap, pl_items)
+            state.resolver = resolver
             plan = run_recovery(kx, session, token, config, load_seen(), state,
                                 build_membership(state.items), opts=opts,
                                 now_pt=now_pt, dry_run=dry_run)
@@ -972,6 +1130,7 @@ def main(session=None, env=None, now=None):
                                   "days_processed": len(plan["days_processed"]),
                                   "days_remaining": plan["days_remaining"]}
             if not dry_run:
+                resolver.save()
                 alerting.write_heartbeat(
                     HEARTBEAT_PATH, now_str=now_pt.isoformat(), counts=counts,
                     extra={"coverage": audit_mod.latest_coverage()})
@@ -996,8 +1155,10 @@ def main(session=None, env=None, now=None):
         token = sp.refresh_token()
 
         # Pre-fetch the playlist once for add-time dedupe + the near-dupe report.
-        _snap, pl_items = sp.fetch_playlist(token)
+        # Cheap: one snapshot_id GET, paging only when the snapshot changed.
+        _snap, pl_items = sp.fetch_playlist_cached(token)
         state = PlaylistState(_snap, pl_items)
+        state.resolver = resolver
         membership = build_membership(state.items)
         near_report = classify(pl_items).report
 
@@ -1029,10 +1190,10 @@ def main(session=None, env=None, now=None):
         print(f"Email status: {sent} ({reason})")
 
         # Dedupe runs BEFORE reorder: dedupe's uri-based removal can re-add
-        # kept exact-URI copies via POST (which append to the playlist END),
-        # so reorder must run last -- its full ordered replace then covers
-        # any copies dedupe re-added, establishing the final sorted order
-        # over the already-deduped set.
+        # kept exact-URI copies via POST (which append to the playlist END).
+        # Reorder is now a repair-only, report-only-by-default drift check
+        # (in-place moves, never a daily full replace), so it runs last and
+        # reports (or, with REORDER_APPLY=1, fixes) any such out-of-place copies.
         deduped, why2, removed, report = maybe_dedupe(
             sp, config, token, load_seen(),
             now_pt=now_pt, now_str=now_str, opts=opts, dry_run=dry_run)
@@ -1042,14 +1203,23 @@ def main(session=None, env=None, now=None):
 
         changed, why = maybe_reorder(sp, config, token, load_seen(),
                                      now_pt=now_pt, now_str=now_str,
-                                     opts=opts, dry_run=dry_run)
+                                     opts=opts, dry_run=dry_run, resolver=resolver)
         print(f"Reorder status: {changed} ({why})")
+        counts["reorder"] = why
+
+        if not dry_run:
+            resolver.save()
 
         alerting.write_heartbeat(HEARTBEAT_PATH, now_str=now_pt.isoformat(), counts=counts,
                                  extra={"coverage": audit_mod.latest_coverage()})
     except SystemExit:
         raise
     except Exception as e:  # noqa: BLE001 - alert then re-raise so the Action shows red
+        if resolver is not None and not dry_run:
+            try:   # keep what was resolved (and cached) before the failure
+                resolver.save()
+            except Exception as save_err:  # noqa: BLE001
+                print(f"[release-dates] cache save failed: {save_err}", file=sys.stderr)
         try:
             alerting.send_failure_email(
                 config,

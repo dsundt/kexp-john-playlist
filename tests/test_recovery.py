@@ -179,7 +179,7 @@ def test_canary_success_adds_exactly_one_and_verifies(world, capsys):
 def test_canary_failure_aborts_alerts_and_records_nothing(world, monkeypatch):
     seed_week(world)
     world.playlist = [make_track("pre", "Old Artist", "Old Tune")]
-    world.post_position = "front"                    # lands at the wrong place
+    world.post_position = "end"                      # intended position 0, lands at the end
     sent = []
     monkeypatch.setattr(alerting, "send_failure_email",
                         lambda config, *, subject, body, **kw: sent.append((subject, body)))

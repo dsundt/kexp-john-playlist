@@ -112,3 +112,142 @@ def test_replace_with_verify_raises_on_mismatch(fake_session):
     sc=SpotifyClient(fake_session,c,sleep=lambda *_:None)
     with pytest.raises(PlaylistVerifyError):
         sc.replace_with_verify("tok",["u1","u2"],{"u1","u2"})
+
+
+# --------------------------------------------------------------------------- #
+# Cached prefetch, insert_items, move_items
+# --------------------------------------------------------------------------- #
+def _track(i, **album):
+    return {"uri": f"spotify:track:{i}", "id": str(i), "name": f"S{i}",
+            "artists": [{"name": "X"}],
+            "album": {"release_date": "2020", **album},
+            "external_ids": {"isrc": f"I{i}"}}
+
+
+def _gets(fake_session):
+    return [c for c in fake_session.calls if c["method"] == "get"]
+
+
+def test_fetch_playlist_items_carry_album_fields(fake_session):
+    from kexp.spotify_client import SpotifyClient
+    from tests.conftest import FakeResponse
+    fake_session.queue("get", FakeResponse(200, {"snapshot_id": "S"}))
+    fake_session.queue("get", FakeResponse(200, {"items": [{"track": _track(
+        1, name="Alb", album_type="compilation", release_date_precision="year")}]}))
+    _s, items = SpotifyClient(fake_session, _cfg(), sleep=lambda *_: None).fetch_playlist("t")
+    assert items[0]["album_name"] == "Alb"
+    assert items[0]["album_type"] == "compilation"
+    assert items[0]["album_release_date_precision"] == "year"
+    assert items[0]["album_release_date"] == "2020"
+
+
+def test_cached_prefetch_unchanged_snapshot_is_one_get(fake_session, tmp_path):
+    import json
+    from kexp.spotify_client import SpotifyClient
+    from tests.conftest import FakeResponse
+    cache = str(tmp_path / "pc.json")
+    json.dump({"snapshot_id": "S1", "items": [{"uri": "u1", "id": "1"}]}, open(cache, "w"))
+    fake_session.queue("get", FakeResponse(200, {"snapshot_id": "S1"}))
+    sc = SpotifyClient(fake_session, _cfg(), sleep=lambda *_: None)
+    snap, items = sc.fetch_playlist_cached("t", cache_path=cache)
+    assert snap == "S1" and items == [{"uri": "u1", "id": "1"}]
+    gets = _gets(fake_session)
+    assert len(gets) == 1 and not gets[0]["url"].endswith("/tracks")
+
+
+def test_cached_prefetch_changed_snapshot_repages_and_rewrites(fake_session, tmp_path):
+    import json
+    import os
+    from kexp.spotify_client import SpotifyClient
+    from tests.conftest import FakeResponse
+    cache = str(tmp_path / "sub" / "pc.json")
+    os.makedirs(os.path.dirname(cache))
+    json.dump({"snapshot_id": "OLD", "items": [{"uri": "stale"}]}, open(cache, "w"))
+    fake_session.queue("get", FakeResponse(200, {"snapshot_id": "NEW"}))
+    fake_session.queue("get", FakeResponse(200, {"items": [{"track": _track(1)}]}))
+    sc = SpotifyClient(fake_session, _cfg(), sleep=lambda *_: None)
+    snap, items = sc.fetch_playlist_cached("t", cache_path=cache)
+    assert snap == "NEW" and [i["uri"] for i in items] == ["spotify:track:1"]
+    assert len(_gets(fake_session)) == 2
+    saved = json.load(open(cache))
+    assert saved["snapshot_id"] == "NEW" and saved["items"] == items
+
+
+def test_cached_prefetch_corrupt_cache_repages(fake_session, tmp_path):
+    import json
+    from kexp.spotify_client import SpotifyClient
+    from tests.conftest import FakeResponse
+    cache = str(tmp_path / "pc.json")
+    open(cache, "w").write('{"snapshot_id": "S1", "items": [')   # truncated
+    fake_session.queue("get", FakeResponse(200, {"snapshot_id": "S1"}))
+    fake_session.queue("get", FakeResponse(200, {"items": [{"track": _track(1)}]}))
+    sc = SpotifyClient(fake_session, _cfg(), sleep=lambda *_: None)
+    _snap, items = sc.fetch_playlist_cached("t", cache_path=cache)
+    assert len(items) == 1 and len(_gets(fake_session)) == 2
+    assert json.load(open(cache))["snapshot_id"] == "S1"   # healed
+
+
+def test_cached_prefetch_missing_cache_pages_and_writes(fake_session, tmp_path):
+    import os
+    from kexp.spotify_client import SpotifyClient
+    from tests.conftest import FakeResponse
+    cache = str(tmp_path / "pc.json")
+    fake_session.queue("get", FakeResponse(200, {"snapshot_id": "S1"}))
+    fake_session.queue("get", FakeResponse(200, {"items": []}))
+    SpotifyClient(fake_session, _cfg(), sleep=lambda *_: None).fetch_playlist_cached(
+        "t", cache_path=cache)
+    assert os.path.exists(cache)
+
+
+def test_insert_items_body_and_snapshot(fake_session):
+    from kexp.spotify_client import SpotifyClient
+    from tests.conftest import FakeResponse
+    fake_session.queue("post", FakeResponse(201, {"snapshot_id": "S9"}))
+    sc = SpotifyClient(fake_session, _cfg(), sleep=lambda *_: None)
+    assert sc.insert_items("t", ["a", "b"], 5) == "S9"
+    c = fake_session.calls[0]
+    assert c["method"] == "post" and c["url"].endswith("/playlists/pl/tracks")
+    assert c["json"] == {"uris": ["a", "b"], "position": 5}
+
+
+def test_insert_items_rejects_over_100(fake_session):
+    import pytest
+    from kexp.spotify_client import SpotifyClient
+    sc = SpotifyClient(fake_session, _cfg(), sleep=lambda *_: None)
+    with pytest.raises(ValueError):
+        sc.insert_items("t", [f"u{i}" for i in range(101)], 0)
+    assert fake_session.calls == []
+
+
+def test_move_items_body_and_snapshot(fake_session):
+    from kexp.spotify_client import SpotifyClient
+    from tests.conftest import FakeResponse
+    fake_session.queue("put", FakeResponse(200, {"snapshot_id": "S2"}))
+    sc = SpotifyClient(fake_session, _cfg(), sleep=lambda *_: None)
+    assert sc.move_items("t", 3, 0, 2, "S1") == "S2"
+    c = fake_session.calls[0]
+    assert c["method"] == "put"
+    assert c["json"] == {"range_start": 3, "insert_before": 0, "range_length": 2,
+                         "snapshot_id": "S1"}
+
+
+def test_move_items_retries_429_with_retry_after(fake_session):
+    from kexp.spotify_client import SpotifyClient
+    from tests.conftest import FakeResponse
+    fake_session.queue("put", FakeResponse(429, headers={"Retry-After": "7"}),
+                       FakeResponse(200, {"snapshot_id": "S2"}))
+    sleeps = []
+    sc = SpotifyClient(fake_session, _cfg(), sleep=sleeps.append)
+    assert sc.move_items("t", 1, 0, 1, "S1") == "S2"
+    assert sleeps == [7.0]
+
+
+def test_insert_items_retries_429_with_retry_after(fake_session):
+    from kexp.spotify_client import SpotifyClient
+    from tests.conftest import FakeResponse
+    fake_session.queue("post", FakeResponse(429, headers={"Retry-After": "4"}),
+                       FakeResponse(201, {"snapshot_id": "S2"}))
+    sleeps = []
+    sc = SpotifyClient(fake_session, _cfg(), sleep=sleeps.append)
+    assert sc.insert_items("t", ["a"], 0) == "S2"
+    assert sleeps == [4.0]

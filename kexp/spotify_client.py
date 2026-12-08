@@ -11,16 +11,19 @@ read. `replace_with_verify` is for reorder only, and re-fetches + compares the
 resulting URI set before returning success — callers must back up first and restore
 from that backup if `PlaylistVerifyError` is raised.
 """
+import json
 import sys
 import time
 
 import requests
 
+from kexp.fileutil import atomic_write_json
 from kexp.http import request_json
 
 TOKEN_URL = "https://accounts.spotify.com/api/token"
 PLAYLIST_ITEMS_TPL = "https://api.spotify.com/v1/playlists/{playlist_id}/tracks"
 PLAYLIST_OBJECT_TPL = "https://api.spotify.com/v1/playlists/{playlist_id}"
+PLAYLIST_CACHE_PATH = "data/playlist_cache.json"
 
 
 class PlaylistVerifyError(RuntimeError):
@@ -69,22 +72,62 @@ class SpotifyClient:
             self.sleep(2 * (attempt + 1))
         raise last_exc
 
+    def get_snapshot_id(self, token):
+        """Single `GET .../playlists/{id}?fields=snapshot_id` call."""
+        obj_url = PLAYLIST_OBJECT_TPL.format(playlist_id=self.config.playlist_id)
+        obj_r = request_json(
+            self.session, "get", obj_url, expect=200, sleep=self.sleep,
+            headers={"Authorization": f"Bearer {token}"},
+            params={"fields": "snapshot_id"}, timeout=30,
+        )
+        return obj_r.json().get("snapshot_id")
+
+    def fetch_playlist_cached(self, token, cache_path=PLAYLIST_CACHE_PATH):
+        """Return (snapshot_id, items), paging only when the snapshot changed.
+
+        Reads the snapshot id first (one call). If `cache_path` holds the same
+        snapshot_id its items are returned with no paging; otherwise (changed,
+        missing or corrupt cache) the playlist is paged and the cache rewritten
+        atomically.
+        """
+        snapshot_id = self.get_snapshot_id(token)
+        if snapshot_id:
+            try:
+                with open(cache_path, encoding="utf-8") as f:
+                    cached = json.load(f)
+                if (isinstance(cached, dict) and cached.get("snapshot_id") == snapshot_id
+                        and isinstance(cached.get("items"), list)):
+                    return snapshot_id, cached["items"]
+            except FileNotFoundError:
+                pass
+            except (OSError, ValueError) as e:
+                print(f"[playlist-cache] unreadable {cache_path}: {e}; re-paging",
+                      file=sys.stderr)
+        items = self._page_items(token)
+        if snapshot_id:
+            try:
+                atomic_write_json(cache_path, {"snapshot_id": snapshot_id, "items": items},
+                                  indent=None)
+            except OSError as e:
+                print(f"[playlist-cache] could not write {cache_path}: {e}", file=sys.stderr)
+        return snapshot_id, items
+
     def fetch_playlist(self, token):
-        """Return (snapshot_id, items). Each item: uri,id,isrc,name,artist,album_release_date,position.
+        """Return (snapshot_id, items), always a full uncached read.
+
+        Item keys: uri,id,isrc,name,artist,album_release_date,album_name,
+        album_type,album_release_date_precision,position.
 
         `snapshot_id` is NOT present on the `GET .../tracks` paging response
         (only `items`/`next`) -- it lives on the playlist object itself, so
         it's fetched with a separate `GET .../playlists/{id}?fields=snapshot_id`.
         """
+        snapshot_id = self.get_snapshot_id(token)
+        return snapshot_id, self._page_items(token)
+
+    def _page_items(self, token):
         items = []
         headers = {"Authorization": f"Bearer {token}"}
-
-        obj_url = PLAYLIST_OBJECT_TPL.format(playlist_id=self.config.playlist_id)
-        obj_r = request_json(
-            self.session, "get", obj_url, expect=200, sleep=self.sleep,
-            headers=headers, params={"fields": "snapshot_id"}, timeout=30,
-        )
-        snapshot_id = obj_r.json().get("snapshot_id")
 
         url = PLAYLIST_ITEMS_TPL.format(playlist_id=self.config.playlist_id)
         limit = 100
@@ -110,6 +153,9 @@ class SpotifyClient:
                     "name": tr.get("name"),
                     "artist": ", ".join([a.get("name", "") for a in (tr.get("artists") or [])]),
                     "album_release_date": album.get("release_date") or "",
+                    "album_name": album.get("name") or "",
+                    "album_type": album.get("album_type") or "",
+                    "album_release_date_precision": album.get("release_date_precision") or "",
                     "position": position,
                 })
                 position += 1
@@ -117,7 +163,31 @@ class SpotifyClient:
                 offset += limit
             else:
                 break
-        return snapshot_id, items
+        return items
+
+    def insert_items(self, token, uris, position):
+        """Insert `uris` at `position` (POST, <=100 uris). Returns new snapshot_id."""
+        if len(uris) > 100:
+            raise ValueError("insert_items takes at most 100 uris per call")
+        url = PLAYLIST_ITEMS_TPL.format(playlist_id=self.config.playlist_id)
+        r = request_json(
+            self.session, "post", url, expect=201, sleep=self.sleep,
+            headers=self._auth_headers(token),
+            json={"uris": list(uris), "position": position}, timeout=30,
+        )
+        return r.json().get("snapshot_id")
+
+    def move_items(self, token, range_start, insert_before, range_length, snapshot_id):
+        """Reorder in place (PUT range_start/insert_before/range_length). Returns new snapshot_id."""
+        url = PLAYLIST_ITEMS_TPL.format(playlist_id=self.config.playlist_id)
+        r = request_json(
+            self.session, "put", url, expect=200, sleep=self.sleep,
+            headers=self._auth_headers(token),
+            json={"range_start": range_start, "insert_before": insert_before,
+                  "range_length": range_length, "snapshot_id": snapshot_id},
+            timeout=30,
+        )
+        return r.json().get("snapshot_id")
 
     def remove_duplicate_uris(self, token, snapshot_id, removals) -> None:
         """Remove duplicate occurrences of uris, uri-based (NOT positional).

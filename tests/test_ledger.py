@@ -11,7 +11,8 @@ from tests.test_sweep import PT
 
 SCHEMA = {"spotify_id", "isrc", "kexp_track_id", "artist", "song", "first_aired_at",
           "added_via", "release_date", "release_date_source",
-          "release_date_precision", "ledger_at"}
+          "release_date_precision", "ledger_at", "release_version",
+          "kexp_recording_id", "kexp_release_group_id", "kexp_artist_ids"}
 
 
 def entry(sid, song="S"):
@@ -45,9 +46,26 @@ def test_entry_from_candidate_schema():
         "artist": "Band", "song": "Tune",
         "first_aired_at": "2026-07-23T08:10:00-07:00", "added_via": "sweep",
         "release_date": "1999-05-01", "release_date_source": "spotify_album",
-        "release_date_precision": "day", "ledger_at": now.isoformat()}
+        "release_date_precision": "day", "ledger_at": now.isoformat(),
+        "release_version": None, "kexp_recording_id": None,
+        "kexp_release_group_id": None, "kexp_artist_ids": None}
     assert e["ledger_at"].endswith("-07:00")
     json.dumps(e)
+
+
+def test_entry_uses_resolved_release_and_extra_kexp_fields():
+    now = datetime(2026, 7, 23, 10, 6, tzinfo=PT)
+    c = candidate(
+        kexp={"track_id": "k1", "recording_id": "rec", "release_group_id": "rg",
+              "artist_ids": ["a1"]},
+        release={"date": "1971-03", "precision": "month", "source": "mb_recording",
+                 "version": "original"})
+    e = ledger.entry_from_candidate(c, now)
+    assert (e["release_date"], e["release_date_source"], e["release_date_precision"]) == (
+        "1971-03", "mb_recording", "month")
+    assert e["release_version"] == "original"
+    assert (e["kexp_recording_id"], e["kexp_release_group_id"], e["kexp_artist_ids"]) == (
+        "rec", "rg", ["a1"])
 
 
 def test_entry_without_release_date_and_precision_inference():

@@ -6,7 +6,22 @@ today's added-track rows and (optionally) a near-dupe report from
 """
 
 
-def render_daily(rows, near_dupe_report, *, date_str, prefix):
+MAX_ANOMALIES = 20
+
+
+def _anomaly_lines(anomalies):
+    lines = []
+    for a in list(anomalies)[:MAX_ANOMALIES]:
+        kinds = ", ".join(str(k) for k in (a.get("anomalies") or []))
+        lines.append(f"- {a.get('artist', '')} — {a.get('song', '')}: {kinds} "
+                     f"({a.get('date') or 'no date'}, {a.get('source') or 'unknown'})")
+    extra = len(anomalies) - MAX_ANOMALIES
+    if extra > 0:
+        lines.append(f"- (+{extra} more in data/release_anomalies.jsonl)")
+    return lines
+
+
+def render_daily(rows, near_dupe_report, *, date_str, prefix, anomalies=None):
     count = len(rows)
     subject = f"{prefix} — {date_str} ({count} track{'s' if count != 1 else ''})"
 
@@ -21,6 +36,10 @@ def render_daily(rows, near_dupe_report, *, date_str, prefix):
         f"Date: {date_str}\n"
         f"Tracks added: {count}\n\n{list_block}\n"
     )
+
+    if anomalies:
+        body += ("\nRelease dates — needs a look:\n"
+                 + "\n".join(_anomaly_lines(anomalies)) + "\n")
 
     if near_dupe_report:
         dupe_lines = []

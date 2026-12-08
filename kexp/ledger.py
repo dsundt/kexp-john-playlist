@@ -70,8 +70,14 @@ def _precision(date_str):
 
 
 def entry_from_candidate(c, now_pt) -> dict:
-    rd = c.get("album_release_date") or None
-    prec = (c.get("album_release_date_precision") or _precision(rd)) if rd else None
+    rel = c.get("release") or {}
+    if rel.get("date"):
+        rd, src, prec = rel["date"], rel.get("source"), rel.get("precision") or _precision(rel["date"])
+    else:   # no resolution: fall back to the Spotify album date
+        rd = c.get("album_release_date") or None
+        prec = (c.get("album_release_date_precision") or _precision(rd)) if rd else None
+        src = "spotify_album" if rd else None
+    kexp = c.get("kexp") or {}
     return {
         "spotify_id": c.get("id"),
         "isrc": c.get("isrc"),
@@ -81,7 +87,11 @@ def entry_from_candidate(c, now_pt) -> dict:
         "first_aired_at": c.get("first_aired_at"),
         "added_via": c.get("added_via", "live"),
         "release_date": rd,
-        "release_date_source": "spotify_album" if rd else None,
+        "release_date_source": src,
         "release_date_precision": prec,
+        "release_version": rel.get("version"),
+        "kexp_recording_id": kexp.get("recording_id"),
+        "kexp_release_group_id": kexp.get("release_group_id"),
+        "kexp_artist_ids": kexp.get("artist_ids"),
         "ledger_at": now_pt.isoformat(),
     }

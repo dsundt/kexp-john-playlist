@@ -454,7 +454,7 @@ def test_canary_without_a_verifiable_position_inserts_nothing(rw, matcher):
 # --------------------------------------------------------------------------- #
 # Failure isolation
 # --------------------------------------------------------------------------- #
-def test_search_error_leaves_the_entry_due_and_untouched(rw, matcher):
+def test_search_error_keeps_the_entry_and_pauses_it_without_an_attempt(rw, matcher):
     seed([{"artist": "Band A", "song": "Song A"}, {"artist": "Band B", "song": "Song B"}])
     before = load_q().entries[K("Band A", "Song A")]
     matcher.script[("Band A", "Song A")] = requests.HTTPError(
@@ -463,8 +463,11 @@ def test_search_error_leaves_the_entry_due_and_untouched(rw, matcher):
     s = retry_pass(rw)
 
     assert s["errors"] == 1 and s["none"] == 1
-    assert load_q().entries[K("Band A", "Song A")] == before
-    assert s["due_remaining"] == 1                    # still due next time
+    after = load_q().entries[K("Band A", "Song A")]
+    assert after["attempts"] == before["attempts"] == 0       # not counted as a try
+    assert after["status"] == before["status"]
+    assert after["next_retry_at"] == (NOW + timedelta(days=1)).isoformat()
+    assert s["due_remaining"] == 0                    # cooling down, due again tomorrow
 
 
 def test_mb_outage_falls_through_to_spotify_only_matching(rw):

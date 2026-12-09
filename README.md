@@ -116,7 +116,8 @@ file first, change the constants, then re-run the eval and `pytest`.
 also logged to `data/not_found.csv` with reason `near_miss`, marked seen, and queued for
 retry with status `review`. The daily email lists today's near misses under "Needs a look —
 possible matches NOT added:" (first 20, then `(+N more in data/near_misses.csv)`), and
-`data/coverage.json` records a `near_misses` count per audited day. To accept one, put its
+`data/coverage.json` records a `near_misses` count per audited day. The email is sent on a
+day with near misses even when no track was added. To accept one, put its
 Spotify id in `data/match_overrides.json` (see *Retry queue*) or add the track by hand.
 
 **MusicBrainz assist** (`kexp/mb_assist.py`). Used by L1 (when KEXP supplies a
@@ -306,8 +307,17 @@ humans; the queue is the source of truth for retries.
   (`spotify_id`, `uri`, `name`, `artist`, `score`, `reason`), `next_retry_at`, `airdate`,
   `recording_id`, `source` (`live`, `sweep`, `recovery`, `backfill` or `not_found_csv`).
 * **Seeding.** The first time the queue is loaded without a file it is seeded from
-  `data/not_found.csv` (idempotently, source `not_found_csv`, "historic"). A corrupt or
-  wrong-shaped queue file self-heals the same way. Writes are atomic.
+  `data/not_found.csv` (idempotently, source `not_found_csv`, "historic"). Legacy rows were
+  written unquoted; their artist/title boundary is recovered from the one comma *not*
+  followed by a space ("Tyler, The Creator,See You Again"), and a row where that is not
+  unique is never guessed at: it is not queued and its raw text is kept in
+  `meta.not_found_unparsed` for the owner to fix. A corrupt or wrong-shaped queue file
+  self-heals the same way; an invalid saved `attempts` counter is repaired to a number on
+  load (logged). Writes are atomic.
+* **Titles.** Plays are matched, logged and queued under KEXP's *original* title
+  ("Song (Live)" stays a live version for the matcher and for every retry, and an owner
+  override written from `near_misses.csv` names the queue entry); the cleaned title is only
+  used for display (feed, daily CSV).
 * **Backoff.** After each unsuccessful try: 1, 3, 7, 14 then 30 days; then every 30 days
   until 12 months after `first_seen`; afterwards yearly. An entry is never dropped; it leaves
   the queue only when its track is inserted, is found already in the playlist, or the owner
@@ -318,12 +328,19 @@ humans; the queue is the source of truth for retries.
   (`counts.retry.error`) but never aborts the tick and never marks anything seen. The daily
   email gets one line, `Retry queue: N waiting (M need a look)`, and `data/heartbeat.json`
   carries `retry_queue` stats.
-* **Feed rules.** A retry that lands a play aired *today* follows the normal live rules (feed
-  item, daily CSV, ledger). Older ones are inserted feed-silent (ledger only).
+* **Feed rules.** A retry that lands a play whose *known* airdate is today follows the normal
+  live rules (feed item, daily CSV, ledger). Older ones, and every entry seeded from
+  `not_found.csv` (its timestamp is the log time, not the airdate), are inserted feed-silent
+  (ledger only).
 * **Resolved only after a successful insert.** An entry is removed only if its insert POST
   succeeded (`commit_adds` marks it); if a POST fails the entry stays (its attempt is recorded
   so one bad candidate cannot hog every tick) and the queue is saved before the error
-  propagates. A search error leaves the entry untouched and due.
+  propagates. A second entry for the same track (another queue key) is resolved only after
+  that insert succeeded; only tracks in the playlist at the start of the pass resolve at
+  once. A Spotify error while matching (or fetching an override's track) keeps the entry
+  with its attempt count unchanged but pauses it for one day, so a persistent error cannot
+  take a retry slot every pass; an accept override that failed waits out that day too unless
+  the owner changes it, in which case it runs on the next pass.
 * **Review entries** are re-logged to `data/near_misses.csv` only when the best candidate
   changes.
 * **Historic gate.** Seeded `not_found_csv` entries are *not* worked by ordinary ticks until
@@ -360,8 +377,11 @@ the normal tick and cannot be combined with recovery mode (that exits non-zero).
 * **Bounded.** At most `RETRY_MAX` entries per run; run again to continue.
 * **Canary.** `RECOVER_CANARY=1` (the workflow's `canary`, real runs only) performs exactly
   one verified insertion and stops, as in recovery mode (and does *not* release the historic
-  gate). It prints `canary cannot verify positional insertion` and inserts nothing if no
-  candidate is planned before an existing item.
+  gate). Every match of the bounded batch is considered for a position before an existing
+  item; it prints `canary cannot verify positional insertion` and inserts nothing if none
+  is. The canary insert is journaled before its POST, so if the verification read fails its
+  ledger/feed/CSV outputs are still reconciled on the next run. `due_remaining` counts what
+  the next run would take, including accept overrides that are not yet due.
 * A real manual run also writes `data/retry_plan.json` as a report and, when it finishes
   without raising, releases the historic entries for the normal ticks.
 

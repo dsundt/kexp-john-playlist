@@ -1090,8 +1090,16 @@ def _canary_insert(session, token, config, state, resolver, cands, seen_keys, *,
     if picked is None:
         return None
     c, p = picked
+    c_sinks = sinks(c) if callable(sinks) else sinks
     old = [it["uri"] for it in state.items]
     expected = old[:p] + [c["uri"]] + old[p:]
+    if c_sinks.persist:
+        # Journal BEFORE the POST (like commit_adds): if the insert lands but the
+        # verification read fails or the position is wrong, the next run's
+        # reconcile_pending still owes this track its ledger/feed/CSV outputs.
+        pending_mod.add(PENDING_PATH, [
+            dict(c, sinks={"feed": c_sinks.feed, "daily_csv": c_sinks.daily_csv},
+                 day=now_pt.date().isoformat(), now=now_pt.isoformat())])
     sp_client = SpotifyClient(session, config)
     snap = sp_client.insert_items(
         token, [c["uri"]], _physical_position(state.items, p))
@@ -1112,8 +1120,9 @@ def _canary_insert(session, token, config, state, resolver, cands, seen_keys, *,
         raise RuntimeError(msg)
     # `sinks` may be a per-candidate chooser (the retry pass mixes live/historic).
     commit_adds(session, token, config, state, [c], seen_keys,
-                dry_run=False, sinks=sinks(c) if callable(sinks) else sinks,
-                now_pt=now_pt, skip_post=True)
+                dry_run=False, sinks=c_sinks, now_pt=now_pt, skip_post=True)
+    if c_sinks.persist:
+        pending_mod.remove_uris(PENDING_PATH, [c["uri"]])
     return c
 
 
@@ -1261,9 +1270,6 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
 # leaves the queue only when it is matched AND inserted (or already present, or
 # the owner rejects it in data/match_overrides.json).
 # --------------------------------------------------------------------------- #
-CANARY_MAX_CANDIDATES = 10
-
-
 def _fetch_track(session, token, track_id):
     """GET /v1/tracks/{id} -> the Spotify track object (429/5xx retried by request_json)."""
     r = request_json(session, "get", SPOTIFY_TRACK_URL_TPL.format(track_id=track_id),
@@ -1290,11 +1296,23 @@ def _aired_today(first_aired_at, now_pt):
     return d.astimezone(PT).date() == now_pt.astimezone(PT).date()
 
 
+def _retry_is_live(c, now_pt):
+    """Live feed rules only for a KNOWN airdate that is today. Entries seeded from
+    the legacy not_found.csv carry the log time, not the airdate: feed-silent."""
+    return bool(c.get("airdate_known")) and _aired_today(c.get("first_aired_at"), now_pt)
+
+
 def _retry_sinks_for(now_pt):
-    """Per-candidate sinks: today's airdate -> live feed rules, older -> feed-silent."""
+    """Per-candidate sinks: known airdate today -> live feed rules, else feed-silent."""
     def pick(c):
-        return LIVE_SINKS if _aired_today(c.get("first_aired_at"), now_pt) else RETRY_SINKS
+        return LIVE_SINKS if _retry_is_live(c, now_pt) else RETRY_SINKS
     return pick
+
+
+def _track_membership(tr, artist, song):
+    """A one-track (ids, isrcs, safe_keys) membership tuple."""
+    tid, isrc, _tname, _tartist, safe_key = _track_view(tr, artist, song)
+    return ({tid} if tid else set(), {isrc} if isrc else set(), {safe_key})
 
 
 def run_retry_pass(session, token, config, state, membership, *, now_pt, dry_run,
@@ -1318,9 +1336,9 @@ def run_retry_pass(session, token, config, state, membership, *, now_pt, dry_run
             summary["rejected"] += 1
 
     include_historic = bool(manual or q.meta.get("historic_released"))
-    accept_keys = [k for k, v in ov.items() if isinstance(v, dict) and "accept" in v]
+    accepts = {k: v["accept"] for k, v in ov.items() if isinstance(v, dict) and "accept" in v}
     batch = q.due(now_pt, limit=max(0, int(retry_max)),
-                  include_historic=include_historic, force_keys=accept_keys)
+                  include_historic=include_historic, force_keys=accepts)
     summary["processed"] = len(batch)
 
     resolver = (state.resolver if state is not None else None) \
@@ -1330,8 +1348,12 @@ def run_retry_pass(session, token, config, state, membership, *, now_pt, dry_run
     do_canary = bool(canary and manual and not dry_run)
     canary_result = None
     records = []
-    pairs = []          # insert candidates: {"rec", "entry", "cand", "layer", "bc"}
+    pairs = []          # insert candidates: {"rec", "entry", "cand", "layer", "bc", "mem"}
+    dependents = []     # entries whose track is a planned insert of this pass
     seen_keys = set()   # throwaway: an entry is resolved only if its key lands here
+    # Membership CONFIRMED at the start of the pass; `membership` itself also
+    # grows with this pass's planned (not yet posted) inserts.
+    confirmed = tuple(set(x) for x in membership)
     ok = False
 
     try:
@@ -1351,12 +1373,17 @@ def run_retry_pass(session, token, config, state, membership, *, now_pt, dry_run
                 else:
                     m = _match_play(search_fn, assist, artist, song,
                                     e.get("recording_id"))
-            except Exception as exc:  # noqa: BLE001 - entry untouched, stays due
+            except Exception as exc:  # noqa: BLE001 - entry kept, paused for a cooldown
                 print(f"[retry] {artist} — {song}: {type(exc).__name__}: {exc}",
                       file=sys.stderr)
                 rec["status"] = "error"
                 rec["reason"] = f"{type(exc).__name__}: {exc}"
                 summary["errors"] += 1
+                if not dry_run:
+                    # Attempts unchanged, but a persistent error must not take a
+                    # retry slot every pass (an override honours it too until
+                    # the owner changes it).
+                    q.record_error(key, now=now_pt, override=accept or None)
                 continue
 
             tr = m.get("track")
@@ -1370,15 +1397,33 @@ def run_retry_pass(session, token, config, state, membership, *, now_pt, dry_run
             layer = m.get("layer")
 
             if confidence == "high":
-                if _already_present(tr, artist, song, membership):
+                if _already_present(tr, artist, song, confirmed):
                     q.resolve(key)
                     rec["status"] = "already_present"
                     summary["already_present"] += 1
                     continue
+                if _already_present(tr, artist, song, membership):
+                    # Same track as an insert planned earlier in THIS pass: it is
+                    # resolved only once that insert is confirmed (see finally).
+                    planned = next((p for p in pairs
+                                    if _already_present(tr, artist, song, p["mem"])), None)
+                    if planned is not None:
+                        rec["status"] = "already_present" if dry_run else "pending"
+                        dependents.append({"rec": rec, "entry": e, "of": planned,
+                                           "layer": layer, "bc": bc})
+                        continue
+                    q.resolve(key)
+                    rec["status"] = "already_present"
+                    summary["already_present"] += 1
+                    continue
+                rid = e.get("recording_id")
                 cand = _candidate_from_track(
-                    tr, {"airdate": e.get("airdate") or e.get("first_seen")},
+                    tr, {"airdate": e.get("airdate") or e.get("first_seen"),
+                         "recording_id": rid},
                     artist, song, "retry", "retry::" + key, now_pt)
-                cand["kexp"] = {}
+                cand["kexp"] = {"recording_id": rid} if rid else {}
+                cand["airdate_known"] = bool(e.get("airdate")
+                                             and e.get("source") != "not_found_csv")
                 _remember_in_membership(tr, artist, song, membership)
                 if dry_run:
                     rec["status"] = "would_add"
@@ -1387,7 +1432,7 @@ def run_retry_pass(session, token, config, state, membership, *, now_pt, dry_run
                 else:
                     rec["status"] = "pending"
                 pairs.append({"rec": rec, "entry": e, "cand": cand, "layer": layer,
-                              "bc": bc})
+                              "bc": bc, "mem": _track_membership(tr, artist, song)})
             elif confidence == "review":
                 rec["status"] = "review"
                 summary["review"] += 1
@@ -1409,8 +1454,10 @@ def run_retry_pass(session, token, config, state, membership, *, now_pt, dry_run
         if pairs and not dry_run:
             cands = [p["cand"] for p in pairs]
             if do_canary:
+                # The whole bounded batch is searched for a verifiable position;
+                # still at most one POST.
                 done = _canary_insert(session, token, config, state, resolver,
-                                      cands[:CANARY_MAX_CANDIDATES], seen_keys,
+                                      cands, seen_keys,
                                       sinks=_retry_sinks_for(now_pt), now_pt=now_pt)
                 canary_result = "ok" if done is not None else "unverifiable"
                 if done is None:
@@ -1420,8 +1467,8 @@ def run_retry_pass(session, token, config, state, membership, *, now_pt, dry_run
                 else:
                     print("canary OK")
             else:
-                today_c = [c for c in cands if _aired_today(c["first_aired_at"], now_pt)]
-                older_c = [c for c in cands if not _aired_today(c["first_aired_at"], now_pt)]
+                today_c = [c for c in cands if _retry_is_live(c, now_pt)]
+                older_c = [c for c in cands if not _retry_is_live(c, now_pt)]
                 if today_c:
                     commit_adds(session, token, config, state, today_c, seen_keys,
                                 dry_run=False, sinks=LIVE_SINKS, now_pt=now_pt)
@@ -1444,13 +1491,27 @@ def run_retry_pass(session, token, config, state, membership, *, now_pt, dry_run
                         q.record_attempt(p["entry"]["key"], now=now_pt,
                                          status="pending", layer=p["layer"],
                                          best_candidate=p["bc"])
+            for d in dependents:
+                if d["of"]["cand"]["seen_key"] in seen_keys:
+                    q.resolve(d["entry"]["key"])        # its track's insert succeeded
+                    d["rec"]["status"] = "already_present"
+                    summary["already_present"] += 1
+                else:
+                    d["rec"]["status"] = "not_added"     # stays queued
+                    if not ok:
+                        q.record_attempt(d["entry"]["key"], now=now_pt,
+                                         status="pending", layer=d["layer"],
+                                         best_candidate=d["bc"])
             if ok and manual and not do_canary:
                 q.meta["historic_released"] = True
             q.save(RETRY_QUEUE_PATH)
         summary["resolved"] = (summary["added"] + summary["already_present"]
                                + summary["rejected"])
+        # Same eligibility as batch selection (forced accept overrides included);
+        # entries resolved by this pass are already gone from `q`.
         summary["due_remaining"] = len(q.due(now_pt, limit=10 ** 9,
-                                             include_historic=include_historic))
+                                             include_historic=include_historic,
+                                             force_keys=accepts))
         summary["queue"] = q.stats(now_pt)
         if do_canary:
             summary["canary"] = canary_result

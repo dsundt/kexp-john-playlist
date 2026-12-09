@@ -1,0 +1,2 @@
+timestamp,artist,song,candidate,spotify_id,reason
+2026-12-09T07:01:30.783350-08:00,The Jimi Hendrix Experience,May This Be Love,Jimi Hendrix — May This Be Love,1Y6Dv0tWYUP3Za2Es9FUL2,artist_token_overlap

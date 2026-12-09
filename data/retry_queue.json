@@ -140,6 +140,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "amy and the riffers|the morning show theme": {
+   "key": "amy and the riffers|the morning show theme",
+   "artist": "Amy and the Riffers",
+   "song": "The Morning Show Theme",
+   "first_seen": "2026-12-09T07:01:30.783350-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:01:30.783350-08:00",
+   "airdate": "2025-09-11T07:02:36-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "andrea mom booker kid|the morning show theme": {
    "key": "andrea mom booker kid|the morning show theme",
    "artist": "Andrea (mom) Booker (kid)",
@@ -154,6 +169,21 @@
    "airdate": "2025-08-15T20:02:31.834333-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "andrew joslyn and passenger string quartet|youll never walk alone": {
+   "key": "andrew joslyn and passenger string quartet|youll never walk alone",
+   "artist": "Andrew Joslyn and Passenger String Quartet",
+   "song": "You'll Never Walk Alone",
+   "first_seen": "2026-12-09T07:01:30.783350-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:01:30.783350-08:00",
+   "airdate": "2025-09-30T09:56:36-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "angus in the morning|would it kill you to play some rod stewart": {
    "key": "angus in the morning|would it kill you to play some rod stewart",
@@ -1204,6 +1234,21 @@
    "airdate": "2026-12-08T07:41:53.142283-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "david bowie|heroes heros helden morning show secret double probation remix": {
+   "key": "david bowie|heroes heros helden morning show secret double probation remix",
+   "artist": "David Bowie",
+   "song": "Heroes , Héros, Helden (Morning Show Secret-Double-Probation REMIX)",
+   "first_seen": "2026-12-09T07:01:30.783350-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:01:30.783350-08:00",
+   "airdate": "2025-09-23T08:56:08-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "david bowie|never play to the gallery": {
    "key": "david bowie|never play to the gallery",
@@ -4055,6 +4100,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "robert smith|songs of a lost world track by track": {
+   "key": "robert smith|songs of a lost world track by track",
+   "artist": "Robert Smith",
+   "song": "Songs of a Lost World' track-by-track",
+   "first_seen": "2026-12-09T07:01:30.783350-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:01:30.783350-08:00",
+   "airdate": "2025-09-25T09:57:40-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "roberta flack with donny hathaway|where is the love": {
    "key": "roberta flack with donny hathaway|where is the love",
    "artist": "Roberta Flack with Donny Hathaway",
@@ -4415,6 +4475,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "smashing orange|all girls are mine": {
+   "key": "smashing orange|all girls are mine",
+   "artist": "Smashing Orange",
+   "song": "All Girls Are Mine",
+   "first_seen": "2026-12-09T07:01:30.783350-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:01:30.783350-08:00",
+   "airdate": "2025-09-17T09:41:20-07:00",
+   "recording_id": "6e05d562-b7f0-4746-b0b8-3b5afbeec620",
+   "source": "recovery"
+  },
   "smashing pumpkins|daydream im going crazy": {
    "key": "smashing pumpkins|daydream im going crazy",
    "artist": "Smashing Pumpkins",
@@ -4519,6 +4594,21 @@
    "airdate": "2025-08-15T19:56:06.001116-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "steve carlisle|wkrp in cincinnati main theme": {
+   "key": "steve carlisle|wkrp in cincinnati main theme",
+   "artist": "Steve Carlisle",
+   "song": "WKRP In Cincinnati (Main Theme)",
+   "first_seen": "2026-12-09T07:01:30.783350-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:01:30.783350-08:00",
+   "airdate": "2025-09-18T07:02:42-07:00",
+   "recording_id": "4cd564ac-f7ac-4de3-869b-7bdf54ebc0e0",
+   "source": "recovery"
   },
   "steve mason|dry the rain": {
    "key": "steve mason|dry the rain",
@@ -5015,6 +5105,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "the jimi hendrix experience|may this be love": {
+   "key": "the jimi hendrix experience|may this be love",
+   "artist": "The Jimi Hendrix Experience",
+   "song": "May This Be Love",
+   "first_seen": "2026-12-09T07:01:30.783350-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "1Y6Dv0tWYUP3Za2Es9FUL2",
+    "uri": "spotify:track:1Y6Dv0tWYUP3Za2Es9FUL2",
+    "name": "May This Be Love",
+    "artist": "Jimi Hendrix",
+    "score": 0.75,
+    "reason": "artist_token_overlap"
+   },
+   "next_retry_at": "2026-12-10T07:01:30.783350-08:00",
+   "airdate": "2025-09-18T09:58:00-07:00",
+   "recording_id": "cbe61be5-c2e3-4cdb-975f-682d7a58d026",
+   "source": "recovery"
+  },
   "the klf|3 a m eternal": {
    "key": "the klf|3 a m eternal",
    "artist": "The KLF",
@@ -5480,6 +5592,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "trent reznor nine inch nails|inducting the cure": {
+   "key": "trent reznor nine inch nails|inducting the cure",
+   "artist": "Trent Reznor (Nine Inch Nails)",
+   "song": "Inducting The Cure",
+   "first_seen": "2026-12-09T07:01:30.783350-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:01:30.783350-08:00",
+   "airdate": "2025-09-25T07:05:48-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "turnstile|i wanna be adored": {
    "key": "turnstile|i wanna be adored",
    "artist": "Turnstile",
@@ -5779,6 +5906,21 @@
    "airdate": "2025-11-21T08:43:21.584966-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "|me and giuliani down by the school yard a true story": {
+   "key": "|me and giuliani down by the school yard a true story",
+   "artist": "!!!",
+   "song": "Me and Giuliani Down by the School Yard (A True Story)",
+   "first_seen": "2026-12-09T07:01:30.783350-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:01:30.783350-08:00",
+   "airdate": "2025-09-30T09:24:00-07:00",
+   "recording_id": "a9b5980e-3152-4c5d-8cc0-185c53fe97d4",
+   "source": "recovery"
   },
   "坂本龍一|anger": {
    "key": "坂本龍一|anger",

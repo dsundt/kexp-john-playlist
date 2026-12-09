@@ -1,35 +1,654 @@
 {
-  "generated_at": "2026-12-09T06:50:46.981659-08:00",
+  "generated_at": "2026-12-09T07:01:30.783350-08:00",
   "dry_run": false,
   "from": "2025-09-01",
   "to": "2025-09-30",
   "max_days": 30,
   "days_processed": [
-    "2025-09-01"
+    "2025-09-02",
+    "2025-09-03",
+    "2025-09-04",
+    "2025-09-05",
+    "2025-09-08",
+    "2025-09-09",
+    "2025-09-10",
+    "2025-09-11",
+    "2025-09-12",
+    "2025-09-15",
+    "2025-09-16",
+    "2025-09-17",
+    "2025-09-18",
+    "2025-09-19",
+    "2025-09-22",
+    "2025-09-23",
+    "2025-09-24",
+    "2025-09-25",
+    "2025-09-26",
+    "2025-09-29",
+    "2025-09-30"
   ],
-  "days_remaining": 21,
+  "days_remaining": 0,
   "counts": {
-    "plays_examined": 6,
-    "new_songs": 1,
-    "already_present": 0,
-    "not_found": 1,
-    "near_misses": 0,
+    "plays_examined": 85,
+    "new_songs": 61,
+    "already_present": 15,
+    "not_found": 8,
+    "near_misses": 1,
     "search_errors": 0
   },
   "per_month": {
-    "2025-09": 1
+    "2025-09": 61
   },
   "songs": [
     {
-      "first_aired_at": "2025-09-02T09:03:13-07:00",
-      "artist": "South",
-      "song": "Paint the Silence",
-      "spotify_id": "0ataoVjOR9w2WHA8FAWFSQ",
-      "uri": "spotify:track:0ataoVjOR9w2WHA8FAWFSQ",
-      "spotify_name": "Paint the Silence",
-      "spotify_artist": "South",
-      "album_release_date": "2001-03-26"
+      "first_aired_at": "2025-09-02T08:55:54-07:00",
+      "artist": "Pet Shop Boys",
+      "song": "Single",
+      "spotify_id": "6MDgwBex0WtFAfynsWdvjy",
+      "uri": "spotify:track:6MDgwBex0WtFAfynsWdvjy",
+      "spotify_name": "Single - 2018 Remaster",
+      "spotify_artist": "Pet Shop Boys",
+      "album_release_date": "2001-06-06"
+    },
+    {
+      "first_aired_at": "2025-09-02T08:26:12-07:00",
+      "artist": "Boyish",
+      "song": "BIG",
+      "spotify_id": "7hVAMvFjjTSgWENFHyaSei",
+      "uri": "spotify:track:7hVAMvFjjTSgWENFHyaSei",
+      "spotify_name": "BIG",
+      "spotify_artist": "Boyish",
+      "album_release_date": "2025-09-12"
+    },
+    {
+      "first_aired_at": "2025-09-02T08:02:59-07:00",
+      "artist": "Nation Of Language",
+      "song": "September Again",
+      "spotify_id": "068kLruVinypNfFPEujjSK",
+      "uri": "spotify:track:068kLruVinypNfFPEujjSK",
+      "spotify_name": "September Again",
+      "spotify_artist": "Nation of Language",
+      "album_release_date": "2020-05-22"
+    },
+    {
+      "first_aired_at": "2025-09-02T07:18:25-07:00",
+      "artist": "Jeff Buckley",
+      "song": "Hallelujah",
+      "spotify_id": "3pRaLNL3b8x5uBOcsgvdqM",
+      "uri": "spotify:track:3pRaLNL3b8x5uBOcsgvdqM",
+      "spotify_name": "Hallelujah",
+      "spotify_artist": "Jeff Buckley",
+      "album_release_date": "1994"
+    },
+    {
+      "first_aired_at": "2025-09-03T08:18:20-07:00",
+      "artist": "Ben Harper",
+      "song": "Ground on Down",
+      "spotify_id": "6THh5CL5PYf7OqOq9pTqNb",
+      "uri": "spotify:track:6THh5CL5PYf7OqOq9pTqNb",
+      "spotify_name": "Ground On Down",
+      "spotify_artist": "Ben Harper",
+      "album_release_date": "1995-01-01"
+    },
+    {
+      "first_aired_at": "2025-09-03T07:19:38-07:00",
+      "artist": "SAULT",
+      "song": "Up All Night",
+      "spotify_id": "1BgNyVVjxMKaSrDkdFsITj",
+      "uri": "spotify:track:1BgNyVVjxMKaSrDkdFsITj",
+      "spotify_name": "Up All Night",
+      "spotify_artist": "SAULT",
+      "album_release_date": "2019-05-05"
+    },
+    {
+      "first_aired_at": "2025-09-03T07:15:43-07:00",
+      "artist": "RIO KOSTA",
+      "song": "Follow the River",
+      "spotify_id": "4lqy6A33h6N9Yy1GhLkD93",
+      "uri": "spotify:track:4lqy6A33h6N9Yy1GhLkD93",
+      "spotify_name": "Follow The River",
+      "spotify_artist": "RIO KOSTA",
+      "album_release_date": "2025-07-18"
+    },
+    {
+      "first_aired_at": "2025-09-08T09:26:46-07:00",
+      "artist": "Oasis",
+      "song": "Slide Away",
+      "spotify_id": "1CZpWzCvN6fl2WslWTyPn2",
+      "uri": "spotify:track:1CZpWzCvN6fl2WslWTyPn2",
+      "spotify_name": "Slide Away",
+      "spotify_artist": "Oasis",
+      "album_release_date": "1994-08-29"
+    },
+    {
+      "first_aired_at": "2025-09-08T09:07:14-07:00",
+      "artist": "Dean Johnson",
+      "song": "The Man in the Booth",
+      "spotify_id": "1Wj9MDcpnVU8FxMF0umYTy",
+      "uri": "spotify:track:1Wj9MDcpnVU8FxMF0umYTy",
+      "spotify_name": "The Man in the Booth",
+      "spotify_artist": "Dean Johnson",
+      "album_release_date": "2025-08-22"
+    },
+    {
+      "first_aired_at": "2025-09-08T09:02:58-07:00",
+      "artist": "Jimmie Rodgers",
+      "song": "No Hard Times",
+      "spotify_id": "3UVw93cr2L7sjeC4RURIFa",
+      "uri": "spotify:track:3UVw93cr2L7sjeC4RURIFa",
+      "spotify_name": "No Hard Times",
+      "spotify_artist": "Jimmie Rodgers",
+      "album_release_date": "2002-09-09"
+    },
+    {
+      "first_aired_at": "2025-09-08T09:01:58-07:00",
+      "artist": "Patsy Cline",
+      "song": "Strange",
+      "spotify_id": "3mLFWKN8pi8JtdtcG3Hlnx",
+      "uri": "spotify:track:3mLFWKN8pi8JtdtcG3Hlnx",
+      "spotify_name": "Strange",
+      "spotify_artist": "Patsy Cline",
+      "album_release_date": "2004-06-22"
+    },
+    {
+      "first_aired_at": "2025-09-08T08:23:41-07:00",
+      "artist": "Lou Reed",
+      "song": "What's Good",
+      "spotify_id": "5WJvuQmRqVF2NODVnlpySE",
+      "uri": "spotify:track:5WJvuQmRqVF2NODVnlpySE",
+      "spotify_name": "What's Good (The Thesis)",
+      "spotify_artist": "Lou Reed",
+      "album_release_date": "1992"
+    },
+    {
+      "first_aired_at": "2025-09-08T07:58:20-07:00",
+      "artist": "The Chemical Brothers feat. Beck",
+      "song": "Skipping Like A Stone",
+      "spotify_id": "6yjhWDg1b5YW3Vkr52Mf4L",
+      "uri": "spotify:track:6yjhWDg1b5YW3Vkr52Mf4L",
+      "spotify_name": "Skipping Like A Stone (feat. Beck)",
+      "spotify_artist": "The Chemical Brothers, Beck",
+      "album_release_date": "2023-09-08"
+    },
+    {
+      "first_aired_at": "2025-09-08T07:16:14-07:00",
+      "artist": "Neon Indian",
+      "song": "Sleep Paralysist",
+      "spotify_id": "6WhBbRBPffNazuC8lE2AmT",
+      "uri": "spotify:track:6WhBbRBPffNazuC8lE2AmT",
+      "spotify_name": "Sleep Paralysist",
+      "spotify_artist": "Neon Indian",
+      "album_release_date": "2010-02-23"
+    },
+    {
+      "first_aired_at": "2025-09-09T09:59:53-07:00",
+      "artist": "English Teacher",
+      "song": "R&B",
+      "spotify_id": "0HzQIsuZfE1xy5MDG2Pi8r",
+      "uri": "spotify:track:0HzQIsuZfE1xy5MDG2Pi8r",
+      "spotify_name": "R&B",
+      "spotify_artist": "English Teacher",
+      "album_release_date": "2024-04-12"
+    },
+    {
+      "first_aired_at": "2025-09-09T08:27:32-07:00",
+      "artist": "Chatham Rise",
+      "song": "Splinter",
+      "spotify_id": "6G7EbOpBr8ufhfweU1e4G9",
+      "uri": "spotify:track:6G7EbOpBr8ufhfweU1e4G9",
+      "spotify_name": "Splinter",
+      "spotify_artist": "Chatham Rise",
+      "album_release_date": "2025-07-25"
+    },
+    {
+      "first_aired_at": "2025-09-09T08:20:23-07:00",
+      "artist": "Sofie Royer",
+      "song": "AUTO",
+      "spotify_id": "6e0cofC3xE1aU6n9kueTGE",
+      "uri": "spotify:track:6e0cofC3xE1aU6n9kueTGE",
+      "spotify_name": "AUTO",
+      "spotify_artist": "Sofie Royer",
+      "album_release_date": "2025-08-27"
+    },
+    {
+      "first_aired_at": "2025-09-09T07:35:06-07:00",
+      "artist": "Racing Mount Pleasant",
+      "song": "Your New Place",
+      "spotify_id": "2QfA2znZln0n0k2zdo91RZ",
+      "uri": "spotify:track:2QfA2znZln0n0k2zdo91RZ",
+      "spotify_name": "Your New Place",
+      "spotify_artist": "Racing Mount Pleasant",
+      "album_release_date": "2025-08-15"
+    },
+    {
+      "first_aired_at": "2025-09-10T09:59:36-07:00",
+      "artist": "Billy Preston",
+      "song": "Nothing From Nothing",
+      "spotify_id": "72PoJMDfdaw9gGECgA9kTZ",
+      "uri": "spotify:track:72PoJMDfdaw9gGECgA9kTZ",
+      "spotify_name": "Nothing From Nothing",
+      "spotify_artist": "Billy Preston",
+      "album_release_date": "1974-01-01"
+    },
+    {
+      "first_aired_at": "2025-09-10T09:41:14-07:00",
+      "artist": "British Sea Power",
+      "song": "Carrion",
+      "spotify_id": "5EbBzsb6CPIjzNUCZSVFGk",
+      "uri": "spotify:track:5EbBzsb6CPIjzNUCZSVFGk",
+      "spotify_name": "Carrion",
+      "spotify_artist": "Sea Power",
+      "album_release_date": "2003"
+    },
+    {
+      "first_aired_at": "2025-09-10T08:55:09-07:00",
+      "artist": "Cocteau Twins",
+      "song": "Iceblink Luck",
+      "spotify_id": "0Coai3QxvjCXWMhVN1hpgE",
+      "uri": "spotify:track:0Coai3QxvjCXWMhVN1hpgE",
+      "spotify_name": "Iceblink Luck",
+      "spotify_artist": "Cocteau Twins",
+      "album_release_date": "1990-09-17"
+    },
+    {
+      "first_aired_at": "2025-09-10T08:17:19-07:00",
+      "artist": "The Clash",
+      "song": "Lost in the Supermarket",
+      "spotify_id": "72boGlgSwUK01n44O2tOCv",
+      "uri": "spotify:track:72boGlgSwUK01n44O2tOCv",
+      "spotify_name": "Lost in the Supermarket - Remastered",
+      "spotify_artist": "The Clash",
+      "album_release_date": "1979"
+    },
+    {
+      "first_aired_at": "2025-09-10T08:00:18-07:00",
+      "artist": "Winter",
+      "song": "Misery",
+      "spotify_id": "4vlCL86ZEAPoZWJ4Io03AD",
+      "uri": "spotify:track:4vlCL86ZEAPoZWJ4Io03AD",
+      "spotify_name": "Misery",
+      "spotify_artist": "Winter, Horse Jumper of Love",
+      "album_release_date": "2025-08-22"
+    },
+    {
+      "first_aired_at": "2025-09-10T07:56:24-07:00",
+      "artist": "The Beths",
+      "song": "Straight Line Was a Lie",
+      "spotify_id": "1KpAjuTO2M9eYnaGz6uoTc",
+      "uri": "spotify:track:1KpAjuTO2M9eYnaGz6uoTc",
+      "spotify_name": "Straight Line Was A Lie",
+      "spotify_artist": "The Beths",
+      "album_release_date": "2025-08-29"
+    },
+    {
+      "first_aired_at": "2025-09-10T07:21:02-07:00",
+      "artist": "Alabama Shakes",
+      "song": "Another Life",
+      "spotify_id": "4Lm0T3gbhQ7XTGL0xTsGYr",
+      "uri": "spotify:track:4Lm0T3gbhQ7XTGL0xTsGYr",
+      "spotify_name": "Another Life",
+      "spotify_artist": "Alabama Shakes",
+      "album_release_date": "2026-08-28"
+    },
+    {
+      "first_aired_at": "2025-09-11T09:59:15-07:00",
+      "artist": "Ben Lee",
+      "song": "Float On",
+      "spotify_id": "18T6TkEUdwgCe6YtNzMVZw",
+      "uri": "spotify:track:18T6TkEUdwgCe6YtNzMVZw",
+      "spotify_name": "Float On",
+      "spotify_artist": "Ben Lee",
+      "album_release_date": "2005-06-26"
+    },
+    {
+      "first_aired_at": "2025-09-11T08:00:42-07:00",
+      "artist": "Rocket",
+      "song": "Act Like Your Title",
+      "spotify_id": "17sGgozY2dvHMzXehRrJW8",
+      "uri": "spotify:track:17sGgozY2dvHMzXehRrJW8",
+      "spotify_name": "Act Like Your Title",
+      "spotify_artist": "Rocket",
+      "album_release_date": "2025-10-03"
+    },
+    {
+      "first_aired_at": "2025-09-11T07:21:17-07:00",
+      "artist": "Interpol",
+      "song": "NYC",
+      "spotify_id": "4PAR0Zp6Mbu3p6NKYClgBr",
+      "uri": "spotify:track:4PAR0Zp6Mbu3p6NKYClgBr",
+      "spotify_name": "NYC",
+      "spotify_artist": "Interpol",
+      "album_release_date": "2002-08-20"
+    },
+    {
+      "first_aired_at": "2025-09-11T07:15:30-07:00",
+      "artist": "Radiohead",
+      "song": "How to Disappear Completely",
+      "spotify_id": "2rtGaCAeYtmcIvuZsvgTf6",
+      "uri": "spotify:track:2rtGaCAeYtmcIvuZsvgTf6",
+      "spotify_name": "How to Disappear Completely",
+      "spotify_artist": "Radiohead",
+      "album_release_date": "2000-10-02"
+    },
+    {
+      "first_aired_at": "2025-09-12T08:14:07-07:00",
+      "artist": "Nirvana",
+      "song": "In Bloom",
+      "spotify_id": "30HCB1FoE77IfGRyNv4eFq",
+      "uri": "spotify:track:30HCB1FoE77IfGRyNv4eFq",
+      "spotify_name": "In Bloom",
+      "spotify_artist": "Nirvana",
+      "album_release_date": "1991-09-26"
+    },
+    {
+      "first_aired_at": "2025-09-12T07:55:27-07:00",
+      "artist": "Phantogram & Whethan",
+      "song": "In My Head",
+      "spotify_id": "7Iyle1JwCd6kIv8YiVf9DQ",
+      "uri": "spotify:track:7Iyle1JwCd6kIv8YiVf9DQ",
+      "spotify_name": "In My Head",
+      "spotify_artist": "Phantogram, Whethan",
+      "album_release_date": "2025-10-31"
+    },
+    {
+      "first_aired_at": "2025-09-12T07:14:35-07:00",
+      "artist": "Sigur Rós",
+      "song": "Glósóli",
+      "spotify_id": "2lLMgGcaNiw1MXjM9UKyR1",
+      "uri": "spotify:track:2lLMgGcaNiw1MXjM9UKyR1",
+      "spotify_name": "Glósóli - 2025 Remaster",
+      "spotify_artist": "Sigur Rós",
+      "album_release_date": "2025-09-12"
+    },
+    {
+      "first_aired_at": "2025-09-16T09:55:31-07:00",
+      "artist": "The Waterboys",
+      "song": "Don't Bang the Drum",
+      "spotify_id": "1wH9h2SCneswenjG1GfLIh",
+      "uri": "spotify:track:1wH9h2SCneswenjG1GfLIh",
+      "spotify_name": "Don't Bang the Drum - 2004 Remaster",
+      "spotify_artist": "The Waterboys",
+      "album_release_date": "1985-09-16"
+    },
+    {
+      "first_aired_at": "2025-09-16T09:42:34-07:00",
+      "artist": "Catherine Wheel",
+      "song": "Kill Rhythm",
+      "spotify_id": "713SXpm5C6kzeVLUZ7hgO9",
+      "uri": "spotify:track:713SXpm5C6kzeVLUZ7hgO9",
+      "spotify_name": "Kill Rhythm",
+      "spotify_artist": "Catherine Wheel",
+      "album_release_date": "1993-07-20"
+    },
+    {
+      "first_aired_at": "2025-09-16T09:26:02-07:00",
+      "artist": "The Youth Play",
+      "song": "If We Just Ever Were",
+      "spotify_id": "7H0tCj2WAWA1yMdJ1Wjl0i",
+      "uri": "spotify:track:7H0tCj2WAWA1yMdJ1Wjl0i",
+      "spotify_name": "If We Just Ever Were",
+      "spotify_artist": "The Youth Play",
+      "album_release_date": "2024-06-19"
+    },
+    {
+      "first_aired_at": "2025-09-16T09:22:19-07:00",
+      "artist": "Talking Heads",
+      "song": "Psycho Killer",
+      "spotify_id": "2T42dHq61RCZKioz0Cn0vR",
+      "uri": "spotify:track:2T42dHq61RCZKioz0Cn0vR",
+      "spotify_name": "Psycho Killer - 2024 Remaster",
+      "spotify_artist": "Talking Heads",
+      "album_release_date": "1977-09-16"
+    },
+    {
+      "first_aired_at": "2025-09-16T09:02:31-07:00",
+      "artist": "Sleater‐Kinney",
+      "song": "Entertain",
+      "spotify_id": "0Sq6xHWDpECstZ76RKavQY",
+      "uri": "spotify:track:0Sq6xHWDpECstZ76RKavQY",
+      "spotify_name": "Entertain",
+      "spotify_artist": "Sleater-Kinney",
+      "album_release_date": "2005-05-24"
+    },
+    {
+      "first_aired_at": "2025-09-16T08:19:52-07:00",
+      "artist": "UNKLE feat. Big in Japan",
+      "song": "The Answer",
+      "spotify_id": "5U5TRUkP8P2di7yZ8pVSPf",
+      "uri": "spotify:track:5U5TRUkP8P2di7yZ8pVSPf",
+      "spotify_name": "The Answer",
+      "spotify_artist": "UNKLE, Big In Japan (Baltimore)",
+      "album_release_date": "2010-09-12"
+    },
+    {
+      "first_aired_at": "2025-09-16T07:57:26-07:00",
+      "artist": "Nourished by Time",
+      "song": "When the War Is Over",
+      "spotify_id": "6CSpmRlGT82RrGNJotD9gJ",
+      "uri": "spotify:track:6CSpmRlGT82RrGNJotD9gJ",
+      "spotify_name": "When The War Is Over",
+      "spotify_artist": "Nourished by Time",
+      "album_release_date": "2025-08-22"
+    },
+    {
+      "first_aired_at": "2025-09-16T07:26:42-07:00",
+      "artist": "Talk Talk",
+      "song": "Ascension Day",
+      "spotify_id": "3xViFAeMraq0E875zyOXfd",
+      "uri": "spotify:track:3xViFAeMraq0E875zyOXfd",
+      "spotify_name": "Ascension Day",
+      "spotify_artist": "Talk Talk",
+      "album_release_date": "1991"
+    },
+    {
+      "first_aired_at": "2025-09-16T07:05:14-07:00",
+      "artist": "Talk Talk",
+      "song": "Desire",
+      "spotify_id": "24mWDWqPfWj4LhRBmwPNL4",
+      "uri": "spotify:track:24mWDWqPfWj4LhRBmwPNL4",
+      "spotify_name": "Desire",
+      "spotify_artist": "Talk Talk",
+      "album_release_date": "2003-03-25"
+    },
+    {
+      "first_aired_at": "2025-09-17T09:56:58-07:00",
+      "artist": "The Brian Jonestown Massacre",
+      "song": "That Girl Suicide",
+      "spotify_id": "7MtRaWtxz3MTITNBXSkJWK",
+      "uri": "spotify:track:7MtRaWtxz3MTITNBXSkJWK",
+      "spotify_name": "That Girl Suicide",
+      "spotify_artist": "The Brian Jonestown Massacre",
+      "album_release_date": "2008-06-09"
+    },
+    {
+      "first_aired_at": "2025-09-17T09:03:35-07:00",
+      "artist": "The Boo Radleys",
+      "song": "I Hang Suspended",
+      "spotify_id": "69X8nvvTGF0ilvXVGyjujq",
+      "uri": "spotify:track:69X8nvvTGF0ilvXVGyjujq",
+      "spotify_name": "I Hang Suspended",
+      "spotify_artist": "The Boo Radleys",
+      "album_release_date": "1993-08-16"
+    },
+    {
+      "first_aired_at": "2025-09-17T08:54:44-07:00",
+      "artist": "Medicine",
+      "song": "A Short Happy Life",
+      "spotify_id": "7LJKY9KgcZTy2cEzUf4Tc4",
+      "uri": "spotify:track:7LJKY9KgcZTy2cEzUf4Tc4",
+      "spotify_name": "A Short Happy Life",
+      "spotify_artist": "Medicine",
+      "album_release_date": "1992"
+    },
+    {
+      "first_aired_at": "2025-09-18T07:58:37-07:00",
+      "artist": "The Chemical Brothers",
+      "song": "Where Do I Begin",
+      "spotify_id": "3oSEK4SrwRNkdkAXigagSb",
+      "uri": "spotify:track:3oSEK4SrwRNkdkAXigagSb",
+      "spotify_name": "Where Do I Begin",
+      "spotify_artist": "The Chemical Brothers",
+      "album_release_date": "1997-01-01"
+    },
+    {
+      "first_aired_at": "2025-09-22T09:28:06-07:00",
+      "artist": "Stereolab",
+      "song": "Miss Modular",
+      "spotify_id": "0rjmjw66MN5qDr8jAEOi5k",
+      "uri": "spotify:track:0rjmjw66MN5qDr8jAEOi5k",
+      "spotify_name": "Miss Modular",
+      "spotify_artist": "Stereolab",
+      "album_release_date": "1997"
+    },
+    {
+      "first_aired_at": "2025-09-22T08:26:21-07:00",
+      "artist": "shame",
+      "song": "Cowards Around",
+      "spotify_id": "046dPCw2ZcqmD5oBcpOdBO",
+      "uri": "spotify:track:046dPCw2ZcqmD5oBcpOdBO",
+      "spotify_name": "Cowards Around",
+      "spotify_artist": "shame",
+      "album_release_date": "2025-09-05"
+    },
+    {
+      "first_aired_at": "2025-09-22T08:01:44-07:00",
+      "artist": "The Horrors",
+      "song": "Hologram",
+      "spotify_id": "5UDWg4WCYA3R5lydLVz1FO",
+      "uri": "spotify:track:5UDWg4WCYA3R5lydLVz1FO",
+      "spotify_name": "Hologram",
+      "spotify_artist": "The Horrors",
+      "album_release_date": "2017-09-22"
+    },
+    {
+      "first_aired_at": "2025-09-22T07:21:59-07:00",
+      "artist": "Cut Copy",
+      "song": "Children of Fairlight",
+      "spotify_id": "3WFYMmVwnVeIGRFJ2L8Tqx",
+      "uri": "spotify:track:3WFYMmVwnVeIGRFJ2L8Tqx",
+      "spotify_name": "Children of Fairlight",
+      "spotify_artist": "Cut Copy",
+      "album_release_date": "2025-09-05"
+    },
+    {
+      "first_aired_at": "2025-09-22T07:18:16-07:00",
+      "artist": "Nation of Language",
+      "song": "Can't Face Another One",
+      "spotify_id": "30NYedLY0oYNxAHne8NePL",
+      "uri": "spotify:track:30NYedLY0oYNxAHne8NePL",
+      "spotify_name": "Can't Face Another One",
+      "spotify_artist": "Nation of Language",
+      "album_release_date": "2025-09-19"
+    },
+    {
+      "first_aired_at": "2025-09-23T09:22:30-07:00",
+      "artist": "Fatboy Slim",
+      "song": "Santa Cruz",
+      "spotify_id": "0sncbOweRadWYYIE6bbXA4",
+      "uri": "spotify:track:0sncbOweRadWYYIE6bbXA4",
+      "spotify_name": "Santa Cruz",
+      "spotify_artist": "Fatboy Slim",
+      "album_release_date": "1996-01-01"
+    },
+    {
+      "first_aired_at": "2025-09-24T09:23:15-07:00",
+      "artist": "T. Rex",
+      "song": "Jeepster",
+      "spotify_id": "4X3QeeEOEZwNxrJGXTyhqe",
+      "uri": "spotify:track:4X3QeeEOEZwNxrJGXTyhqe",
+      "spotify_name": "Jeepster",
+      "spotify_artist": "T. Rex",
+      "album_release_date": "2018-04-20"
+    },
+    {
+      "first_aired_at": "2025-09-24T07:03:41-07:00",
+      "artist": "The Cure",
+      "song": "Last Dance",
+      "spotify_id": "4muRKfZjpRvjoi4eAOAYot",
+      "uri": "spotify:track:4muRKfZjpRvjoi4eAOAYot",
+      "spotify_name": "Last Dance - 2010 Remaster",
+      "spotify_artist": "The Cure",
+      "album_release_date": "1989-05-02"
+    },
+    {
+      "first_aired_at": "2025-09-25T09:43:29-07:00",
+      "artist": "The Cure",
+      "song": "Push",
+      "spotify_id": "3oP4cJTo55Wc07vqoix8Z9",
+      "uri": "spotify:track:3oP4cJTo55Wc07vqoix8Z9",
+      "spotify_name": "Push - 2006 Remaster",
+      "spotify_artist": "The Cure",
+      "album_release_date": "1985-08-26"
+    },
+    {
+      "first_aired_at": "2025-09-25T09:18:33-07:00",
+      "artist": "The Cure",
+      "song": "End",
+      "spotify_id": "6zDdjqBxNeSWIVHuMV7r1E",
+      "uri": "spotify:track:6zDdjqBxNeSWIVHuMV7r1E",
+      "spotify_name": "End - 2022 Remaster",
+      "spotify_artist": "The Cure",
+      "album_release_date": "1992-04-21"
+    },
+    {
+      "first_aired_at": "2025-09-25T08:18:39-07:00",
+      "artist": "The Cure",
+      "song": "The Blood",
+      "spotify_id": "3bvm2dCCH4sNYS1YBDP5mN",
+      "uri": "spotify:track:3bvm2dCCH4sNYS1YBDP5mN",
+      "spotify_name": "The Blood - 2006 Remaster",
+      "spotify_artist": "The Cure",
+      "album_release_date": "1985-08-26"
+    },
+    {
+      "first_aired_at": "2025-09-25T07:56:48-07:00",
+      "artist": "The Cure",
+      "song": "The Perfect Girl",
+      "spotify_id": "2no26rATSaJiyhZCyxKApg",
+      "uri": "spotify:track:2no26rATSaJiyhZCyxKApg",
+      "spotify_name": "The Perfect Girl - 2006 Remaster",
+      "spotify_artist": "The Cure",
+      "album_release_date": "1987-05-25"
+    },
+    {
+      "first_aired_at": "2025-09-25T07:54:28-07:00",
+      "artist": "The Cure",
+      "song": "Boys Don’t Cry",
+      "spotify_id": "2RKDbMwtJgKc76H9oPo7Cl",
+      "uri": "spotify:track:2RKDbMwtJgKc76H9oPo7Cl",
+      "spotify_name": "Boys Don't Cry",
+      "spotify_artist": "The Cure",
+      "album_release_date": "2001-11-13"
+    },
+    {
+      "first_aired_at": "2025-09-25T07:21:47-07:00",
+      "artist": "The Cure",
+      "song": "A Forest",
+      "spotify_id": "3l2SINoScnEFQv37SgUuvf",
+      "uri": "spotify:track:3l2SINoScnEFQv37SgUuvf",
+      "spotify_name": "A Forest - Tree Mix; 2018 Remaster [Remastered]",
+      "spotify_artist": "The Cure, Mark Saunders",
+      "album_release_date": "1990-11-20"
+    },
+    {
+      "first_aired_at": "2025-09-30T08:17:33-07:00",
+      "artist": "The Beths",
+      "song": "Take",
+      "spotify_id": "5bS7ajbQ4ZZDksu9ryAvXu",
+      "uri": "spotify:track:5bS7ajbQ4ZZDksu9ryAvXu",
+      "spotify_name": "Take",
+      "spotify_artist": "The Beths",
+      "album_release_date": "2025-08-29"
+    },
+    {
+      "first_aired_at": "2025-09-30T07:16:23-07:00",
+      "artist": "Stevie Wonder",
+      "song": "Sir Duke",
+      "spotify_id": "5C4Rolkoq8kqcsUibowcOu",
+      "uri": "spotify:track:5C4Rolkoq8kqcsUibowcOu",
+      "spotify_name": "Sir Duke",
+      "spotify_artist": "Stevie Wonder",
+      "album_release_date": "1976-09-28"
     }
-  ],
-  "canary": "ok"
+  ]
 }

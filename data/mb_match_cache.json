@@ -4660,5 +4660,30 @@
   "first_release_date": "1997-05-21",
   "recording_id": "9e2ad5bc-c6f9-40d2-a36f-3122ee2072a3",
   "_at": "2026-12-09T16:43:02.996254+00:00"
+ },
+ "rec:ae3ae963-b60f-4c8b-b20e-501b84d323a8|lol tolhurst": {
+  "isrcs": [
+   "GBENL2303609"
+  ],
+  "aliases": [
+   "Laurence Andrew Tolhurst",
+   "Tolhurst"
+  ],
+  "length_ms": 384186,
+  "first_release_date": "2023-07-24",
+  "recording_id": "ae3ae963-b60f-4c8b-b20e-501b84d323a8",
+  "_at": "2026-12-09T16:45:12.606759+00:00"
+ },
+ "rec:04f469c4-5fe4-4007-b754-595cf0896e7d|lcd soundsystem": {
+  "isrcs": [
+   "USSM11509673"
+  ],
+  "aliases": [
+   "LCD sound system"
+  ],
+  "length_ms": 266000,
+  "first_release_date": "2015-12-24",
+  "recording_id": "04f469c4-5fe4-4007-b754-595cf0896e7d",
+  "_at": "2026-12-09T16:45:14.703597+00:00"
  }
 }

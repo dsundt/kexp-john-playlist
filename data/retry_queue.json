@@ -4130,6 +4130,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "robyn hitchcock and emma swift|just like a woman": {
+   "key": "robyn hitchcock and emma swift|just like a woman",
+   "artist": "Robyn Hitchcock & Emma Swift",
+   "song": "Just Like A Woman",
+   "first_seen": "2026-12-09T07:18:43.477587-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:18:43.477587-08:00",
+   "airdate": "2026-12-09T07:08:52-08:00",
+   "recording_id": null,
+   "source": "live"
+  },
   "royksopp feat fever ray and trentemøller|what else is there": {
    "key": "royksopp feat fever ray and trentemøller|what else is there",
    "artist": "Röyksopp feat. Fever Ray & Trentemøller",

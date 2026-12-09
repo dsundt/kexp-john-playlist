@@ -6,3 +6,11 @@ timestamp,artist,song,candidate,spotify_id,reason
 2026-12-09T08:03:42.149596-08:00,Grateful Dead,The Music Never Stopped,Grateful Dead — The Music Never Stopped - 2006 Remaster,5hRUPmgL0a8DhERk8TEJcZ,duration_mismatch
 2026-12-09T08:03:42.149596-08:00,The John Barry Orchestra,James Bond Theme,John Barry Seven & Orchestra — The James Bond Theme,1UlG0wAey5c5Papjs81W5V,artist_token_overlap
 2026-12-09T08:35:04.276611-08:00,John Lennon and The Plastic Ono Band (with the Flux Fiddlers),Imagine,John Lennon — Imagine - Remastered,2Vey1OZ8sG2aYYdj7mv043,missing_co_artist
+2026-12-09T10:18:15.880271-08:00,Queen & David Bowie,Under Pressure (vocals only),"Queen, David Bowie — Under Pressure (feat. David Bowie)",2nrG5UtAcqXbYttu7MXP1p,unclassified_decoration
+2026-12-09T10:18:15.880271-08:00,Andrew Gold feat. Cynthia Fee,Thank You for Being a Friend,Andrew Gold — Thank You for Being a Friend,2LvvGWNSVvxmlH2GE9Byyl,duration_mismatch
+2026-12-09T10:18:15.880271-08:00,INXS,What You Need,INXS — What You Need,1g4fzocmQFCCW2RsFqWKD0,duration_mismatch
+2026-12-09T10:18:15.880271-08:00,Desire,Under Your Spell,Desire — Under Your Spell,481LRO5e3f80UgtsPbnkdk,duration_mismatch
+2026-12-09T10:18:15.880271-08:00,Pete Seeger,We Shall Overcome,Pete Seeger — We Shall Overcome,2XKUNFRqUFg9ugFI3WWzWQ,duration_mismatch
+2026-12-09T10:18:15.880271-08:00,Rhiannon Giddens,We Rise (Original),Rhiannon Giddens — We Rise - Original Mix,63GV8gO5GpLgOs4SCw4jcy,unclassified_decoration
+2026-12-09T10:18:15.880271-08:00,Sigur Rós,Sæglópur,Sigur Rós — Sæglópur,3OAf2iksV6MRLzqtUglTDq,duration_mismatch
+2026-12-09T10:18:15.880271-08:00,The Fixx,Stand or Fall,The Fixx — Stand or Fall,0JOJ2SmO1S2dVFGOrayuzx,duration_mismatch

@@ -1421,7 +1421,8 @@ def run_retry_pass(session, token, config, state, membership, *, now_pt, dry_run
                     tr, {"airdate": e.get("airdate") or e.get("first_seen"),
                          "recording_id": rid},
                     artist, song, "retry", "retry::" + key, now_pt)
-                cand["kexp"] = {"recording_id": rid} if rid else {}
+                # keep the queued title: the version classifier reads kexp["song"]
+                cand["kexp"] = {"recording_id": rid, "song": song} if rid else {"song": song}
                 cand["airdate_known"] = bool(e.get("airdate")
                                              and e.get("source") != "not_found_csv")
                 _remember_in_membership(tr, artist, song, membership)

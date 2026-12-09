@@ -35,9 +35,6 @@ NEGATIVE_TTL_DAYS = 30    # a cached "nothing found" is re-asked after this
 POSITIVE_TTL_DAYS = 180   # a cached recording (ISRCs, aliases) is refreshed after this
 
 _ASIDE_RE = re.compile(r"\([^)]*\)|\[[^\]]*\]|[\"“”„][^\"“”„]*[\"“”„]")
-_SEP_RE = re.compile(
-    r"\s+(?:feat\.?|ft\.?|featuring|with|w/|&|and|x|vs\.?|v\.)\s+|\s*[,;/]\s*|\s+/\s+",
-    re.I)
 
 
 def _empty():
@@ -60,8 +57,7 @@ def _primary(artist):
     """First credited name of a KEXP artist string (asides removed)."""
     s = _ASIDE_RE.sub(" ", artist or "")
     s = re.sub(r"\s+", " ", s).strip()
-    first = _SEP_RE.split(s, maxsplit=1)[0].strip()
-    return first or s
+    return matching.parse_play(s, "").primary or s
 
 
 def _song_core(song):

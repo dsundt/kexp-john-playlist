@@ -429,3 +429,39 @@ def test_retry_pass_survives_a_corrupt_attempt_counter(rw, matcher):
     s = retry_pass(rw)
     assert s["none"] == 1
     assert load_q().entries[K("Nobody", "Nothing")]["attempts"] == 1
+
+
+# --------------------------------------------------------------------------- #
+# 4850581307: mb_assist keys on the same primary artist as matching.parse_play
+# --------------------------------------------------------------------------- #
+def test_mb_assist_primary_splits_on_plus_like_parse_play(tmp_path):
+    from tests.test_mb_assist import FakeMB, _assist
+    body = {"id": "r", "isrcs": [], "artist-credit": [
+        {"name": "Beta", "artist": {"name": "Beta", "aliases": [{"name": "Beta Alias"}]},
+         "joinphrase": " & "},
+        {"name": "Alpha", "artist": {"name": "Alpha", "aliases": [{"name": "Alpha Alias"}]}}]}
+    out = _assist(tmp_path, FakeMB({"/recording/r": body})).lookup(
+        "Alpha + Beta", "S", recording_id="r")
+    assert out["aliases"] == ["Alpha Alias"]          # not Beta's (first-credit fallback)
+
+
+# --------------------------------------------------------------------------- #
+# 4850581310: the retry candidate keeps the queued title for version detection
+# --------------------------------------------------------------------------- #
+def test_retry_candidate_keeps_the_queued_title_in_kexp(rw, matcher, monkeypatch):
+    from kexp.release_dates import ReleaseDateResolver
+    seen = []
+    orig = ReleaseDateResolver.resolve
+
+    def spy(self, item, kexp=None, first_aired_at=None):
+        seen.append(dict(kexp or {}))
+        return orig(self, item, kexp=kexp, first_aired_at=first_aired_at)
+
+    monkeypatch.setattr(ReleaseDateResolver, "resolve", spy)
+    t = trk("spLIVELIVELI", "Band A", "Song A (Live)")
+    rw.catalog.append(t)
+    seed([{"artist": "Band A", "song": "Song A (Live)", "recording_id": "rec-live"}])
+    matcher.script[("Band A", "Song A (Live)")] = high(t)
+    retry_pass(rw, dry_run=True)
+    assert seen and all(k.get("song") == "Song A (Live)" for k in seen)
+    assert seen[0].get("recording_id") == "rec-live"

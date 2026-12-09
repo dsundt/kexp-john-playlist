@@ -454,6 +454,21 @@
    "recording_id": "e6777dcc-89c2-4713-83e0-1388bd46e13e",
    "source": "recovery"
   },
+  "beastie boys|dub the mic instrumental": {
+   "key": "beastie boys|dub the mic instrumental",
+   "artist": "Beastie Boys",
+   "song": "Dub the Mic (instrumental)",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-08T07:30:04-07:00",
+   "recording_id": "1875f475-f299-4ef7-a067-4ea18d507480",
+   "source": "recovery"
+  },
   "beastie boys|three mcs and one dj": {
    "key": "beastie boys|three mcs and one dj",
    "artist": "Beastie Boys",
@@ -896,6 +911,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "bob marley and the wailers|no woman no cry": {
+   "key": "bob marley and the wailers|no woman no cry",
+   "artist": "Bob Marley & The Wailers",
+   "song": "No Woman, No Cry",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "3PQLYVskjUeRmRIfECsL0X",
+    "uri": "spotify:track:3PQLYVskjUeRmRIfECsL0X",
+    "name": "No Woman No Cry",
+    "artist": "Bob Marley & The Wailers",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-17T07:04:19-07:00",
+   "recording_id": "75ece8f3-eada-4804-b651-5e4d1fc3f823",
+   "source": "recovery"
+  },
   "bob mould|smooch for kids announce": {
    "key": "bob mould|smooch for kids announce",
    "artist": "Bob Mould",
@@ -910,6 +947,28 @@
    "airdate": "2025-10-17T07:35:48.899195-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "bobby byrd|i know you got soul": {
+   "key": "bobby byrd|i know you got soul",
+   "artist": "Bobby Byrd",
+   "song": "I Know You Got Soul",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "2kNG9FJB7FVN7BffCY56sh",
+    "uri": "spotify:track:2kNG9FJB7FVN7BffCY56sh",
+    "name": "I Know You Got Soul",
+    "artist": "Bobby Byrd",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-07T09:38:56-07:00",
+   "recording_id": "d8baeed8-2fde-47f0-b78b-7b3500aa167a",
+   "source": "recovery"
   },
   "bono and gavin friday|in the name of the father": {
    "key": "bono and gavin friday|in the name of the father",
@@ -1037,6 +1096,21 @@
    "airdate": "2025-08-15T19:58:46.955438-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "brandi carlile with the seattle symphony orchestra|forever young": {
+   "key": "brandi carlile with the seattle symphony orchestra|forever young",
+   "artist": "Brandi Carlile with the Seattle Symphony Orchestra",
+   "song": "Forever Young",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-22T07:51:44-07:00",
+   "recording_id": "91146a30-6465-4852-96c6-0989930eecd1",
+   "source": "recovery"
   },
   "brandi carlile|mad world": {
    "key": "brandi carlile|mad world",
@@ -1748,6 +1822,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "dave kendall|the story of the origins of 120 minutes": {
+   "key": "dave kendall|the story of the origins of 120 minutes",
+   "artist": "Dave Kendall",
+   "song": "The story of the origins of 120 minutes",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-15T07:04:42-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "david bazan|dave reads nick cave note on grief": {
    "key": "david bazan|dave reads nick cave note on grief",
    "artist": "David Bazan",
@@ -1836,6 +1925,28 @@
    "next_retry_at": "2026-12-10T10:18:15.880271-08:00",
    "airdate": "2026-01-08T07:48:47-08:00",
    "recording_id": null,
+   "source": "recovery"
+  },
+  "david bowie|changes": {
+   "key": "david bowie|changes",
+   "artist": "David Bowie",
+   "song": "Changes",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "0KjRVJSVZaqkoCdnjMUBM9",
+    "uri": "spotify:track:0KjRVJSVZaqkoCdnjMUBM9",
+    "name": "Changes",
+    "artist": "Butterfly Boucher, David Bowie",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-09T09:19:20-07:00",
+   "recording_id": "6c815d8a-5d60-4a4f-9e1e-b4985e8ffe53",
    "source": "recovery"
   },
   "david bowie|explains ziggy stardust": {
@@ -2495,6 +2606,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "dr amy lindsey|the morning show theme in d minor": {
+   "key": "dr amy lindsey|the morning show theme in d minor",
+   "artist": "Dr. Amy Lindsey",
+   "song": "The Morning Show Theme in D-minor",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-09T07:01:16-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "dr amy lindsey|the morning show theme on piano in d": {
    "key": "dr amy lindsey|the morning show theme on piano in d",
    "artist": "Dr. Amy Lindsey",
@@ -2614,6 +2740,28 @@
    "airdate": "2026-07-29T07:35:51.873787-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "elbow|one day like this": {
+   "key": "elbow|one day like this",
+   "artist": "Elbow",
+   "song": "One Day Like This",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "0JrrsTW0c6tYbk3tfYPVbA",
+    "uri": "spotify:track:0JrrsTW0c6tYbk3tfYPVbA",
+    "name": "One Day Like This",
+    "artist": "Elbow",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-31T07:27:32-07:00",
+   "recording_id": "58c5edd5-b6d0-4bfc-8848-705e241e7db8",
+   "source": "recovery"
   },
   "elbow|running to stand still": {
    "key": "elbow|running to stand still",
@@ -3057,6 +3205,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "glen hansard and 6 year old bowie|star star and pure imagination live": {
+   "key": "glen hansard and 6 year old bowie|star star and pure imagination live",
+   "artist": "Glen Hansard and 6-year old Bowie",
+   "song": "Star Star and Pure Imagination (live)",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-29T09:06:40-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "glen hansard and marketa irglova|into the mystic": {
    "key": "glen hansard and marketa irglova|into the mystic",
    "artist": "Glen Hansard & Markéta Irglová",
@@ -3071,6 +3234,21 @@
    "airdate": "2026-12-07T09:51:55.800699-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "glen hansard|ashes to ashes david bowie cover": {
+   "key": "glen hansard|ashes to ashes david bowie cover",
+   "artist": "Glen Hansard",
+   "song": "Ashes to Ashes (David Bowie cover)",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-29T07:36:46-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "glen hansard|the parting glass": {
    "key": "glen hansard|the parting glass",
@@ -4164,6 +4342,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "jose gonzalez and the string theory|down the line": {
+   "key": "jose gonzalez and the string theory|down the line",
+   "artist": "José González & The String Theory",
+   "song": "Down the Line",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-31T07:21:59-07:00",
+   "recording_id": "3d3c5261-cbe2-4397-9ea4-1910551dbdf5",
+   "source": "recovery"
+  },
   "juju rogers feat jamila woods|elohim": {
    "key": "juju rogers feat jamila woods|elohim",
    "artist": "JuJu Rogers feat. Jamila Woods",
@@ -4596,7 +4789,7 @@
    "best_candidate": null,
    "next_retry_at": "2026-12-09T06:50:46.981659-08:00",
    "airdate": "2026-05-20T09:36:28.694120-07:00",
-   "recording_id": null,
+   "recording_id": "67d2959a-6de6-424e-96cb-1ac5f6c148c2",
    "source": "not_found_csv"
   },
   "leclair ft gelli haha|run": {
@@ -4852,6 +5045,21 @@
    "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
    "airdate": "2026-05-08T07:11:57-07:00",
    "recording_id": "45c70973-69e7-4d76-8cca-1b22a1ea8ff9",
+   "source": "recovery"
+  },
+  "m a r r s|pump up the volume 12 us version": {
+   "key": "m a r r s|pump up the volume 12 us version",
+   "artist": "M|A|R|R|S",
+   "song": "Pump Up the Volume (12″ US version)",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-07T09:43:35-07:00",
+   "recording_id": "35167728-48f8-4c0d-aacd-6ba07cfb7cfa",
    "source": "recovery"
   },
   "m a r r s|pump up the voume": {
@@ -5977,6 +6185,28 @@
    "airdate": "2025-08-15T20:17:25.895153-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "pixies|oh my golly": {
+   "key": "pixies|oh my golly",
+   "artist": "Pixies",
+   "song": "Oh My Golly!",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "3TdTQ1Uk8mph3yxYxcsQpI",
+    "uri": "spotify:track:3TdTQ1Uk8mph3yxYxcsQpI",
+    "name": "Oh My Golly! - 2007 Remaster",
+    "artist": "Pixies",
+    "score": 0.825,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-31T08:12:42-07:00",
+   "recording_id": "66d6aa81-1bf0-4df5-b039-358ae3f1e780",
+   "source": "recovery"
   },
   "pom pom squad feat matthew caws of nada surf|popular": {
    "key": "pom pom squad feat matthew caws of nada surf|popular",
@@ -7383,6 +7613,28 @@
    "recording_id": "0cf01437-d73d-4558-8362-4a0a189936db",
    "source": "recovery"
   },
+  "the afghan whigs|mr superlove": {
+   "key": "the afghan whigs|mr superlove",
+   "artist": "The Afghan Whigs",
+   "song": "Mr. Superlove",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "1fyMjrzmPpaxEsxV45Dk6J",
+    "uri": "spotify:track:1fyMjrzmPpaxEsxV45Dk6J",
+    "name": "Mr. Superlove - B-Side (Cleaver) recorded at Audiocraft, Cincinnati, OH",
+    "artist": "The Afghan Whigs",
+    "score": 0.85,
+    "reason": "unclassified_decoration"
+   },
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-27T09:43:20-07:00",
+   "recording_id": "f153a880-8490-4bb2-8c3b-1fb61a5d04fc",
+   "source": "recovery"
+  },
   "the alarm|68 guns full version": {
    "key": "the alarm|68 guns full version",
    "artist": "The Alarm",
@@ -7816,6 +8068,28 @@
    "airdate": "2025-08-15T20:06:12.782354-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "the frames|star star": {
+   "key": "the frames|star star",
+   "artist": "The Frames",
+   "song": "Star Star",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "601Y6igy4Xewfm3daAN5c5",
+    "uri": "spotify:track:601Y6igy4Xewfm3daAN5c5",
+    "name": "Star Star",
+    "artist": "The Frames, Glen Hansard",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-29T07:48:35-07:00",
+   "recording_id": "e2a24e33-d4b7-4bbc-a426-0f44b9a67bc5",
+   "source": "recovery"
   },
   "the great gonzo|im going to go back there someday": {
    "key": "the great gonzo|im going to go back there someday",
@@ -8295,6 +8569,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "the sweet|fox on the run": {
+   "key": "the sweet|fox on the run",
+   "artist": "The Sweet",
+   "song": "Fox on the Run",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "4uip0lLkMKl1nwchsdXs1r",
+    "uri": "spotify:track:4uip0lLkMKl1nwchsdXs1r",
+    "name": "Fox On The Run",
+    "artist": "Sweet",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-10T09:29:04-07:00",
+   "recording_id": "16f261e6-57a7-4f9e-8801-12c8645b9edd",
+   "source": "recovery"
+  },
   "the the|this is the day": {
    "key": "the the|this is the day",
    "artist": "The The",
@@ -8540,6 +8836,28 @@
    "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
    "airdate": "2026-02-06T09:16:42-08:00",
    "recording_id": null,
+   "source": "recovery"
+  },
+  "tom petty and the heartbreakers|here comes my girl": {
+   "key": "tom petty and the heartbreakers|here comes my girl",
+   "artist": "Tom Petty and the Heartbreakers",
+   "song": "Here Comes My Girl",
+   "first_seen": "2026-12-09T15:17:39.775541-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "5ejZGBc1UH5Txl8snEyGb3",
+    "uri": "spotify:track:5ejZGBc1UH5Txl8snEyGb3",
+    "name": "Here Comes My Girl",
+    "artist": "Tom Petty and the Heartbreakers",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
+   "airdate": "2026-07-07T07:44:25-07:00",
+   "recording_id": "6af425fb-52b7-4024-9ac8-ed55bd99eb9e",
    "source": "recovery"
   },
   "tom petty jeff lynne steve winwood dhani harrison and prince|while my guitar gently weeps": {

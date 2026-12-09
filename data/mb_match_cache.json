@@ -4742,5 +4742,18 @@
   "first_release_date": "1987-12-28",
   "recording_id": "46ac43a6-f88b-4944-a031-537673365212",
   "_at": "2026-12-09T17:05:23.399352+00:00"
+ },
+ "rec:940df2c9-5e69-4f13-a9ad-cfa93d404d1c|simple minds": {
+  "isrcs": [
+   "GBZ8N1400082"
+  ],
+  "aliases": [
+   "Simple Mind",
+   "Simple Minds Live"
+  ],
+  "length_ms": 310000,
+  "first_release_date": "2014-10-28",
+  "recording_id": "940df2c9-5e69-4f13-a9ad-cfa93d404d1c",
+  "_at": "2026-12-09T17:33:08.405872+00:00"
  }
 }

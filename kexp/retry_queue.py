@@ -23,6 +23,7 @@ MONTHLY_DAYS = 30
 MONTHLY_PHASE_DAYS = 365
 YEARLY_DAYS = 365
 DEFAULT_RETRY_MAX = 40
+ERROR_COOLDOWN = timedelta(days=1)   # a Spotify error pauses an entry this long
 
 _SPOTIFY_ID_RE = re.compile(r"^[A-Za-z0-9]{10,32}$")
 _SPOTIFY_URI_RE = re.compile(r"^spotify:track:([A-Za-z0-9]+)$")
@@ -36,13 +37,33 @@ def _fold_key(artist, song):
 
 # --------------------------------------------------------------- not_found.csv
 
-def read_not_found_rows(path=None):
+def _legacy_artist_song(middle):
+    """(artist, song) from the unquoted middle fields of a legacy row, or None.
+
+    KEXP artist and song values are stripped, so a field that starts with
+    whitespace can only be the continuation of a ", " inside the previous value
+    ("Tyler, The Creator"). Merging those leaves exactly two values when the
+    artist/title boundary is recoverable; anything else is ambiguous.
+    """
+    merged = []
+    for f in middle:
+        if merged and f[:1].isspace():
+            merged[-1] += "," + f
+        else:
+            merged.append(f)
+    return tuple(merged) if len(merged) == 2 else None
+
+
+def read_not_found_rows(path=None, unparsed=None):
     """Tolerant reader of data/not_found.csv -> [{timestamp, artist, song, reason}].
 
-    Rows with exactly 4 fields are taken as-is. Legacy rows were written without
-    quoting, so a song containing commas yields > 4 fields: timestamp is the first,
-    artist the second, reason the last and the song the middle fields re-joined
-    with ",". Header, blank and malformed (< 4 fields / empty artist or song)
+    Rows with exactly 4 fields (including properly quoted ones) are taken as-is.
+    Legacy rows were written without quoting, so a value containing commas
+    yields > 4 fields: timestamp is the first, reason the last, and the middle
+    fields are re-split at the one comma NOT followed by a space. When that
+    boundary is not unique the row is never guessed at: it is skipped and, if
+    `unparsed` (a list) is given, its raw text is appended there for the owner
+    to correct. Header, blank and malformed (< 4 fields / empty artist or song)
     rows are skipped.
     """
     path = path or NOT_FOUND_PATH
@@ -56,8 +77,13 @@ def read_not_found_rows(path=None):
             if len(row) == 4:
                 ts, artist, song, reason = row
             else:
-                ts, artist, reason = row[0], row[1], row[-1]
-                song = ",".join(row[2:-1])
+                ts, reason = row[0], row[-1]
+                pair = _legacy_artist_song(row[1:-1])
+                if pair is None:
+                    if unparsed is not None:
+                        unparsed.append(",".join(row))
+                    continue
+                artist, song = pair
             if ts.strip() == "timestamp_pt":
                 continue
             artist, song = artist.strip(), song.strip()
@@ -127,6 +153,21 @@ def _new_entry(key, artist, song, *, now, first_seen, airdate, recording_id,
     }
 
 
+def _normalize_attempts(e, key):
+    """Repair a non-integer / negative `attempts` counter in place (logged)."""
+    raw = e.get("attempts")
+    if isinstance(raw, int) and not isinstance(raw, bool) and raw >= 0:
+        return
+    try:
+        fixed = int(str(raw).strip())
+    except (TypeError, ValueError):
+        fixed = 0
+    fixed = max(fixed, 0)
+    print(f"[retry_queue] entry {key!r}: invalid attempts {raw!r}; repaired to {fixed}",
+          file=sys.stderr)
+    e["attempts"] = fixed
+
+
 def _valid_shape(data):
     if not isinstance(data, dict) or not isinstance(data.get("entries"), dict):
         return False
@@ -163,6 +204,7 @@ class RetryQueue:
                 e = dict(e)
                 e.setdefault("key", k)
                 e.setdefault("attempts", 0)
+                _normalize_attempts(e, k)
                 e.setdefault("status", "pending")
                 e.setdefault("last_tried", None)
                 e.setdefault("last_layer_reached", None)
@@ -181,7 +223,14 @@ class RetryQueue:
             print(f"[retry_queue] {path} is corrupt or has the wrong shape; "
                   f"rebuilding from {not_found_path}", file=sys.stderr)
             q.healed = True
-        q.seed_from_not_found(read_not_found_rows(not_found_path), now=now)
+        unparsed = []
+        q.seed_from_not_found(read_not_found_rows(not_found_path, unparsed), now=now)
+        if unparsed:
+            # Never seeded under a guessed artist/title: kept for the owner to fix.
+            q.meta["not_found_unparsed"] = unparsed
+            print(f"[retry_queue] {len(unparsed)} legacy row(s) in {not_found_path} have "
+                  f"an ambiguous artist/title boundary and were not queued; see "
+                  f"meta.not_found_unparsed", file=sys.stderr)
         q.seeded_now = True
         return q
 
@@ -239,13 +288,25 @@ class RetryQueue:
         nxt = _parse_dt(e.get("next_retry_at"))
         return nxt is None or nxt <= now
 
+    def _in_error_cooldown(self, e, now, override):
+        """True while `e` is cooling down after an error with this same override."""
+        if e.get("error_override") != override:
+            return False      # a new or changed override is eligible immediately
+        until = _parse_dt(e.get("error_until"))
+        return until is not None and now < until
+
     def due(self, now, *, limit, include_historic=True, force_keys=()):
+        """Due entries, forced ones first. `force_keys` is an iterable of keys or a
+        {key: override} mapping; a forced entry whose last try with the SAME
+        override failed waits out its error cooldown."""
+        forced = force_keys if isinstance(force_keys, dict) else dict.fromkeys(force_keys)
         out, seen = [], set()
-        for k in force_keys:
+        for k, override in forced.items():
             e = self.entries.get(k)
-            if e is not None and k not in seen:
-                out.append(e)
-                seen.add(k)
+            if e is None or k in seen or self._in_error_cooldown(e, now, override):
+                continue
+            out.append(e)
+            seen.add(k)
         rest = []
         for k, e in self.entries.items():
             if k in seen:
@@ -270,14 +331,32 @@ class RetryQueue:
         e = self.entries.get(key)
         if e is None:
             return None
-        e["attempts"] = int(e.get("attempts") or 0) + 1
+        _normalize_attempts(e, key)
+        e["attempts"] += 1
         e["last_tried"] = _iso(now)
+        e.pop("error_until", None)
+        e.pop("error_override", None)
         e["last_layer_reached"] = layer
         e["status"] = status
         if best_candidate is not None:
             e["best_candidate"] = best_candidate
         first_seen = _parse_dt(e.get("first_seen")) or now
         e["next_retry_at"] = _iso(next_retry_at(first_seen, e["attempts"], now))
+        return e
+
+    def record_error(self, key, *, now, override=None):
+        """A Spotify error on this entry: keep it (attempts unchanged) but pause it
+        for ERROR_COOLDOWN so a persistent error cannot take a retry slot every
+        pass. `override` is the accept id that was tried (None for matching)."""
+        e = self.entries.get(key)
+        if e is None:
+            return None
+        until = now + ERROR_COOLDOWN
+        e["error_until"] = _iso(until)
+        e["error_override"] = override
+        nxt = _parse_dt(e.get("next_retry_at"))
+        if nxt is None or nxt < until:
+            e["next_retry_at"] = _iso(until)
         return e
 
     def resolve(self, key):

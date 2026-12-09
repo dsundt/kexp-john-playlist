@@ -552,6 +552,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "bill mcclintock|ratte smooth operattor": {
+   "key": "bill mcclintock|ratte smooth operattor",
+   "artist": "Bill McClintock",
+   "song": "Ratté - \"Smooth OpeRATTor\"",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-13T08:26:03-08:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "bill mcclintock|slay 52s raining lobsters": {
    "key": "bill mcclintock|slay 52s raining lobsters",
    "artist": "Bill McClintock",
@@ -582,6 +597,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "billy bragg|telling the story of his song city of heroes": {
+   "key": "billy bragg|telling the story of his song city of heroes",
+   "artist": "Billy Bragg",
+   "song": "Telling the story of his song \"City of Heroes\"",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-06T07:51:59-08:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "billy idol|white wedding part 1": {
    "key": "billy idol|white wedding part 1",
    "artist": "Billy Idol",
@@ -611,6 +641,21 @@
    "airdate": "2026-12-09T09:39:55-08:00",
    "recording_id": "3628055d-5b65-43a1-b662-0e9d4740cd22",
    "source": "live"
+  },
+  "black rebel motorcycle club|rifles": {
+   "key": "black rebel motorcycle club|rifles",
+   "artist": "Black Rebel Motorcycle Club",
+   "song": "Rifles",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-16T07:21:07-08:00",
+   "recording_id": "6a7e2895-1be1-4037-9a23-a0f7d987e589",
+   "source": "recovery"
   },
   "blood orange feat the durutti column tariq al sabir caroline polachek and daniel caesar|the field": {
    "key": "blood orange feat the durutti column tariq al sabir caroline polachek and daniel caesar|the field",
@@ -716,6 +761,28 @@
    "airdate": "2026-11-17T09:04:57.126693-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "book of love|modigliani lost in your eyes single remix": {
+   "key": "book of love|modigliani lost in your eyes single remix",
+   "artist": "Book of Love",
+   "song": "Modigliani (Lost in Your Eyes) (single remix)",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "1M6FbSbG8DA3GcyUitfkCy",
+    "uri": "spotify:track:1M6FbSbG8DA3GcyUitfkCy",
+    "name": "Modigliani (Lost in Your Eyes) - 7\" Remix; 2016 Remaster",
+    "artist": "Book Of Love",
+    "score": 0.85,
+    "reason": "unclassified_decoration"
+   },
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-18T08:01:29-08:00",
+   "recording_id": "109db648-d77a-4dbe-be80-ac5db045d824",
+   "source": "recovery"
   },
   "booth and the bad angel|i believe": {
    "key": "booth and the bad angel|i believe",
@@ -897,6 +964,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "bruce springsteen|clampdown": {
+   "key": "bruce springsteen|clampdown",
+   "artist": "Bruce Springsteen",
+   "song": "Clampdown",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-06T08:53:11-08:00",
+   "recording_id": "2ee326c3-80be-453e-aee2-3c78d4bb4b1f",
+   "source": "recovery"
+  },
   "bruce springsteen|streets of minneapolis": {
    "key": "bruce springsteen|streets of minneapolis",
    "artist": "Bruce Springsteen",
@@ -925,6 +1007,28 @@
    "next_retry_at": "2026-12-10T08:35:04.276611-08:00",
    "airdate": "2025-12-16T07:10:15-08:00",
    "recording_id": "0af7fb5e-5570-4e7d-bba5-dd208d4d9722",
+   "source": "recovery"
+  },
+  "cannonball adderley|walk tall": {
+   "key": "cannonball adderley|walk tall",
+   "artist": "Cannonball Adderley",
+   "song": "Walk Tall",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "0fCxD6vQofaKgt9SpbSNFT",
+    "uri": "spotify:track:0fCxD6vQofaKgt9SpbSNFT",
+    "name": "Walk Tall - (Berliner Jazztage, Berlin November 2nd.1972 [Restauración 2023])",
+    "artist": "Cannonball Adderley",
+    "score": 0.8,
+    "reason": "unclassified_decoration"
+   },
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-17T07:07:48-08:00",
+   "recording_id": "f25b1a34-0916-4a3b-aedc-c3fdf7f4fccf",
    "source": "recovery"
   },
   "car seat headrest naked giants|this must be the place": {
@@ -1016,6 +1120,21 @@
    "airdate": "2025-08-15T20:07:50.267517-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "charles r cross|the story of nirvana being played on kcmu kexp": {
+   "key": "charles r cross|the story of nirvana being played on kcmu kexp",
+   "artist": "Charles R. Cross",
+   "song": "The Story of Nirvana Being Played on KCMU (KEXP)",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-20T07:46:29-08:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "chocolate genius|my mom": {
    "key": "chocolate genius|my mom",
@@ -1218,6 +1337,28 @@
    "airdate": "2025-08-15T20:04:21.645350-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "crosby stills and nash|teach your children": {
+   "key": "crosby stills and nash|teach your children",
+   "artist": "Crosby, Stills & Nash",
+   "song": "Teach Your Children",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "6ccpUpnE0jpMhndw9DSVPA",
+    "uri": "spotify:track:6ccpUpnE0jpMhndw9DSVPA",
+    "name": "Teach Your Children",
+    "artist": "Crosby, Stills & Nash",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-05T09:33:11-08:00",
+   "recording_id": "0a1fcb9b-1ce4-4a6a-8405-12c12c15c6cb",
+   "source": "recovery"
   },
   "curve|coast is clear": {
    "key": "curve|coast is clear",
@@ -1457,6 +1598,28 @@
    "next_retry_at": "2026-12-10T07:01:30.783350-08:00",
    "airdate": "2025-09-23T08:56:08-07:00",
    "recording_id": null,
+   "source": "recovery"
+  },
+  "david bowie|im afraid of americans nine inch nails v1 clean edit": {
+   "key": "david bowie|im afraid of americans nine inch nails v1 clean edit",
+   "artist": "David Bowie",
+   "song": "I’m Afraid of Americans (Nine Inch Nails V1 clean edit)",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "1dz8r5JP8lrVG6nuEvMwkx",
+    "uri": "spotify:track:1dz8r5JP8lrVG6nuEvMwkx",
+    "name": "I'm Afraid Of Americans - Original Radio Edit, 2021 Remaster",
+    "artist": "David Bowie",
+    "score": 0.85,
+    "reason": "unclassified_decoration"
+   },
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-03T09:02:23-08:00",
+   "recording_id": "859732be-5b82-428d-93e9-7a8d6f643c8f",
    "source": "recovery"
   },
   "david bowie|never play to the gallery": {
@@ -1704,6 +1867,21 @@
    "next_retry_at": "2026-12-10T10:18:15.880271-08:00",
    "airdate": "2026-01-15T07:39:47-08:00",
    "recording_id": "e2ba531e-e952-46f8-9fb9-532fde00da77",
+   "source": "recovery"
+  },
+  "dewey|outside the lines": {
+   "key": "dewey|outside the lines",
+   "artist": "Dewey",
+   "song": "Outside the Lines",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-04T07:44:01-08:00",
+   "recording_id": "29078a7e-5c69-4977-b2d5-e51890f50924",
    "source": "recovery"
   },
   "dick dale and his del tones|misirlou": {
@@ -2613,6 +2791,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "harold and maude|dialogue 6 harold loves maude": {
+   "key": "harold and maude|dialogue 6 harold loves maude",
+   "artist": "Harold & Maude",
+   "song": "Dialogue 6 (Harold Loves Maude)",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-16T08:31:58-08:00",
+   "recording_id": "99a8489b-ea62-4827-a839-47bc28b87cd5",
+   "source": "recovery"
+  },
   "harold maude and priest|marching band dialogue 3": {
    "key": "harold maude and priest|marching band dialogue 3",
    "artist": "Harold, Maude & Priest",
@@ -2821,6 +3014,21 @@
    "airdate": "2025-08-15T20:14:02.461012-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "james van der beek|worthy of gods love": {
+   "key": "james van der beek|worthy of gods love",
+   "artist": "James Van Der Beek",
+   "song": "Worthy of God's Love",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-20T07:01:39-08:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "james|so long marianne": {
    "key": "james|so long marianne",
@@ -3249,6 +3457,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "john richards|the most hilarious introduction of idles ever": {
+   "key": "john richards|the most hilarious introduction of idles ever",
+   "artist": "John Richards",
+   "song": "The Most Hilarious Introduction of IDLES ever",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-06T09:33:08-08:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "john williams the skywalker symphony orchestra|the imperial march": {
    "key": "john williams the skywalker symphony orchestra|the imperial march",
    "artist": "John Williams; The Skywalker Symphony Orchestra",
@@ -3489,6 +3712,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "kurt cobain|telling the story of being played on kcmu kexp": {
+   "key": "kurt cobain|telling the story of being played on kcmu kexp",
+   "artist": "Kurt Cobain",
+   "song": "Telling The Story of Being Played on KCMU (KEXP)",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-20T07:46:16-08:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "kylie and inxs|need you tonight": {
    "key": "kylie and inxs|need you tonight",
    "artist": "Kylie & INXS",
@@ -3593,6 +3831,21 @@
    "airdate": "2025-08-15T20:11:03.650152-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "lanny cordola and the miraculous love kids|atmosphere and heroes featuring beth gibbons": {
+   "key": "lanny cordola and the miraculous love kids|atmosphere and heroes featuring beth gibbons",
+   "artist": "Lanny Cordola and the Miraculous Love Kids",
+   "song": "Atmosphere & Heroes featuring Beth Gibbons",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-05T09:28:24-08:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "lanny cordola and the miraculous love kids|atmosphere heroes feat beth gibbons": {
    "key": "lanny cordola and the miraculous love kids|atmosphere heroes feat beth gibbons",
@@ -3939,6 +4192,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "marvin gaye|star spangled banner live at the 1983 nba all star game": {
+   "key": "marvin gaye|star spangled banner live at the 1983 nba all star game",
+   "artist": "Marvin Gaye",
+   "song": "Star-Spangled Banner (live at the 1983 NBA All-Star game)",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-13T07:04:50-08:00",
+   "recording_id": "e6414080-1abb-43d5-b601-00da828d8712",
+   "source": "recovery"
+  },
   "massive attack and tom waits|boots on the ground": {
    "key": "massive attack and tom waits|boots on the ground",
    "artist": "Massive Attack & Tom Waits",
@@ -4058,6 +4326,21 @@
    "airdate": "2025-08-15T20:04:02.099363-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "mavis staples and jeff tweedy|you are not alone": {
+   "key": "mavis staples and jeff tweedy|you are not alone",
+   "artist": "Mavis Staples & Jeff Tweedy",
+   "song": "You Are Not Alone",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-11T07:54:32-08:00",
+   "recording_id": "f535250e-079a-4f1a-9e89-ae5fd3bb1948",
+   "source": "recovery"
   },
   "megan jasper sub pop ceo|memories of the gits and seattle in the early 90s": {
    "key": "megan jasper sub pop ceo|memories of the gits and seattle in the early 90s",
@@ -4404,6 +4687,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "nick cave|man in the moon": {
+   "key": "nick cave|man in the moon",
+   "artist": "Nick Cave",
+   "song": "Man in the Moon",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-17T07:30:52-08:00",
+   "recording_id": "0dddbd5d-1852-40d5-8b8f-fe0591da3dc7",
+   "source": "recovery"
+  },
   "noah x petter|drift": {
    "key": "noah x petter|drift",
    "artist": "Noah X Petter",
@@ -4599,6 +4897,21 @@
    "recording_id": null,
    "source": "recovery"
   },
+  "pearl jam|know your rights": {
+   "key": "pearl jam|know your rights",
+   "artist": "Pearl Jam",
+   "song": "Know Your Rights",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-06T08:49:53-08:00",
+   "recording_id": "55382ac3-95ed-4214-8990-98f45add34d3",
+   "source": "recovery"
+  },
   "perfume genius feat aldous harding|no front teeth": {
    "key": "perfume genius feat aldous harding|no front teeth",
    "artist": "Perfume Genius feat. Aldous Harding",
@@ -4725,6 +5038,21 @@
    "airdate": "2025-08-15T20:04:30.941152-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "prince|creep": {
+   "key": "prince|creep",
+   "artist": "Prince",
+   "song": "Creep",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-04T09:05:43-08:00",
+   "recording_id": "e8f630aa-1086-4708-befd-0d92ce058273",
+   "source": "recovery"
   },
   "prom queen|joe lies": {
    "key": "prom queen|joe lies",
@@ -5077,6 +5405,21 @@
    "recording_id": "5cb00c0d-b8ff-4779-b637-6d4e0bbab818",
    "source": "recovery"
   },
+  "salt n pepa|tramp": {
+   "key": "salt n pepa|tramp",
+   "artist": "Salt‐N‐Pepa",
+   "song": "Tramp",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-04T09:46:19-08:00",
+   "recording_id": "b239f9b4-2cb0-4465-9af7-969dabd2fb33",
+   "source": "recovery"
+  },
   "sampa the great feat mwanje|cant hold us": {
    "key": "sampa the great feat mwanje|cant hold us",
    "artist": "Sampa the Great feat. Mwanjé",
@@ -5309,6 +5652,21 @@
    "recording_id": "da36e960-7869-4e59-8c12-cf3791cd8b5e",
    "source": "recovery"
   },
+  "silverlake conservatory youth and master youth|space oddity": {
+   "key": "silverlake conservatory youth and master youth|space oddity",
+   "artist": "Silverlake Conservatory Youth and Master Youth",
+   "song": "Space Oddity",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-05T09:26:58-08:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "sinead oconnor and terry hall|all kinds of everything": {
    "key": "sinead oconnor and terry hall|all kinds of everything",
    "artist": "Sinéad O’Connor & Terry Hall",
@@ -5368,6 +5726,21 @@
    "airdate": "2026-03-02T09:48:28.371148-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "sir ian mckellen and dr amy lindsey|shakespearean monologue from the play sir thomas more": {
+   "key": "sir ian mckellen and dr amy lindsey|shakespearean monologue from the play sir thomas more",
+   "artist": "Sir Ian McKellen & Dr. Amy Lindsey",
+   "song": "Shakespearean monologue from the play Sir Thomas More",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-10T07:02:41-08:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "sir ian mckellen|shakespeare monologue": {
    "key": "sir ian mckellen|shakespeare monologue",
@@ -5624,6 +5997,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "sugar ris|morgunþema": {
+   "key": "sugar ris|morgunþema",
+   "artist": "Sugar Ris",
+   "song": "Morgunþema",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-04T07:03:15-08:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "suzanne vega feat joe jackson on piano|left of center": {
    "key": "suzanne vega feat joe jackson on piano|left of center",
    "artist": "Suzanne Vega feat. Joe Jackson on piano",
@@ -5668,6 +6056,28 @@
    "airdate": "2025-10-07T07:53:55.606686-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "talking heads|girlfriend is better": {
+   "key": "talking heads|girlfriend is better",
+   "artist": "Talking Heads",
+   "song": "Girlfriend Is Better",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "37kkHqpkzTEGOJYHRb6JZG",
+    "uri": "spotify:track:37kkHqpkzTEGOJYHRb6JZG",
+    "name": "Girlfriend Is Better",
+    "artist": "Talking Heads",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-11T09:26:56-08:00",
+   "recording_id": "643235b2-c476-4eb9-9e45-f993bf81d3a0",
+   "source": "recovery"
   },
   "tears for fears|the making of everybody wants to rule the world": {
    "key": "tears for fears|the making of everybody wants to rule the world",
@@ -5936,8 +6346,30 @@
    "best_candidate": null,
    "next_retry_at": "2026-12-09T06:50:46.981659-08:00",
    "airdate": "2025-08-15T19:55:17.035314-07:00",
-   "recording_id": null,
+   "recording_id": "d44dfdc8-37cd-43b6-a70c-fd2f7125c216",
    "source": "not_found_csv"
+  },
+  "the clash|know your rights": {
+   "key": "the clash|know your rights",
+   "artist": "The Clash",
+   "song": "Know Your Rights",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "5XtFjSwftFzhQsq0le0rTF",
+    "uri": "spotify:track:5XtFjSwftFzhQsq0le0rTF",
+    "name": "Know Your Rights",
+    "artist": "The Clash",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-06T08:44:35-08:00",
+   "recording_id": "694e47e0-1451-4f37-804d-c542f555c249",
+   "source": "recovery"
   },
   "the clash|on their origins as a band": {
    "key": "the clash|on their origins as a band",
@@ -6141,6 +6573,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "the honeydrippers|impeach the president": {
+   "key": "the honeydrippers|impeach the president",
+   "artist": "The Honeydrippers",
+   "song": "Impeach the President",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "06IfNMdoVrWAizU8boYYCt",
+    "uri": "spotify:track:06IfNMdoVrWAizU8boYYCt",
+    "name": "Impeach the President",
+    "artist": "The Honey Drippers",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-17T08:41:08-08:00",
+   "recording_id": "561c7255-e24e-4f29-a813-a39377163be8",
+   "source": "recovery"
+  },
   "the jazz at lincoln center orchestra with wynton marsalis featuring yacub addy and odadaa|ring shout": {
    "key": "the jazz at lincoln center orchestra with wynton marsalis featuring yacub addy and odadaa|ring shout",
    "artist": "The Jazz at Lincoln Center Orchestra with Wynton Marsalis featuring Yacub Addy and Odadaa!",
@@ -6335,6 +6789,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "the pace setters|push on jesse jackson": {
+   "key": "the pace setters|push on jesse jackson",
+   "artist": "The Pace-Setters",
+   "song": "Push on Jesse Jackson",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "7bgOeKqw6hHmdza1ZHyJVL",
+    "uri": "spotify:track:7bgOeKqw6hHmdza1ZHyJVL",
+    "name": "Push on Jesse Jackson",
+    "artist": "The Pace-Setters",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-17T08:28:09-08:00",
+   "recording_id": "cd1b6609-eb88-4d13-ab1d-7a570121035d",
+   "source": "recovery"
+  },
   "the plastic ono band|give peace a chance": {
    "key": "the plastic ono band|give peace a chance",
    "artist": "The Plastic Ono Band",
@@ -6439,6 +6915,21 @@
    "airdate": "2025-08-15T19:57:46.195713-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "the spritely allstars|know your rights": {
+   "key": "the spritely allstars|know your rights",
+   "artist": "The Spritely Allstars",
+   "song": "Know Your Rights",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-06T07:25:10-08:00",
+   "recording_id": "3b9ddcaf-952e-4020-ab2d-e68b6b2c7165",
+   "source": "recovery"
   },
   "the staple singers|this may be my last time": {
    "key": "the staple singers|this may be my last time",
@@ -6650,6 +7141,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "tom morello|exclusive audio": {
+   "key": "tom morello|exclusive audio",
+   "artist": "Tom Morello",
+   "song": "exclusive audio",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-06T09:16:42-08:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "tom petty jeff lynne steve winwood dhani harrison and prince|while my guitar gently weeps": {
    "key": "tom petty jeff lynne steve winwood dhani harrison and prince|while my guitar gently weeps",
    "artist": "Tom Petty, Jeff Lynne, Steve Winwood, Dhani Harrison and Prince",
@@ -6800,6 +7306,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "venerable bhikkhu pannakara|thoughts after walking to d c from texas": {
+   "key": "venerable bhikkhu pannakara|thoughts after walking to d c from texas",
+   "artist": "Venerable Bhikkhu Pannakara",
+   "song": "Thoughts after Walking TO D.C.  from Texas.",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-11T07:03:57-08:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "vince guaraldi trio|christmas is coming 1965": {
    "key": "vince guaraldi trio|christmas is coming 1965",
    "artist": "Vince Guaraldi Trio",
@@ -6874,6 +7395,21 @@
    "airdate": "2026-03-12T09:04:48.238439-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "william maranci|closer but its funkytown nine inch nails vs lipps inc": {
+   "key": "william maranci|closer but its funkytown nine inch nails vs lipps inc",
+   "artist": "William Maranci",
+   "song": "Closer But It’s Funkytown (Nine Inch Nails vs. Lipps Inc.)",
+   "first_seen": "2026-12-09T11:52:56.767041-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
+   "airdate": "2026-02-13T08:30:04-08:00",
+   "recording_id": "8962b526-7857-4a38-969e-72279526c193",
+   "source": "recovery"
   },
   "william maranci|for whom the bell tolls but its all i want for christmas": {
    "key": "william maranci|for whom the bell tolls but its all i want for christmas",

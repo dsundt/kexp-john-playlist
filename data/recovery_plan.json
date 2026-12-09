@@ -1,19 +1,1503 @@
 {
-  "generated_at": "2026-12-09T11:40:52.526234-08:00",
+  "generated_at": "2026-12-09T11:52:56.767041-08:00",
   "dry_run": false,
-  "from": "2026-01-01",
-  "to": "2026-01-31",
-  "max_days": 30,
-  "days_processed": [],
+  "from": "2026-02-01",
+  "to": "2026-02-28",
+  "max_days": 28,
+  "days_processed": [
+    "2026-02-02",
+    "2026-02-03",
+    "2026-02-04",
+    "2026-02-05",
+    "2026-02-06",
+    "2026-02-09",
+    "2026-02-10",
+    "2026-02-11",
+    "2026-02-12",
+    "2026-02-13",
+    "2026-02-16",
+    "2026-02-17",
+    "2026-02-18",
+    "2026-02-19",
+    "2026-02-20",
+    "2026-02-23",
+    "2026-02-24",
+    "2026-02-25",
+    "2026-02-26",
+    "2026-02-27"
+  ],
   "days_remaining": 0,
   "counts": {
-    "plays_examined": 0,
-    "new_songs": 0,
-    "already_present": 0,
-    "not_found": 0,
-    "near_misses": 0,
+    "plays_examined": 200,
+    "new_songs": 146,
+    "already_present": 21,
+    "not_found": 25,
+    "near_misses": 8,
     "search_errors": 0
   },
-  "per_month": {},
-  "songs": []
+  "per_month": {
+    "2026-02": 146
+  },
+  "songs": [
+    {
+      "first_aired_at": "2026-02-03T09:46:34-08:00",
+      "artist": "M",
+      "song": "Pop Muzik",
+      "spotify_id": "6z3HAUZpAyJ0ctsbAwAiw3",
+      "uri": "spotify:track:6z3HAUZpAyJ0ctsbAwAiw3",
+      "spotify_name": "Pop Muzik",
+      "spotify_artist": "M / Robin Scott, Robin Scott",
+      "album_release_date": "2022-06-03"
+    },
+    {
+      "first_aired_at": "2026-02-03T09:44:02-08:00",
+      "artist": "Vundabar",
+      "song": "Death Punch",
+      "spotify_id": "3LCDYEISvX2IRlb2xOxqli",
+      "uri": "spotify:track:3LCDYEISvX2IRlb2xOxqli",
+      "spotify_name": "Death Punch",
+      "spotify_artist": "Vundabar",
+      "album_release_date": "2026-01-22"
+    },
+    {
+      "first_aired_at": "2026-02-03T09:40:17-08:00",
+      "artist": "Adult DVD",
+      "song": "Real Tree Lee",
+      "spotify_id": "5w8IoNxlhzjlHk1LiMskwR",
+      "uri": "spotify:track:5w8IoNxlhzjlHk1LiMskwR",
+      "spotify_name": "Real Tree Lee",
+      "spotify_artist": "Adult DVD",
+      "album_release_date": "2026-09-25"
+    },
+    {
+      "first_aired_at": "2026-02-03T09:15:43-08:00",
+      "artist": "Sonic Youth",
+      "song": "Sugar Kane",
+      "spotify_id": "3AOltScKMvlnD1NO6aIh23",
+      "uri": "spotify:track:3AOltScKMvlnD1NO6aIh23",
+      "spotify_name": "Sugar Kane",
+      "spotify_artist": "Sonic Youth",
+      "album_release_date": "1992-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-03T09:06:04-08:00",
+      "artist": "KNEECAP",
+      "song": "Liars Tale",
+      "spotify_id": "1NoRJJ4QFJayxdmW4yq36h",
+      "uri": "spotify:track:1NoRJJ4QFJayxdmW4yq36h",
+      "spotify_name": "Liars Tale",
+      "spotify_artist": "KNEECAP",
+      "album_release_date": "2026-05-01"
+    },
+    {
+      "first_aired_at": "2026-02-03T08:46:55-08:00",
+      "artist": "Oasis",
+      "song": "Supersonic",
+      "spotify_id": "01Ox3uPKBqENtiWNlVaRdD",
+      "uri": "spotify:track:01Ox3uPKBqENtiWNlVaRdD",
+      "spotify_name": "Supersonic",
+      "spotify_artist": "Oasis",
+      "album_release_date": "1994-08-29"
+    },
+    {
+      "first_aired_at": "2026-02-03T08:33:09-08:00",
+      "artist": "The Jesus and Mary Chain",
+      "song": "Reverence",
+      "spotify_id": "5VaG19m7e4CgtkPtmLLtsE",
+      "uri": "spotify:track:5VaG19m7e4CgtkPtmLLtsE",
+      "spotify_name": "Reverence",
+      "spotify_artist": "The Jesus and Mary Chain",
+      "album_release_date": "1992-03-21"
+    },
+    {
+      "first_aired_at": "2026-02-03T08:21:01-08:00",
+      "artist": "Pearl Jam",
+      "song": "Given to Fly",
+      "spotify_id": "3vL9lPWBuv0ZR3c5YmdhDl",
+      "uri": "spotify:track:3vL9lPWBuv0ZR3c5YmdhDl",
+      "spotify_name": "Given to Fly",
+      "spotify_artist": "Pearl Jam",
+      "album_release_date": "1998-02-17"
+    },
+    {
+      "first_aired_at": "2026-02-03T07:59:38-08:00",
+      "artist": "Death Cab for Cutie",
+      "song": "Title and Registration",
+      "spotify_id": "0COWVvFfJ7sPNI8CIS6TU7",
+      "uri": "spotify:track:0COWVvFfJ7sPNI8CIS6TU7",
+      "spotify_name": "Title and Registration",
+      "spotify_artist": "Death Cab for Cutie",
+      "album_release_date": "2003"
+    },
+    {
+      "first_aired_at": "2026-02-03T07:23:59-08:00",
+      "artist": "Gui Boratto",
+      "song": "No Turning Back",
+      "spotify_id": "6oBxQU2PvEAmP3u1JINvQM",
+      "uri": "spotify:track:6oBxQU2PvEAmP3u1JINvQM",
+      "spotify_name": "No Turning Back",
+      "spotify_artist": "Gui Boratto, Luciana Villanova",
+      "album_release_date": "2009-03-09"
+    },
+    {
+      "first_aired_at": "2026-02-03T07:06:45-08:00",
+      "artist": "The Clash",
+      "song": "Radio Clash",
+      "spotify_id": "1uOkSfe3qjEtgaQHqV8w9J",
+      "uri": "spotify:track:1uOkSfe3qjEtgaQHqV8w9J",
+      "spotify_name": "This is Radio Clash - Different Lyrics",
+      "spotify_artist": "The Clash",
+      "album_release_date": "2022-05-20"
+    },
+    {
+      "first_aired_at": "2026-02-04T09:54:51-08:00",
+      "artist": "Jody Watley",
+      "song": "Some Kind of Lover",
+      "spotify_id": "7mJq5UJOfh5yzyjCaiPaZH",
+      "uri": "spotify:track:7mJq5UJOfh5yzyjCaiPaZH",
+      "spotify_name": "Some Kind Of Lover",
+      "spotify_artist": "Jody Watley",
+      "album_release_date": "1987-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-04T08:56:54-08:00",
+      "artist": "Bob Dylan",
+      "song": "Don’t Think Twice, It’s All Right",
+      "spotify_id": "2WOjLF83vqjit2Zh4B69V3",
+      "uri": "spotify:track:2WOjLF83vqjit2Zh4B69V3",
+      "spotify_name": "Don't Think Twice, It's All Right",
+      "spotify_artist": "Bob Dylan",
+      "album_release_date": "1963-05-27"
+    },
+    {
+      "first_aired_at": "2026-02-04T08:50:37-08:00",
+      "artist": "Elvis Costello",
+      "song": "Radio Radio",
+      "spotify_id": "2YUOao1lyJ6L2CeFYRG16c",
+      "uri": "spotify:track:2YUOao1lyJ6L2CeFYRG16c",
+      "spotify_name": "Radio, Radio",
+      "spotify_artist": "Elvis Costello & The Attractions, Fito Páez",
+      "album_release_date": "2021-09-10"
+    },
+    {
+      "first_aired_at": "2026-02-04T08:48:06-08:00",
+      "artist": "Ramones",
+      "song": "Blitzkrieg Bop",
+      "spotify_id": "4KcH1ZRV2W1q7Flq0QqC76",
+      "uri": "spotify:track:4KcH1ZRV2W1q7Flq0QqC76",
+      "spotify_name": "Blitzkrieg Bop - 2016 Remaster",
+      "spotify_artist": "Ramones",
+      "album_release_date": "1976-04-23"
+    },
+    {
+      "first_aired_at": "2026-02-04T08:41:19-08:00",
+      "artist": "The Clash",
+      "song": "Car Jamming",
+      "spotify_id": "3QcqUffnkbQGWJlfyaT3yF",
+      "uri": "spotify:track:3QcqUffnkbQGWJlfyaT3yF",
+      "spotify_name": "Car Jamming - Remastered",
+      "spotify_artist": "The Clash",
+      "album_release_date": "1982"
+    },
+    {
+      "first_aired_at": "2026-02-04T08:37:36-08:00",
+      "artist": "The Twilight Sad",
+      "song": "DESIGNED TO LOSE",
+      "spotify_id": "4TERsnkIN71hgRrwcX6qqn",
+      "uri": "spotify:track:4TERsnkIN71hgRrwcX6qqn",
+      "spotify_name": "DESIGNED TO LOSE",
+      "spotify_artist": "The Twilight Sad",
+      "album_release_date": "2026-03-27"
+    },
+    {
+      "first_aired_at": "2026-02-04T08:33:53-08:00",
+      "artist": "Frightened Rabbit",
+      "song": "Head Rolls Off",
+      "spotify_id": "4fLfvx5Kut2TwKohXWnYtd",
+      "uri": "spotify:track:4fLfvx5Kut2TwKohXWnYtd",
+      "spotify_name": "Head Rolls Off",
+      "spotify_artist": "Frightened Rabbit",
+      "album_release_date": "2008-04-13"
+    },
+    {
+      "first_aired_at": "2026-02-04T08:04:06-08:00",
+      "artist": "Large",
+      "song": "Circles",
+      "spotify_id": "4h6SDbqGNZuYgXcZWLBrCH",
+      "uri": "spotify:track:4h6SDbqGNZuYgXcZWLBrCH",
+      "spotify_name": "Circles",
+      "spotify_artist": "Large",
+      "album_release_date": "2025-10-03"
+    },
+    {
+      "first_aired_at": "2026-02-04T07:57:54-08:00",
+      "artist": "The Clash",
+      "song": "Rock the Casbah",
+      "spotify_id": "10siBeaO1b6IFVtfe5PUSB",
+      "uri": "spotify:track:10siBeaO1b6IFVtfe5PUSB",
+      "spotify_name": "Rock the Casbah - Remastered",
+      "spotify_artist": "The Clash",
+      "album_release_date": "2026-11-13"
+    },
+    {
+      "first_aired_at": "2026-02-04T07:51:16-08:00",
+      "artist": "GUV",
+      "song": "Blue Jade",
+      "spotify_id": "1F2P6XuKzB46TKViWQWNpW",
+      "uri": "spotify:track:1F2P6XuKzB46TKViWQWNpW",
+      "spotify_name": "Blue Jade",
+      "spotify_artist": "GUV",
+      "album_release_date": "2026-01-30"
+    },
+    {
+      "first_aired_at": "2026-02-04T07:15:02-08:00",
+      "artist": "U2",
+      "song": "Lemon",
+      "spotify_id": "3GtaFJ4Zx7TEBU8yUXtdOx",
+      "uri": "spotify:track:3GtaFJ4Zx7TEBU8yUXtdOx",
+      "spotify_name": "Lemon",
+      "spotify_artist": "U2",
+      "album_release_date": "1993-07-05"
+    },
+    {
+      "first_aired_at": "2026-02-04T07:04:08-08:00",
+      "artist": "PVA",
+      "song": "Enough",
+      "spotify_id": "3MBqjnogzM9kZpm780vnBp",
+      "uri": "spotify:track:3MBqjnogzM9kZpm780vnBp",
+      "spotify_name": "Enough",
+      "spotify_artist": "PVA",
+      "album_release_date": "2026-01-23"
+    },
+    {
+      "first_aired_at": "2026-02-05T09:39:58-08:00",
+      "artist": "The Rolling Stones",
+      "song": "You Can't Always Get What You Want",
+      "spotify_id": "1UrdssLSXJRycvdYZONRJx",
+      "uri": "spotify:track:1UrdssLSXJRycvdYZONRJx",
+      "spotify_name": "You Can't Always Get What You Want - Mono",
+      "spotify_artist": "The Rolling Stones",
+      "album_release_date": "1966-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-05T09:05:05-08:00",
+      "artist": "Marvin Gaye",
+      "song": "I Heard It Through the Grapevine",
+      "spotify_id": "1tqT6DhmsrtQgyCKUwotiw",
+      "uri": "spotify:track:1tqT6DhmsrtQgyCKUwotiw",
+      "spotify_name": "I Heard It Through The Grapevine",
+      "spotify_artist": "Marvin Gaye",
+      "album_release_date": "1968-08-26"
+    },
+    {
+      "first_aired_at": "2026-02-05T08:54:25-08:00",
+      "artist": "Daryl Hall + John Oates",
+      "song": "Maneater",
+      "spotify_id": "3xkG5WXCnSYxastDq3pmKn",
+      "uri": "spotify:track:3xkG5WXCnSYxastDq3pmKn",
+      "spotify_name": "Maneater",
+      "spotify_artist": "Daryl Hall & John Oates",
+      "album_release_date": "2001-01-23"
+    },
+    {
+      "first_aired_at": "2026-02-05T08:51:45-08:00",
+      "artist": "The Supremes",
+      "song": "You Can’t Hurry Love",
+      "spotify_id": "1OppEieGNdItZbE14gLBEv",
+      "uri": "spotify:track:1OppEieGNdItZbE14gLBEv",
+      "spotify_name": "You Can't Hurry Love",
+      "spotify_artist": "The Supremes",
+      "album_release_date": "1966-08-25"
+    },
+    {
+      "first_aired_at": "2026-02-05T08:41:22-08:00",
+      "artist": "The Clash",
+      "song": "He Who Dares or Is Tired",
+      "spotify_id": "5qDs46EokLqDHpQ7sqcHWE",
+      "uri": "spotify:track:5qDs46EokLqDHpQ7sqcHWE",
+      "spotify_name": "He Who Dares or Is Tired",
+      "spotify_artist": "The Clash",
+      "album_release_date": "2022-05-20"
+    },
+    {
+      "first_aired_at": "2026-02-05T08:32:42-08:00",
+      "artist": "Blind Yeo",
+      "song": "Today Tomorrow",
+      "spotify_id": "7lRsrT9rpJO0oOsriiVfHv",
+      "uri": "spotify:track:7lRsrT9rpJO0oOsriiVfHv",
+      "spotify_name": "Today / Tomorrow",
+      "spotify_artist": "Blind Yeo",
+      "album_release_date": "2026-08-28"
+    },
+    {
+      "first_aired_at": "2026-02-05T08:09:57-08:00",
+      "artist": "The Head and the Heart",
+      "song": "Arrow",
+      "spotify_id": "1SddmjX60LKydFCMXPtMdV",
+      "uri": "spotify:track:1SddmjX60LKydFCMXPtMdV",
+      "spotify_name": "Arrow",
+      "spotify_artist": "The Head And The Heart",
+      "album_release_date": "2025-05-09"
+    },
+    {
+      "first_aired_at": "2026-02-05T07:31:36-08:00",
+      "artist": "Eaves Wilder",
+      "song": "Hurricane Girl",
+      "spotify_id": "1eolpWdBeYXpdeUbW1ZX9k",
+      "uri": "spotify:track:1eolpWdBeYXpdeUbW1ZX9k",
+      "spotify_name": "Hurricane Girl",
+      "spotify_artist": "Eaves Wilder",
+      "album_release_date": "2026-04-17"
+    },
+    {
+      "first_aired_at": "2026-02-05T07:24:09-08:00",
+      "artist": "Liz Phair",
+      "song": "Whip‐Smart",
+      "spotify_id": "1ilCC9X2tcbsJ4RHJBW6c1",
+      "uri": "spotify:track:1ilCC9X2tcbsJ4RHJBW6c1",
+      "spotify_name": "Whip-Smart",
+      "spotify_artist": "Liz Phair",
+      "album_release_date": "1994-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-05T07:09:56-08:00",
+      "artist": "Ani DiFranco",
+      "song": "Lost Woman Song",
+      "spotify_id": "1j7YS3N7jD6XJ7kc5PO42e",
+      "uri": "spotify:track:1j7YS3N7jD6XJ7kc5PO42e",
+      "spotify_name": "Lost Woman Song",
+      "spotify_artist": "Ani DiFranco",
+      "album_release_date": "1990-11-01"
+    },
+    {
+      "first_aired_at": "2026-02-06T09:43:26-08:00",
+      "artist": "Annie Lennox",
+      "song": "Train in Vain",
+      "spotify_id": "2YicqwBT06SnO2U5wJBlBK",
+      "uri": "spotify:track:2YicqwBT06SnO2U5wJBlBK",
+      "spotify_name": "Train in Vain (Stand by Me)",
+      "spotify_artist": "Annie Lennox",
+      "album_release_date": "1995"
+    },
+    {
+      "first_aired_at": "2026-02-06T09:25:31-08:00",
+      "artist": "The Clash",
+      "song": "Stay Free",
+      "spotify_id": "32rUsiLCvd1yZWr4UFUoiu",
+      "uri": "spotify:track:32rUsiLCvd1yZWr4UFUoiu",
+      "spotify_name": "Stay Free - Remastered",
+      "spotify_artist": "The Clash",
+      "album_release_date": "1978"
+    },
+    {
+      "first_aired_at": "2026-02-06T08:11:40-08:00",
+      "artist": "The Clash",
+      "song": "White Riot",
+      "spotify_id": "4OLqw7LEy892KUWGVG78Lr",
+      "uri": "spotify:track:4OLqw7LEy892KUWGVG78Lr",
+      "spotify_name": "White Riot",
+      "spotify_artist": "The Clash",
+      "album_release_date": "2013-09-09"
+    },
+    {
+      "first_aired_at": "2026-02-06T08:03:53-08:00",
+      "artist": "Hinds",
+      "song": "Spanish Bombs",
+      "spotify_id": "3eB4DDtxdonDLF0Aqe80iz",
+      "uri": "spotify:track:3eB4DDtxdonDLF0Aqe80iz",
+      "spotify_name": "Spanish Bombs",
+      "spotify_artist": "Hinds",
+      "album_release_date": "2020-07-31"
+    },
+    {
+      "first_aired_at": "2026-02-06T08:00:44-08:00",
+      "artist": "Indigo Girls",
+      "song": "Clampdown",
+      "spotify_id": "1cbMqqtnlVGH2MZOF4gesY",
+      "uri": "spotify:track:1cbMqqtnlVGH2MZOF4gesY",
+      "spotify_name": "Clampdown",
+      "spotify_artist": "Indigo Girls",
+      "album_release_date": "2013-05-10"
+    },
+    {
+      "first_aired_at": "2026-02-06T07:45:18-08:00",
+      "artist": "Billy Bragg",
+      "song": "Old Clash Fan Fight Song",
+      "spotify_id": "7MnAJf0GkPvLlcOvwa1y2F",
+      "uri": "spotify:track:7MnAJf0GkPvLlcOvwa1y2F",
+      "spotify_name": "Old Clash Fan Fight Song",
+      "spotify_artist": "Billy Bragg",
+      "album_release_date": "2013"
+    },
+    {
+      "first_aired_at": "2026-02-06T07:20:04-08:00",
+      "artist": "The Clash",
+      "song": "Straight to Hell",
+      "spotify_id": "2ax1vei61BzRGsEn6ckEdL",
+      "uri": "spotify:track:2ax1vei61BzRGsEn6ckEdL",
+      "spotify_name": "Straight to Hell - Remastered",
+      "spotify_artist": "The Clash",
+      "album_release_date": "1982"
+    },
+    {
+      "first_aired_at": "2026-02-06T07:05:14-08:00",
+      "artist": "The Clash",
+      "song": "Know Your Rights",
+      "spotify_id": "5XtFjSwftFzhQsq0le0rTF",
+      "uri": "spotify:track:5XtFjSwftFzhQsq0le0rTF",
+      "spotify_name": "Know Your Rights",
+      "spotify_artist": "The Clash",
+      "album_release_date": "2022-05-20"
+    },
+    {
+      "first_aired_at": "2026-02-09T09:58:36-08:00",
+      "artist": "Dead Pioneers",
+      "song": "Nazi Teeth",
+      "spotify_id": "2Ucva3sqeJDKXyTJAnQi0x",
+      "uri": "spotify:track:2Ucva3sqeJDKXyTJAnQi0x",
+      "spotify_name": "Nazi Teeth",
+      "spotify_artist": "Dead Pioneers, Cheap Perfume",
+      "album_release_date": "2026-06-26"
+    },
+    {
+      "first_aired_at": "2026-02-09T09:48:26-08:00",
+      "artist": "MC Solaar",
+      "song": "Nouveau western",
+      "spotify_id": "229qdMCBoifrNO40j8wmQb",
+      "uri": "spotify:track:229qdMCBoifrNO40j8wmQb",
+      "spotify_name": "Nouveau western",
+      "spotify_artist": "MC Solaar",
+      "album_release_date": "1994-02-09"
+    },
+    {
+      "first_aired_at": "2026-02-09T09:44:17-08:00",
+      "artist": "Digable Planets",
+      "song": "Pacifics",
+      "spotify_id": "5esVkhazOeanQVdlJUkNpY",
+      "uri": "spotify:track:5esVkhazOeanQVdlJUkNpY",
+      "spotify_name": "Pacifics - From The Original Motion Picture Soundtrack “N.Y. Is Red Hot\"",
+      "spotify_artist": "Digable Planets",
+      "album_release_date": "1993-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-09T09:02:23-08:00",
+      "artist": "Annabelle Chairlegs",
+      "song": "Concrete Trees",
+      "spotify_id": "5gvvsgadjSLATSKXZNSeRH",
+      "uri": "spotify:track:5gvvsgadjSLATSKXZNSeRH",
+      "spotify_name": "Concrete Trees",
+      "spotify_artist": "Annabelle Chairlegs",
+      "album_release_date": "2026-01-30"
+    },
+    {
+      "first_aired_at": "2026-02-09T08:38:02-08:00",
+      "artist": "Dinosaur Jr.",
+      "song": "What Else Is New",
+      "spotify_id": "7Fn09X9B7se3jYreTAqu9U",
+      "uri": "spotify:track:7Fn09X9B7se3jYreTAqu9U",
+      "spotify_name": "What Else Is New?",
+      "spotify_artist": "Dinosaur Jr.",
+      "album_release_date": "1993-02-09"
+    },
+    {
+      "first_aired_at": "2026-02-09T08:28:06-08:00",
+      "artist": "Green Day",
+      "song": "She",
+      "spotify_id": "0Y9muyQw5qQ6l7ZMEkkUNG",
+      "uri": "spotify:track:0Y9muyQw5qQ6l7ZMEkkUNG",
+      "spotify_name": "She",
+      "spotify_artist": "Green Day",
+      "album_release_date": "2023-08-17"
+    },
+    {
+      "first_aired_at": "2026-02-09T08:23:52-08:00",
+      "artist": "Bad Bunny",
+      "song": "DtMF",
+      "spotify_id": "3sK8wGT43QFpWrvNQsrQya",
+      "uri": "spotify:track:3sK8wGT43QFpWrvNQsrQya",
+      "spotify_name": "DtMF",
+      "spotify_artist": "Bad Bunny",
+      "album_release_date": "2025-01-05"
+    },
+    {
+      "first_aired_at": "2026-02-09T08:17:41-08:00",
+      "artist": "RIP Magic",
+      "song": "5words",
+      "spotify_id": "07j5mO4GiiCdU4tbvwj3BY",
+      "uri": "spotify:track:07j5mO4GiiCdU4tbvwj3BY",
+      "spotify_name": "5words - Maurice Fulton Remix",
+      "spotify_artist": "RIP Magic, Maurice Fulton",
+      "album_release_date": "2026-03-06"
+    },
+    {
+      "first_aired_at": "2026-02-09T08:10:31-08:00",
+      "artist": "Franz Ferdinand",
+      "song": "Take Me Out",
+      "spotify_id": "4YWQy3UEKgFCOGIF0Sg72B",
+      "uri": "spotify:track:4YWQy3UEKgFCOGIF0Sg72B",
+      "spotify_name": "Take Me Out",
+      "spotify_artist": "Franz Ferdinand",
+      "album_release_date": "2004"
+    },
+    {
+      "first_aired_at": "2026-02-09T08:05:12-08:00",
+      "artist": "Russian Blue",
+      "song": "Two Dozen Rhododendrons",
+      "spotify_id": "4f9rQ4kPoLi2Hpl4T8ZtIS",
+      "uri": "spotify:track:4f9rQ4kPoLi2Hpl4T8ZtIS",
+      "spotify_name": "Two Dozen Rhododendrons",
+      "spotify_artist": "Russian Blue",
+      "album_release_date": "2026-01-24"
+    },
+    {
+      "first_aired_at": "2026-02-09T07:58:52-08:00",
+      "artist": "Metric",
+      "song": "Victim of Luck",
+      "spotify_id": "3RD653TC0ewVZZNELdV79h",
+      "uri": "spotify:track:3RD653TC0ewVZZNELdV79h",
+      "spotify_name": "Victim Of Luck",
+      "spotify_artist": "Metric",
+      "album_release_date": "2026-04-24"
+    },
+    {
+      "first_aired_at": "2026-02-09T07:51:09-08:00",
+      "artist": "deary",
+      "song": "Seabird",
+      "spotify_id": "5cAboL2qlkei2Lxwl51whO",
+      "uri": "spotify:track:5cAboL2qlkei2Lxwl51whO",
+      "spotify_name": "Seabird",
+      "spotify_artist": "deary",
+      "album_release_date": "2026-04-03"
+    },
+    {
+      "first_aired_at": "2026-02-09T07:41:26-08:00",
+      "artist": "School of Seven Bells",
+      "song": "Iamundernodisguise",
+      "spotify_id": "2CCYTu7LxuVSmWVGdYfBnL",
+      "uri": "spotify:track:2CCYTu7LxuVSmWVGdYfBnL",
+      "spotify_name": "Iamundernodisguise",
+      "spotify_artist": "School Of Seven Bells",
+      "album_release_date": "2008-10-28"
+    },
+    {
+      "first_aired_at": "2026-02-09T07:38:10-08:00",
+      "artist": "Lala Lala",
+      "song": "Arrow",
+      "spotify_id": "3nAcQSav21VEB1alqUHnZy",
+      "uri": "spotify:track:3nAcQSav21VEB1alqUHnZy",
+      "spotify_name": "Arrow",
+      "spotify_artist": "Lala Lala",
+      "album_release_date": "2026-02-27"
+    },
+    {
+      "first_aired_at": "2026-02-09T07:18:45-08:00",
+      "artist": "PVA",
+      "song": "Rain",
+      "spotify_id": "4r7S03Kt95iWLOlfNryZny",
+      "uri": "spotify:track:4r7S03Kt95iWLOlfNryZny",
+      "spotify_name": "Rain",
+      "spotify_artist": "PVA",
+      "album_release_date": "2026-01-23"
+    },
+    {
+      "first_aired_at": "2026-02-10T09:47:31-08:00",
+      "artist": "Emanuela Hutter",
+      "song": "Everybody’s Valentine",
+      "spotify_id": "2M8e48GwQ38nk2Yur26K3Q",
+      "uri": "spotify:track:2M8e48GwQ38nk2Yur26K3Q",
+      "spotify_name": "Everybody's Valentine",
+      "spotify_artist": "Emanuela Hutter",
+      "album_release_date": "2026-02-06"
+    },
+    {
+      "first_aired_at": "2026-02-10T09:38:31-08:00",
+      "artist": "Roberta Flack",
+      "song": "Compared to What",
+      "spotify_id": "3VjaDribh6PqIkXSfoiDFA",
+      "uri": "spotify:track:3VjaDribh6PqIkXSfoiDFA",
+      "spotify_name": "Compared To What - 2020 Remaster",
+      "spotify_artist": "Roberta Flack",
+      "album_release_date": "1969-06-20"
+    },
+    {
+      "first_aired_at": "2026-02-10T08:43:58-08:00",
+      "artist": "PVA",
+      "song": "Mate",
+      "spotify_id": "54GsTgSi1hikfhGvmyy06p",
+      "uri": "spotify:track:54GsTgSi1hikfhGvmyy06p",
+      "spotify_name": "Mate",
+      "spotify_artist": "PVA",
+      "album_release_date": "2026-01-23"
+    },
+    {
+      "first_aired_at": "2026-02-10T08:28:14-08:00",
+      "artist": "GUV",
+      "song": "Out of This Place",
+      "spotify_id": "0wctsvnouJtvJZ9gx1rhOI",
+      "uri": "spotify:track:0wctsvnouJtvJZ9gx1rhOI",
+      "spotify_name": "Out of This Place",
+      "spotify_artist": "GUV",
+      "album_release_date": "2026-01-30"
+    },
+    {
+      "first_aired_at": "2026-02-10T08:22:00-08:00",
+      "artist": "Adam Ant",
+      "song": "Goody Two Shoes",
+      "spotify_id": "760xFXFj5Fksa3jawSCn5g",
+      "uri": "spotify:track:760xFXFj5Fksa3jawSCn5g",
+      "spotify_name": "Goody Two Shoes",
+      "spotify_artist": "Adam Ant",
+      "album_release_date": "1982"
+    },
+    {
+      "first_aired_at": "2026-02-10T08:04:59-08:00",
+      "artist": "Nothing",
+      "song": "a short history of decay",
+      "spotify_id": "50433OMDh4XkIDIXNBrMmz",
+      "uri": "spotify:track:50433OMDh4XkIDIXNBrMmz",
+      "spotify_name": "a short history of decay",
+      "spotify_artist": "Nothing",
+      "album_release_date": "2026-02-27"
+    },
+    {
+      "first_aired_at": "2026-02-10T07:59:41-08:00",
+      "artist": "Caroline Carter",
+      "song": "Watchdog",
+      "spotify_id": "40VWQxRTvTJAsAAtGEUY9v",
+      "uri": "spotify:track:40VWQxRTvTJAsAAtGEUY9v",
+      "spotify_name": "Watchdog",
+      "spotify_artist": "Caroline Carter",
+      "album_release_date": "2026-01-23"
+    },
+    {
+      "first_aired_at": "2026-02-10T07:55:27-08:00",
+      "artist": "Jenny on Holiday",
+      "song": "Good Intentions",
+      "spotify_id": "4UN22r1yR3yNXgWfkwdVsE",
+      "uri": "spotify:track:4UN22r1yR3yNXgWfkwdVsE",
+      "spotify_name": "Good Intentions",
+      "spotify_artist": "Jenny on Holiday",
+      "album_release_date": "2026-01-09"
+    },
+    {
+      "first_aired_at": "2026-02-10T07:36:46-08:00",
+      "artist": "Blackwater Holylight",
+      "song": "How Will You Feel",
+      "spotify_id": "4vGviT1enz7PJhjDjKsXJy",
+      "uri": "spotify:track:4vGviT1enz7PJhjDjKsXJy",
+      "spotify_name": "How Will You Feel",
+      "spotify_artist": "Blackwater Holylight",
+      "album_release_date": "2026-01-30"
+    },
+    {
+      "first_aired_at": "2026-02-10T07:29:28-08:00",
+      "artist": "New Order",
+      "song": "Everything's Gone Green",
+      "spotify_id": "0booELQwvdiZhJ8gBJlJD1",
+      "uri": "spotify:track:0booELQwvdiZhJ8gBJlJD1",
+      "spotify_name": "Everythings Gone Green",
+      "spotify_artist": "New Order",
+      "album_release_date": "2019-11-29"
+    },
+    {
+      "first_aired_at": "2026-02-10T07:24:45-08:00",
+      "artist": "LCD Soundsystem",
+      "song": "Change Yr Mind",
+      "spotify_id": "0My2pMmVxevwrGyd1CR8u2",
+      "uri": "spotify:track:0My2pMmVxevwrGyd1CR8u2",
+      "spotify_name": "change yr mind",
+      "spotify_artist": "LCD Soundsystem",
+      "album_release_date": "2017-10-06"
+    },
+    {
+      "first_aired_at": "2026-02-10T07:10:43-08:00",
+      "artist": "Massive Attack",
+      "song": "Dissolved Girl",
+      "spotify_id": "0oeEqyEAavgPfFxDYvjAP6",
+      "uri": "spotify:track:0oeEqyEAavgPfFxDYvjAP6",
+      "spotify_name": "Dissolved Girl",
+      "spotify_artist": "Massive Attack, Sarah Jay Hawley",
+      "album_release_date": "1998-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-11T09:43:28-08:00",
+      "artist": "GUV",
+      "song": "Thorns in My Heart",
+      "spotify_id": "05oAyuKw6ip7YTxmOfVcHz",
+      "uri": "spotify:track:05oAyuKw6ip7YTxmOfVcHz",
+      "spotify_name": "Thorns in My Heart",
+      "spotify_artist": "GUV",
+      "album_release_date": "2026-01-30"
+    },
+    {
+      "first_aired_at": "2026-02-11T09:23:16-08:00",
+      "artist": "Kenny Dope feat. Róisín Murphy",
+      "song": "Born Under Punches",
+      "spotify_id": "7nRizuGswM9vrhUk8CNF9I",
+      "uri": "spotify:track:7nRizuGswM9vrhUk8CNF9I",
+      "spotify_name": "Born Under Punches (The Heat Goes On)",
+      "spotify_artist": "Kenny Dope, Róisín Murphy",
+      "album_release_date": "2025-08-26"
+    },
+    {
+      "first_aired_at": "2026-02-11T09:17:32-08:00",
+      "artist": "Massive Attack",
+      "song": "Inertia Creeps",
+      "spotify_id": "6pzeaZNegb9JriLTjdufxk",
+      "uri": "spotify:track:6pzeaZNegb9JriLTjdufxk",
+      "spotify_name": "Inertia Creeps - Remastered 2006",
+      "spotify_artist": "Massive Attack",
+      "album_release_date": "2006-03-27"
+    },
+    {
+      "first_aired_at": "2026-02-11T09:09:42-08:00",
+      "artist": "The Smiths",
+      "song": "That Joke Isn’t Funny Anymore",
+      "spotify_id": "48veRDsAEBOJJnVnnabV99",
+      "uri": "spotify:track:48veRDsAEBOJJnVnnabV99",
+      "spotify_name": "That Joke Isn't Funny Anymore",
+      "spotify_artist": "The Smiths",
+      "album_release_date": "1985-02-11"
+    },
+    {
+      "first_aired_at": "2026-02-11T08:51:23-08:00",
+      "artist": "Tori Amos",
+      "song": "Crucify",
+      "spotify_id": "6DVySQASssOCxJOyWMY1jW",
+      "uri": "spotify:track:6DVySQASssOCxJOyWMY1jW",
+      "spotify_name": "Crucify - 2015 Remaster",
+      "spotify_artist": "Tori Amos",
+      "album_release_date": "1992-01-06"
+    },
+    {
+      "first_aired_at": "2026-02-11T08:16:29-08:00",
+      "artist": "Buena Vista Social Club",
+      "song": "Chan Chan",
+      "spotify_id": "4qBab8PV4G4FWPW5wwWiBr",
+      "uri": "spotify:track:4qBab8PV4G4FWPW5wwWiBr",
+      "spotify_name": "Chan Chan (2021 - Remaster)",
+      "spotify_artist": "Buena Vista Social Club",
+      "album_release_date": "2021-09-17"
+    },
+    {
+      "first_aired_at": "2026-02-11T08:13:26-08:00",
+      "artist": "Bad Bunny",
+      "song": "NUEVAYoL",
+      "spotify_id": "5TFD2bmFKGhoCRbX61nXY5",
+      "uri": "spotify:track:5TFD2bmFKGhoCRbX61nXY5",
+      "spotify_name": "NUEVAYoL",
+      "spotify_artist": "Bad Bunny",
+      "album_release_date": "2025-01-05"
+    },
+    {
+      "first_aired_at": "2026-02-11T08:09:56-08:00",
+      "artist": "Seu Jorge",
+      "song": "Life on Mars?",
+      "spotify_id": "0KpA8R3NM3N0JB4NAGbAxO",
+      "uri": "spotify:track:0KpA8R3NM3N0JB4NAGbAxO",
+      "spotify_name": "Life On Mars?",
+      "spotify_artist": "Seu Jorge",
+      "album_release_date": "2005-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-11T08:06:01-08:00",
+      "artist": "MARO",
+      "song": "LOVE'S NOT TO BEG",
+      "spotify_id": "55THV2KSeK3SGLxMEPo5cl",
+      "uri": "spotify:track:55THV2KSeK3SGLxMEPo5cl",
+      "spotify_name": "LOVE'S NOT TO BEG",
+      "spotify_artist": "MARO",
+      "album_release_date": "2026-01-27"
+    },
+    {
+      "first_aired_at": "2026-02-11T07:27:41-08:00",
+      "artist": "The Lumineers",
+      "song": "WHERE WE ARE",
+      "spotify_id": "2u5rUlf9XR2Cw6DF7CxUEA",
+      "uri": "spotify:track:2u5rUlf9XR2Cw6DF7CxUEA",
+      "spotify_name": "WHERE WE ARE",
+      "spotify_artist": "The Lumineers",
+      "album_release_date": "2022-01-14"
+    },
+    {
+      "first_aired_at": "2026-02-11T07:14:44-08:00",
+      "artist": "Palace",
+      "song": "New Partner",
+      "spotify_id": "6N3NBd2vrhbH5m8ZHFO6xI",
+      "uri": "spotify:track:6N3NBd2vrhbH5m8ZHFO6xI",
+      "spotify_name": "New Partner",
+      "spotify_artist": "Palace Music",
+      "album_release_date": "1995"
+    },
+    {
+      "first_aired_at": "2026-02-11T07:11:08-08:00",
+      "artist": "Elliott Smith",
+      "song": "No Name No. 5",
+      "spotify_id": "1pDIEcL6F2iZfgFbwmktw9",
+      "uri": "spotify:track:1pDIEcL6F2iZfgFbwmktw9",
+      "spotify_name": "No Name No. 5",
+      "spotify_artist": "Elliott Smith",
+      "album_release_date": "1997-02-25"
+    },
+    {
+      "first_aired_at": "2026-02-11T07:05:54-08:00",
+      "artist": "Beck",
+      "song": "Morning",
+      "spotify_id": "65tH2GPMFCt8JtM2PM3MiX",
+      "uri": "spotify:track:65tH2GPMFCt8JtM2PM3MiX",
+      "spotify_name": "Morning",
+      "spotify_artist": "Beck",
+      "album_release_date": "2014-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-12T09:49:15-08:00",
+      "artist": "Blancmange",
+      "song": "Feel Me",
+      "spotify_id": "0DZlGFqY7WSvQ92Ivf6J3E",
+      "uri": "spotify:track:0DZlGFqY7WSvQ92Ivf6J3E",
+      "spotify_name": "Feel Me",
+      "spotify_artist": "Blancmange",
+      "album_release_date": "1982-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-12T09:20:08-08:00",
+      "artist": "Daryl Hall & John Oates",
+      "song": "Private Eyes",
+      "spotify_id": "3SlqYesF211Fi7t2YYXTlK",
+      "uri": "spotify:track:3SlqYesF211Fi7t2YYXTlK",
+      "spotify_name": "Private Eyes",
+      "spotify_artist": "Daryl Hall & John Oates",
+      "album_release_date": "2001-01-23"
+    },
+    {
+      "first_aired_at": "2026-02-12T08:39:27-08:00",
+      "artist": "The Unrighteous Brothers",
+      "song": "Unchained Melody",
+      "spotify_id": "2Sub2r3YIAjrVUy4dVf7lJ",
+      "uri": "spotify:track:2Sub2r3YIAjrVUy4dVf7lJ",
+      "spotify_name": "Unchained Melody",
+      "spotify_artist": "The Unrighteous Brothers, Paul Cauthen, Orville Peck",
+      "album_release_date": "2020-09-24"
+    },
+    {
+      "first_aired_at": "2026-02-12T08:13:48-08:00",
+      "artist": "Owelu Dreamhouse",
+      "song": "Oluwasam",
+      "spotify_id": "5uoQO4CmL5W4cyFC5M3Ibu",
+      "uri": "spotify:track:5uoQO4CmL5W4cyFC5M3Ibu",
+      "spotify_name": "Oluwasam",
+      "spotify_artist": "Owelu Dreamhouse",
+      "album_release_date": "2026-02-06"
+    },
+    {
+      "first_aired_at": "2026-02-12T08:07:37-08:00",
+      "artist": "Ben Harper",
+      "song": "Fight for Your Mind",
+      "spotify_id": "62cfTqTvohNseMnEHhRjBg",
+      "uri": "spotify:track:62cfTqTvohNseMnEHhRjBg",
+      "spotify_name": "Fight For Your Mind",
+      "spotify_artist": "Ben Harper",
+      "album_release_date": "1995-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-12T07:47:49-08:00",
+      "artist": "Wu-Lu",
+      "song": "Mind",
+      "spotify_id": "45KOpgp0hECofJUUBQwE2N",
+      "uri": "spotify:track:45KOpgp0hECofJUUBQwE2N",
+      "spotify_name": "Mind",
+      "spotify_artist": "Wu-Lu",
+      "album_release_date": "2026-01-23"
+    },
+    {
+      "first_aired_at": "2026-02-12T07:44:17-08:00",
+      "artist": "Hollie Cook",
+      "song": "Rockaway Dub",
+      "spotify_id": "64AeiphpagdoWaDw5OqOII",
+      "uri": "spotify:track:64AeiphpagdoWaDw5OqOII",
+      "spotify_name": "Rockaway Dub",
+      "spotify_artist": "Hollie Cook",
+      "album_release_date": "2026-04-17"
+    },
+    {
+      "first_aired_at": "2026-02-12T07:38:36-08:00",
+      "artist": "Massive Attack",
+      "song": "Mezzanine",
+      "spotify_id": "4IfHYniNBoAATWV6iLEXRs",
+      "uri": "spotify:track:4IfHYniNBoAATWV6iLEXRs",
+      "spotify_name": "Mezzanine",
+      "spotify_artist": "Massive Attack",
+      "album_release_date": "1998-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-12T07:19:49-08:00",
+      "artist": "Thievery Corporation",
+      "song": "The Foundation",
+      "spotify_id": "46Ilpg0lTDgZ4qwxKXn9Bq",
+      "uri": "spotify:track:46Ilpg0lTDgZ4qwxKXn9Bq",
+      "spotify_name": "The Foundation - Remastered 2022",
+      "spotify_artist": "Thievery Corporation",
+      "album_release_date": "1997-06-07"
+    },
+    {
+      "first_aired_at": "2026-02-12T07:15:44-08:00",
+      "artist": "Massive Attack",
+      "song": "Exchange",
+      "spotify_id": "2HuMQkNVpFIsur2cRWWQmX",
+      "uri": "spotify:track:2HuMQkNVpFIsur2cRWWQmX",
+      "spotify_name": "Exchange",
+      "spotify_artist": "Massive Attack",
+      "album_release_date": "1998-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-13T09:42:53-08:00",
+      "artist": "Good Day Father",
+      "song": "Sonic Amadea",
+      "spotify_id": "06E1JtZ3DLVYeW99TuBPtB",
+      "uri": "spotify:track:06E1JtZ3DLVYeW99TuBPtB",
+      "spotify_name": "Sonic Amadea",
+      "spotify_artist": "Good Day Father",
+      "album_release_date": "2026-02-10"
+    },
+    {
+      "first_aired_at": "2026-02-13T09:31:21-08:00",
+      "artist": "Anna Calvi feat. Iggy Pop",
+      "song": "God’s Lonely Man",
+      "spotify_id": "3U80KdOoVGGekiTv2hQAk2",
+      "uri": "spotify:track:3U80KdOoVGGekiTv2hQAk2",
+      "spotify_name": "God's Lonely Man",
+      "spotify_artist": "Anna Calvi, Iggy Pop",
+      "album_release_date": "2026-02-09"
+    },
+    {
+      "first_aired_at": "2026-02-13T09:02:53-08:00",
+      "artist": "New Order",
+      "song": "The Perfect Kiss",
+      "spotify_id": "60xGwhjbRfQjDVuFXeemB1",
+      "uri": "spotify:track:60xGwhjbRfQjDVuFXeemB1",
+      "spotify_name": "The Perfect Kiss",
+      "spotify_artist": "New Order",
+      "album_release_date": "1994-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-13T08:57:45-08:00",
+      "artist": "Peter Gabriel",
+      "song": "Digging in the Dirt",
+      "spotify_id": "5bYXBNEyCoU82VWta10jgE",
+      "uri": "spotify:track:5bYXBNEyCoU82VWta10jgE",
+      "spotify_name": "Digging in the Dirt - 2002 Remaster",
+      "spotify_artist": "Peter Gabriel",
+      "album_release_date": "2003-11-04"
+    },
+    {
+      "first_aired_at": "2026-02-13T08:47:28-08:00",
+      "artist": "Book of Love",
+      "song": "Book of Love",
+      "spotify_id": "2i7bNNAu1ZXuVyUBYWRAyz",
+      "uri": "spotify:track:2i7bNNAu1ZXuVyUBYWRAyz",
+      "spotify_name": "Book of Love",
+      "spotify_artist": "Book Of Love",
+      "album_release_date": "1986-04-16"
+    },
+    {
+      "first_aired_at": "2026-02-13T07:56:00-08:00",
+      "artist": "Champagne Bubblebath",
+      "song": "Juice",
+      "spotify_id": "4nZs3gQ3Dg7M8B0EiYacjN",
+      "uri": "spotify:track:4nZs3gQ3Dg7M8B0EiYacjN",
+      "spotify_name": "Juice",
+      "spotify_artist": "Champagne Bubblebath",
+      "album_release_date": "2026-03-20"
+    },
+    {
+      "first_aired_at": "2026-02-13T07:41:05-08:00",
+      "artist": "Massive Attack",
+      "song": "Risingson",
+      "spotify_id": "35uKY2ZvXKRdrcFpa9zRFb",
+      "uri": "spotify:track:35uKY2ZvXKRdrcFpa9zRFb",
+      "spotify_name": "Risingson - Remastered 2006",
+      "spotify_artist": "Massive Attack",
+      "album_release_date": "2006-03-27"
+    },
+    {
+      "first_aired_at": "2026-02-13T07:22:39-08:00",
+      "artist": "PVA",
+      "song": "Boyface",
+      "spotify_id": "16WSwwZg4SPNYwy3X4W7Ns",
+      "uri": "spotify:track:16WSwwZg4SPNYwy3X4W7Ns",
+      "spotify_name": "Boyface",
+      "spotify_artist": "PVA",
+      "album_release_date": "2026-01-23"
+    },
+    {
+      "first_aired_at": "2026-02-13T07:18:34-08:00",
+      "artist": "Portishead",
+      "song": "Sour Times",
+      "spotify_id": "6vTtCOimcPs5H1Jr9d0Aep",
+      "uri": "spotify:track:6vTtCOimcPs5H1Jr9d0Aep",
+      "spotify_name": "Sour Times",
+      "spotify_artist": "Portishead",
+      "album_release_date": "1994-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-16T09:37:58-08:00",
+      "artist": "Cat Stevens",
+      "song": "On the Road to Find Out",
+      "spotify_id": "0kRFpk4GZflX01omu30ggT",
+      "uri": "spotify:track:0kRFpk4GZflX01omu30ggT",
+      "spotify_name": "On The Road To Find Out - Remastered 2020",
+      "spotify_artist": "Yusuf / Cat Stevens",
+      "album_release_date": "2022-04-08"
+    },
+    {
+      "first_aired_at": "2026-02-16T09:33:05-08:00",
+      "artist": "Donovan",
+      "song": "Atlantis",
+      "spotify_id": "0kcEK7YuNNfE7jiTnXS1cm",
+      "uri": "spotify:track:0kcEK7YuNNfE7jiTnXS1cm",
+      "spotify_name": "Atlantis",
+      "spotify_artist": "Donovan",
+      "album_release_date": "1969-08-11"
+    },
+    {
+      "first_aired_at": "2026-02-16T09:16:24-08:00",
+      "artist": "Cardinals",
+      "song": "Masquerade",
+      "spotify_id": "3cm2ofw3AzeQXbL0nGE30d",
+      "uri": "spotify:track:3cm2ofw3AzeQXbL0nGE30d",
+      "spotify_name": "Masquerade",
+      "spotify_artist": "Cardinals",
+      "album_release_date": "2026-02-13"
+    },
+    {
+      "first_aired_at": "2026-02-16T09:11:58-08:00",
+      "artist": "Snow Patrol",
+      "song": "Chasing Cars",
+      "spotify_id": "5hnyJvgoWiQUYZttV4wXy6",
+      "uri": "spotify:track:5hnyJvgoWiQUYZttV4wXy6",
+      "spotify_name": "Chasing Cars",
+      "spotify_artist": "Snow Patrol",
+      "album_release_date": "2006-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-16T08:47:57-08:00",
+      "artist": "Ratboys",
+      "song": "Open Up",
+      "spotify_id": "0NXJ0NZc4VbNWgCY3V7s2y",
+      "uri": "spotify:track:0NXJ0NZc4VbNWgCY3V7s2y",
+      "spotify_name": "Open Up",
+      "spotify_artist": "Ratboys",
+      "album_release_date": "2026-02-06"
+    },
+    {
+      "first_aired_at": "2026-02-16T08:32:52-08:00",
+      "artist": "Cat Stevens",
+      "song": "Trouble",
+      "spotify_id": "41zwNDevaVv4XV2v2SsHI7",
+      "uri": "spotify:track:41zwNDevaVv4XV2v2SsHI7",
+      "spotify_name": "Trouble - Remastered 2020",
+      "spotify_artist": "Yusuf / Cat Stevens",
+      "album_release_date": "2022-04-08"
+    },
+    {
+      "first_aired_at": "2026-02-16T08:28:39-08:00",
+      "artist": "Kristin Hersh",
+      "song": "Trouble",
+      "spotify_id": "6q6llCrXPIMrlwKtZOfQHj",
+      "uri": "spotify:track:6q6llCrXPIMrlwKtZOfQHj",
+      "spotify_name": "Trouble",
+      "spotify_artist": "Kristin Hersh",
+      "album_release_date": "2001-03-12"
+    },
+    {
+      "first_aired_at": "2026-02-16T08:08:32-08:00",
+      "artist": "Pinback",
+      "song": "Walters",
+      "spotify_id": "7vNMilPrXaPGTy41azfVPT",
+      "uri": "spotify:track:7vNMilPrXaPGTy41azfVPT",
+      "spotify_name": "Walters",
+      "spotify_artist": "Pinback",
+      "album_release_date": "2007-09-11"
+    },
+    {
+      "first_aired_at": "2026-02-17T09:24:09-08:00",
+      "artist": "Paul Simon",
+      "song": "Diamonds on the Soles of Her Shoes",
+      "spotify_id": "71GvlH0VdeClloLIkHrAVu",
+      "uri": "spotify:track:71GvlH0VdeClloLIkHrAVu",
+      "spotify_name": "Diamonds on the Soles of Her Shoes",
+      "spotify_artist": "Paul Simon",
+      "album_release_date": "1986-08-12"
+    },
+    {
+      "first_aired_at": "2026-02-17T09:20:34-08:00",
+      "artist": "Ladysmith Black Mambazo",
+      "song": "Homeless",
+      "spotify_id": "2wODWlcTrUOHoKhgty0n3c",
+      "uri": "spotify:track:2wODWlcTrUOHoKhgty0n3c",
+      "spotify_name": "Homeless",
+      "spotify_artist": "Ladysmith Black Mambazo, Paul Simon",
+      "album_release_date": "2012-01-10"
+    },
+    {
+      "first_aired_at": "2026-02-17T09:16:38-08:00",
+      "artist": "Rogê",
+      "song": "Road to Nowhere",
+      "spotify_id": "10QTMPUcyIZELiETy4IZWO",
+      "uri": "spotify:track:10QTMPUcyIZELiETy4IZWO",
+      "spotify_name": "Road to Nowhere",
+      "spotify_artist": "Rogê",
+      "album_release_date": "2025-07-15"
+    },
+    {
+      "first_aired_at": "2026-02-17T09:12:19-08:00",
+      "artist": "Talking Heads",
+      "song": "Road to Nowhere",
+      "spotify_id": "5gS8whHdcpbkdz0qonQZF8",
+      "uri": "spotify:track:5gS8whHdcpbkdz0qonQZF8",
+      "spotify_name": "Road to Nowhere",
+      "spotify_artist": "Talking Heads",
+      "album_release_date": "1985-07-10"
+    },
+    {
+      "first_aired_at": "2026-02-17T08:51:49-08:00",
+      "artist": "James",
+      "song": "Ring the Bells",
+      "spotify_id": "2enMRNIVhOKCjFfYtriwLa",
+      "uri": "spotify:track:2enMRNIVhOKCjFfYtriwLa",
+      "spotify_name": "Ring The Bells",
+      "spotify_artist": "James",
+      "album_release_date": "1998-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-17T08:44:14-08:00",
+      "artist": "Champagne Bubblebath",
+      "song": "Philly Cakes",
+      "spotify_id": "5jF6Bn4txzoaPJWB72bbjh",
+      "uri": "spotify:track:5jF6Bn4txzoaPJWB72bbjh",
+      "spotify_name": "Philly Cakes",
+      "spotify_artist": "Champagne Bubblebath",
+      "album_release_date": "2026-03-20"
+    },
+    {
+      "first_aired_at": "2026-02-17T08:37:45-08:00",
+      "artist": "The Temptations",
+      "song": "Cloud Nine",
+      "spotify_id": "5f2tnm32tTXTVZMWQV0eC5",
+      "uri": "spotify:track:5f2tnm32tTXTVZMWQV0eC5",
+      "spotify_name": "Cloud Nine",
+      "spotify_artist": "The Temptations",
+      "album_release_date": "2011-09-13"
+    },
+    {
+      "first_aired_at": "2026-02-17T08:20:46-08:00",
+      "artist": "King Biscuit Time",
+      "song": "I Walk the Earth",
+      "spotify_id": "7hJ2aQ0OaGiQdnf2K5VgnZ",
+      "uri": "spotify:track:7hJ2aQ0OaGiQdnf2K5VgnZ",
+      "spotify_name": "I Walk the Earth",
+      "spotify_artist": "King Biscuit Time",
+      "album_release_date": "2000"
+    },
+    {
+      "first_aired_at": "2026-02-17T07:40:45-08:00",
+      "artist": "The Rolling Stones",
+      "song": "Child of the Moon",
+      "spotify_id": "6Dyg43VP3iKxWQhF2b160J",
+      "uri": "spotify:track:6Dyg43VP3iKxWQhF2b160J",
+      "spotify_name": "Child Of The Moon",
+      "spotify_artist": "The Rolling Stones",
+      "album_release_date": "2021-05-28"
+    },
+    {
+      "first_aired_at": "2026-02-17T07:19:27-08:00",
+      "artist": "Public Enemy",
+      "song": "Rebel Without a Pause",
+      "spotify_id": "1JJ8D0KE144weLOGrjqJrb",
+      "uri": "spotify:track:1JJ8D0KE144weLOGrjqJrb",
+      "spotify_name": "Rebel Without A Pause",
+      "spotify_artist": "Public Enemy",
+      "album_release_date": "1988-06-28"
+    },
+    {
+      "first_aired_at": "2026-02-17T07:12:49-08:00",
+      "artist": "The Soul Children",
+      "song": "I Don’t Know What This World Is Coming To",
+      "spotify_id": "2gpQOS4WeHbQ39bU5FnuVR",
+      "uri": "spotify:track:2gpQOS4WeHbQ39bU5FnuVR",
+      "spotify_name": "I Don't Know What This World Is Coming To",
+      "spotify_artist": "The Soul Children",
+      "album_release_date": "2007-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-18T09:57:05-08:00",
+      "artist": "Flesh for Lulu",
+      "song": "I Go Crazy",
+      "spotify_id": "5dONzR7xheSYEqx1znuf4Q",
+      "uri": "spotify:track:5dONzR7xheSYEqx1znuf4Q",
+      "spotify_name": "I Go Crazy",
+      "spotify_artist": "Flesh For Lulu",
+      "album_release_date": "1987-05-25"
+    },
+    {
+      "first_aired_at": "2026-02-18T09:23:02-08:00",
+      "artist": "U2",
+      "song": "American Obituary",
+      "spotify_id": "4KABg2EdaRsjBLL4Z6GATM",
+      "uri": "spotify:track:4KABg2EdaRsjBLL4Z6GATM",
+      "spotify_name": "American Obituary",
+      "spotify_artist": "U2",
+      "album_release_date": "2026-11-12"
+    },
+    {
+      "first_aired_at": "2026-02-18T08:59:52-08:00",
+      "artist": "Oingo Boingo",
+      "song": "Weird Science",
+      "spotify_id": "4ToBPrhxOmTGTMbCUlLZ2m",
+      "uri": "spotify:track:4ToBPrhxOmTGTMbCUlLZ2m",
+      "spotify_name": "Weird Science - From \"Weird Science\" Soundtrack",
+      "spotify_artist": "Oingo Boingo",
+      "album_release_date": "2010-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-18T08:57:33-08:00",
+      "artist": "Lindsey Buckingham",
+      "song": "Holiday Road",
+      "spotify_id": "38i0QcGQ9hu8PMk4QObUTj",
+      "uri": "spotify:track:38i0QcGQ9hu8PMk4QObUTj",
+      "spotify_name": "Holiday Road - National Lampoon's Vacation",
+      "spotify_artist": "Lindsey Buckingham",
+      "album_release_date": "1983"
+    },
+    {
+      "first_aired_at": "2026-02-18T08:18:36-08:00",
+      "artist": "Throwing Muses",
+      "song": "Counting Backwards",
+      "spotify_id": "0vpmDaRtEuZyXLAjlCnPRI",
+      "uri": "spotify:track:0vpmDaRtEuZyXLAjlCnPRI",
+      "spotify_name": "Counting Backwards",
+      "spotify_artist": "Throwing Muses",
+      "album_release_date": "1991-03-08"
+    },
+    {
+      "first_aired_at": "2026-02-18T08:10:02-08:00",
+      "artist": "Death of The High Street",
+      "song": "The Age Of Bronze",
+      "spotify_id": "35eYtghkQI4xssojzrjAD0",
+      "uri": "spotify:track:35eYtghkQI4xssojzrjAD0",
+      "spotify_name": "The Age of Bronze",
+      "spotify_artist": "Death of The High Street",
+      "album_release_date": "2026-02-20"
+    },
+    {
+      "first_aired_at": "2026-02-18T07:48:30-08:00",
+      "artist": "Angélica Garcia",
+      "song": "Gemini",
+      "spotify_id": "1TOghIGHp9JMXJfZymvScW",
+      "uri": "spotify:track:1TOghIGHp9JMXJfZymvScW",
+      "spotify_name": "Gemini",
+      "spotify_artist": "Angélica Garcia",
+      "album_release_date": "2024-06-07"
+    },
+    {
+      "first_aired_at": "2026-02-18T07:44:28-08:00",
+      "artist": "Ão",
+      "song": "Me Condena",
+      "spotify_id": "6cU4K3oj2niqnxkniLE06X",
+      "uri": "spotify:track:6cU4K3oj2niqnxkniLE06X",
+      "spotify_name": "Me Condena",
+      "spotify_artist": "Ão",
+      "album_release_date": "2026-02-13"
+    },
+    {
+      "first_aired_at": "2026-02-18T07:34:57-08:00",
+      "artist": "Depeche Mode",
+      "song": "World in My Eyes",
+      "spotify_id": "5wkZnG9VhpphxbOkkjc1s6",
+      "uri": "spotify:track:5wkZnG9VhpphxbOkkjc1s6",
+      "spotify_name": "World In My Eyes - Daniel Miller Mix",
+      "spotify_artist": "Depeche Mode",
+      "album_release_date": "2004-10-25"
+    },
+    {
+      "first_aired_at": "2026-02-18T07:31:20-08:00",
+      "artist": "The Cure",
+      "song": "Just Like Heaven",
+      "spotify_id": "18bDe8wvVBytXtt8IaDRBc",
+      "uri": "spotify:track:18bDe8wvVBytXtt8IaDRBc",
+      "spotify_name": "Just like Heaven - Dizzy Mix",
+      "spotify_artist": "The Cure, Bryan \"Chuck\" New",
+      "album_release_date": "2005-02-08"
+    },
+    {
+      "first_aired_at": "2026-02-18T07:06:50-08:00",
+      "artist": "Ólafur Arnalds",
+      "song": "Fyrsta",
+      "spotify_id": "1EEJBUOORu9dLZQSeQkZOP",
+      "uri": "spotify:track:1EEJBUOORu9dLZQSeQkZOP",
+      "spotify_name": "Fyrsta",
+      "spotify_artist": "Ólafur Arnalds",
+      "album_release_date": "2011-12-05"
+    },
+    {
+      "first_aired_at": "2026-02-19T09:49:11-08:00",
+      "artist": "Falco",
+      "song": "Der Kommissar",
+      "spotify_id": "3SUDDhdbzaX5kjdlbDBqIW",
+      "uri": "spotify:track:3SUDDhdbzaX5kjdlbDBqIW",
+      "spotify_name": "Der Kommissar - 2023 Remaster",
+      "spotify_artist": "Falco",
+      "album_release_date": "2023-01-27"
+    },
+    {
+      "first_aired_at": "2026-02-19T09:44:46-08:00",
+      "artist": "Menomena",
+      "song": "Muscle'n Flo",
+      "spotify_id": "6GPCu9O3iAixUBu9pTfVyX",
+      "uri": "spotify:track:6GPCu9O3iAixUBu9pTfVyX",
+      "spotify_name": "Muscle'n Flo",
+      "spotify_artist": "Menomena",
+      "album_release_date": "2007"
+    },
+    {
+      "first_aired_at": "2026-02-19T09:19:42-08:00",
+      "artist": "Ratboys",
+      "song": "Anywhere",
+      "spotify_id": "5Ckcc7WY6Q7QI6RcP9XzVA",
+      "uri": "spotify:track:5Ckcc7WY6Q7QI6RcP9XzVA",
+      "spotify_name": "Anywhere",
+      "spotify_artist": "Ratboys",
+      "album_release_date": "2026-02-06"
+    },
+    {
+      "first_aired_at": "2026-02-19T09:09:19-08:00",
+      "artist": "Peach Truck Hijackers",
+      "song": "Radio Radio",
+      "spotify_id": "4hVUoyunNyTzh1deNc1V7L",
+      "uri": "spotify:track:4hVUoyunNyTzh1deNc1V7L",
+      "spotify_name": "Radio Radio",
+      "spotify_artist": "Peach Truck Hijackers",
+      "album_release_date": "2025-11-18"
+    },
+    {
+      "first_aired_at": "2026-02-19T08:51:48-08:00",
+      "artist": "Don Henley",
+      "song": "The Boys of Summer",
+      "spotify_id": "4TIZrHkVMOnEb0L3Vj8zUc",
+      "uri": "spotify:track:4TIZrHkVMOnEb0L3Vj8zUc",
+      "spotify_name": "The Boys Of Summer",
+      "spotify_artist": "Don Henley",
+      "album_release_date": "2009-01-01"
+    },
+    {
+      "first_aired_at": "2026-02-19T08:43:27-08:00",
+      "artist": "Inner Magic",
+      "song": "Underground",
+      "spotify_id": "15bNXexirzWI3v1T0fayaU",
+      "uri": "spotify:track:15bNXexirzWI3v1T0fayaU",
+      "spotify_name": "Underground",
+      "spotify_artist": "Inner Magic, Ruth Radelet",
+      "album_release_date": "2026-02-19"
+    },
+    {
+      "first_aired_at": "2026-02-19T08:35:42-08:00",
+      "artist": "Victoryland",
+      "song": "No Cameras",
+      "spotify_id": "5pblfgML8U0LizKlhMxvhV",
+      "uri": "spotify:track:5pblfgML8U0LizKlhMxvhV",
+      "spotify_name": "No Cameras",
+      "spotify_artist": "Victoryland",
+      "album_release_date": "2026-09-29"
+    },
+    {
+      "first_aired_at": "2026-02-19T08:18:33-08:00",
+      "artist": "Mute Swan",
+      "song": "Like a Chump",
+      "spotify_id": "4EEut9OH48X2CdFBEtQJHX",
+      "uri": "spotify:track:4EEut9OH48X2CdFBEtQJHX",
+      "spotify_name": "Like a Chump",
+      "spotify_artist": "Mute Swan",
+      "album_release_date": "2026-03-06"
+    },
+    {
+      "first_aired_at": "2026-02-19T08:04:01-08:00",
+      "artist": "Damon Albarn, Grian Chatten & Kae Tempest",
+      "song": "Flags",
+      "spotify_id": "0GkUyGCLewjgand5EEfCOO",
+      "uri": "spotify:track:0GkUyGCLewjgand5EEfCOO",
+      "spotify_name": "Flags",
+      "spotify_artist": "Damon Albarn, Grian Chatten, Kae Tempest, War Child Records",
+      "album_release_date": "2026-02-12"
+    },
+    {
+      "first_aired_at": "2026-02-19T07:45:04-08:00",
+      "artist": "Horace Andy",
+      "song": "Where Do the Children Play",
+      "spotify_id": "3R02sEeN6pcmzCPHnQebxJ",
+      "uri": "spotify:track:3R02sEeN6pcmzCPHnQebxJ",
+      "spotify_name": "Where Do the Children Play",
+      "spotify_artist": "Horace Andy",
+      "album_release_date": "1972"
+    },
+    {
+      "first_aired_at": "2026-02-19T07:41:08-08:00",
+      "artist": "Cat Stevens",
+      "song": "I Think I See the Light",
+      "spotify_id": "1R2n7mBDh7Rm0m4Ky3RXGZ",
+      "uri": "spotify:track:1R2n7mBDh7Rm0m4Ky3RXGZ",
+      "spotify_name": "I Think I See The Light",
+      "spotify_artist": "Yusuf / Cat Stevens",
+      "album_release_date": "1970-04-24"
+    },
+    {
+      "first_aired_at": "2026-02-19T07:12:05-08:00",
+      "artist": "Michael Gira",
+      "song": "Blind",
+      "spotify_id": "00kNBxzfNlv6f3gTaWg9P0",
+      "uri": "spotify:track:00kNBxzfNlv6f3gTaWg9P0",
+      "spotify_name": "Blind",
+      "spotify_artist": "M. Gira",
+      "album_release_date": "1995-06-09"
+    },
+    {
+      "first_aired_at": "2026-02-20T09:15:13-08:00",
+      "artist": "PVA",
+      "song": "Send",
+      "spotify_id": "0AEZdvWZC9OGeNpqLCZOLH",
+      "uri": "spotify:track:0AEZdvWZC9OGeNpqLCZOLH",
+      "spotify_name": "Send",
+      "spotify_artist": "PVA",
+      "album_release_date": "2026-01-23"
+    },
+    {
+      "first_aired_at": "2026-02-20T08:56:26-08:00",
+      "artist": "LCD Soundsystem",
+      "song": "Dance Yrself Clean",
+      "spotify_id": "2cmRpmO04TLaKPzmAzySYZ",
+      "uri": "spotify:track:2cmRpmO04TLaKPzmAzySYZ",
+      "spotify_name": "Dance Yrself Clean",
+      "spotify_artist": "LCD Soundsystem",
+      "album_release_date": "2010-05-17"
+    },
+    {
+      "first_aired_at": "2026-02-20T08:14:00-08:00",
+      "artist": "U2 & Ed Sheeran",
+      "song": "Yours Eternally",
+      "spotify_id": "1qjrkrXbc2MT96XgDilgUj",
+      "uri": "spotify:track:1qjrkrXbc2MT96XgDilgUj",
+      "spotify_name": "Yours Eternally (feat. Ed Sheeran & Taras Topolia)",
+      "spotify_artist": "U2, Ed Sheeran, Taras Topolia",
+      "album_release_date": "2026-11-12"
+    },
+    {
+      "first_aired_at": "2026-02-20T07:07:24-08:00",
+      "artist": "Department",
+      "song": "Dreams of Youth",
+      "spotify_id": "2ZUi5Uycm4fiR6gSKGjrkl",
+      "uri": "spotify:track:2ZUi5Uycm4fiR6gSKGjrkl",
+      "spotify_name": "Dreams Of Youth",
+      "spotify_artist": "Department",
+      "album_release_date": "2026-02-13"
+    }
+  ]
 }

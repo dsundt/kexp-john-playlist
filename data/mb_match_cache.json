@@ -7214,5 +7214,2312 @@
   "first_release_date": "1990-09-10",
   "recording_id": "6d19aaa7-1eb5-4488-a54d-fe07d0621a7f",
   "_at": "2026-12-09T18:23:54.659732+00:00"
+ },
+ "rec:9d50d102-8d15-4e43-a040-f2385c4dcedd|m": {
+  "isrcs": [],
+  "aliases": [
+   "4 M",
+   "M (Robin Scott)"
+  ],
+  "length_ms": 200000,
+  "first_release_date": "1979-03-09",
+  "recording_id": "9d50d102-8d15-4e43-a040-f2385c4dcedd",
+  "_at": "2026-12-09T19:53:32.708275+00:00"
+ },
+ "rec:c03df6ef-edbf-409e-93e4-443d7226bbd1|vundabar": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 155332,
+  "first_release_date": "2026-03-06",
+  "recording_id": "c03df6ef-edbf-409e-93e4-443d7226bbd1",
+  "_at": "2026-12-09T19:53:33.388306+00:00"
+ },
+ "rec:4c5355d6-79a8-49d5-a364-aba4fa2e1ecc|adult dvd": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 225880,
+  "first_release_date": "2026-01-20",
+  "recording_id": "4c5355d6-79a8-49d5-a364-aba4fa2e1ecc",
+  "_at": "2026-12-09T19:53:34.525804+00:00"
+ },
+ "rec:c638c62f-7919-417f-a339-541a9392da63|sonic youth": {
+  "isrcs": [
+   "USIR19915055",
+   "USIR19948507"
+  ],
+  "aliases": [
+   "Sonic Death",
+   "Sonice Youth"
+  ],
+  "length_ms": 357240,
+  "first_release_date": "1992-07-20",
+  "recording_id": "c638c62f-7919-417f-a339-541a9392da63",
+  "_at": "2026-12-09T19:53:35.684451+00:00"
+ },
+ "rec:7de97cfd-eea2-43a1-98ef-7ae54cd7e5ea|kneecap": {
+  "isrcs": [
+   "GBPVV2500141"
+  ],
+  "aliases": [],
+  "length_ms": 197907,
+  "first_release_date": "2026-01-28",
+  "recording_id": "7de97cfd-eea2-43a1-98ef-7ae54cd7e5ea",
+  "_at": "2026-12-09T19:53:36.389317+00:00"
+ },
+ "rec:859732be-5b82-428d-93e9-7a8d6f643c8f|david bowie": {
+  "isrcs": [
+   "USRF30400035"
+  ],
+  "aliases": [
+   "Bowie",
+   "David Jones",
+   "David Robert Jones"
+  ],
+  "length_ms": 253893,
+  "first_release_date": "2004-09-27",
+  "recording_id": "859732be-5b82-428d-93e9-7a8d6f643c8f",
+  "_at": "2026-12-09T19:53:37.393000+00:00"
+ },
+ "rec:58dd0e91-4084-4763-93f2-93ec7f551725|clash": {
+  "isrcs": [
+   "GBARL1200670"
+  ],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 189000,
+  "first_release_date": "2022-05-20",
+  "recording_id": "58dd0e91-4084-4763-93f2-93ec7f551725",
+  "_at": "2026-12-09T19:53:38.527735+00:00"
+ },
+ "rec:901e8dd7-3859-4243-a999-c7bc359c9984|oasis": {
+  "isrcs": [
+   "GBAAW9400021",
+   "GBAAW9400121",
+   "GBBBN0009126",
+   "GBBQY9902019",
+   "GBQCP1400014",
+   "GBQCP1400058"
+  ],
+  "aliases": [
+   "Oas*s",
+   "The Rain",
+   "オアシス"
+  ],
+  "length_ms": 283786,
+  "first_release_date": "1994-04-11",
+  "recording_id": "901e8dd7-3859-4243-a999-c7bc359c9984",
+  "_at": "2026-12-09T19:53:40.724252+00:00"
+ },
+ "rec:195f2bc8-298b-4580-8186-0952c5613e83|jesus": {
+  "isrcs": [
+   "GBAHT0200224"
+  ],
+  "aliases": [
+   "The Jesus and Mary Chain",
+   "JAMC",
+   "The Jesus And Marychain"
+  ],
+  "length_ms": 220693,
+  "first_release_date": "1992-02-03",
+  "recording_id": "195f2bc8-298b-4580-8186-0952c5613e83",
+  "_at": "2026-12-09T19:53:42.997531+00:00"
+ },
+ "rec:e97448af-bea2-48b7-890c-011260b6b847|pearl jam": {
+  "isrcs": [
+   "USSM19703249"
+  ],
+  "aliases": [
+   "Mookie Blaylock"
+  ],
+  "length_ms": 240960,
+  "first_release_date": "1997-12-22",
+  "recording_id": "e97448af-bea2-48b7-890c-011260b6b847",
+  "_at": "2026-12-09T19:53:45.270900+00:00"
+ },
+ "rec:6c077d47-09ae-4059-b025-d48f48710f92|death cab for cutie": {
+  "isrcs": [
+   "USBS50310281"
+  ],
+  "aliases": [
+   "DCFC",
+   "Death Cab 4 Cutie",
+   "Deathcab for Cutie"
+  ],
+  "length_ms": 219000,
+  "first_release_date": "2003-09-01",
+  "recording_id": "6c077d47-09ae-4059-b025-d48f48710f92",
+  "_at": "2026-12-09T19:53:46.928203+00:00"
+ },
+ "rec:d330c8de-8ef5-4cd8-9a1f-7c657fc4daba|gui boratto": {
+  "isrcs": [
+   "DEU670800169"
+  ],
+  "aliases": [
+   "Gui Borato",
+   "Gui Borrato",
+   "Gui Borratto"
+  ],
+  "length_ms": 464000,
+  "first_release_date": "2009-02-23",
+  "recording_id": "d330c8de-8ef5-4cd8-9a1f-7c657fc4daba",
+  "_at": "2026-12-09T19:53:49.218331+00:00"
+ },
+ "rec:4a67d2cf-1324-448b-ae56-6d33a1aadac2|clash": {
+  "isrcs": [
+   "GBARL1202547"
+  ],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 250000,
+  "first_release_date": "2022-05-20",
+  "recording_id": "4a67d2cf-1324-448b-ae56-6d33a1aadac2",
+  "_at": "2026-12-09T19:53:51.125767+00:00"
+ },
+ "rec:c2b1200c-5df1-45d6-96f1-e6fd4b3139a5|jody watley": {
+  "isrcs": [
+   "USMC18621662"
+  ],
+  "aliases": [
+   "Jody Vanessa Watley",
+   "Jody Whatley"
+  ],
+  "length_ms": 248000,
+  "first_release_date": "1987-02-23",
+  "recording_id": "c2b1200c-5df1-45d6-96f1-e6fd4b3139a5",
+  "_at": "2026-12-09T19:54:28.420252+00:00"
+ },
+ "rec:b239f9b4-2cb0-4465-9af7-969dabd2fb33|salt n pepa": {
+  "isrcs": [
+   "USIR20200896"
+  ],
+  "aliases": [
+   "Salt 'N' Pepper",
+   "Salt N Peppa",
+   "Salt'n Pepa"
+  ],
+  "length_ms": 214666,
+  "first_release_date": "1986",
+  "recording_id": "b239f9b4-2cb0-4465-9af7-969dabd2fb33",
+  "_at": "2026-12-09T19:54:29.752240+00:00"
+ },
+ "rec:e8f630aa-1086-4708-befd-0d92ce058273|prince": {
+  "isrcs": [],
+  "aliases": [
+   "(us 1) PRINCE",
+   "Alexander Nevermind",
+   "Camille"
+  ],
+  "length_ms": 501000,
+  "first_release_date": "2009",
+  "recording_id": "1c7f5fea-e7c7-48d7-b418-e353d3589591",
+  "_at": "2026-12-09T19:54:30.846599+00:00"
+ },
+ "rec:fcefc74c-282a-4701-adf7-c9cfde794858|bob dylan": {
+  "isrcs": [
+   "USSM11003512"
+  ],
+  "aliases": [
+   "Blind Boy Grunt",
+   "Bob D",
+   "Bob Landy"
+  ],
+  "length_ms": 220226,
+  "first_release_date": "1963",
+  "recording_id": "a2ac2b02-7c3e-4a75-a3d7-f829bd3f9df2",
+  "_at": "2026-12-09T19:54:32.391090+00:00"
+ },
+ "rec:a4152f21-7da1-4b37-b6c1-bcc048dc8d4d|elvis costello": {
+  "isrcs": [],
+  "aliases": [
+   "Elvis Costello & The Attractions",
+   "Elvis & The Attractions Costello",
+   "Costello, Elvis and the Attractions"
+  ],
+  "length_ms": 186000,
+  "first_release_date": "2021-09-10",
+  "recording_id": "a4152f21-7da1-4b37-b6c1-bcc048dc8d4d",
+  "_at": "2026-12-09T19:54:33.139564+00:00"
+ },
+ "rec:0441c372-0624-4b06-8657-24390ed557eb|ramones": {
+  "isrcs": [
+   "USRH11601901",
+   "USWB10102793",
+   "USWB10106554",
+   "USWB10201776",
+   "USWB10503338",
+   "USWB19900895"
+  ],
+  "aliases": [
+   "Ramones, The"
+  ],
+  "length_ms": 133120,
+  "first_release_date": "1976-04-23",
+  "recording_id": "59b14ce2-7b0a-4924-9e23-7418f2fad01c",
+  "_at": "2026-12-09T19:54:34.274899+00:00"
+ },
+ "rec:382303cd-81b3-497b-9547-a2f9f196b9e2|clash": {
+  "isrcs": [
+   "GBARL1200669",
+   "GBBBN8202021"
+  ],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 240000,
+  "first_release_date": "1982-05-14",
+  "recording_id": "cefaa0a1-3025-4c90-bcc2-e4be457abfaf",
+  "_at": "2026-12-09T19:54:35.368053+00:00"
+ },
+ "rec:8cdc1a6c-1d52-4e30-9a80-5ae20fdae821|twilight sad": {
+  "isrcs": [
+   "GBGDZ2500063"
+  ],
+  "aliases": [],
+  "length_ms": 226216,
+  "first_release_date": "2026-01-06",
+  "recording_id": "8cdc1a6c-1d52-4e30-9a80-5ae20fdae821",
+  "_at": "2026-12-09T19:54:36.147371+00:00"
+ },
+ "rec:89fdd353-8004-4bc9-964e-30da2ee383ad|frightened rabbit": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 224346,
+  "first_release_date": "2008-03-03",
+  "recording_id": "89fdd353-8004-4bc9-964e-30da2ee383ad",
+  "_at": "2026-12-09T19:54:37.142872+00:00"
+ },
+ "rec:5d21ec83-0a65-43f5-8630-bd3b0dca714c|large": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 203918,
+  "first_release_date": "2026-01-30",
+  "recording_id": "5d21ec83-0a65-43f5-8630-bd3b0dca714c",
+  "_at": "2026-12-09T19:54:38.146957+00:00"
+ },
+ "rec:824bd718-2f8e-4da5-b960-edad309e724a|clash": {
+  "isrcs": [
+   "GBARL1200671"
+  ],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 222000,
+  "first_release_date": "2022-05-20",
+  "recording_id": "824bd718-2f8e-4da5-b960-edad309e724a",
+  "_at": "2026-12-09T19:54:39.189571+00:00"
+ },
+ "rec:912650ee-35fe-4697-aee1-6e8e535a8970|guv": {
+  "isrcs": [
+   "QMCE72629002"
+  ],
+  "aliases": [
+   "Young Guv",
+   "Young Governor"
+  ],
+  "length_ms": 195173,
+  "first_release_date": "2026-01-30",
+  "recording_id": "912650ee-35fe-4697-aee1-6e8e535a8970",
+  "_at": "2026-12-09T19:54:40.227209+00:00"
+ },
+ "rec:29078a7e-5c69-4977-b2d5-e51890f50924|dewey": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 192000,
+  "first_release_date": "2026-02-13",
+  "recording_id": "29078a7e-5c69-4977-b2d5-e51890f50924",
+  "_at": "2026-12-09T19:54:41.151236+00:00"
+ },
+ "rec:449e18be-3d81-47cc-ab79-f2fb99d4108c|u2": {
+  "isrcs": [
+   "GBAAN9300021"
+  ],
+  "aliases": [
+   "U2 - Until The",
+   "U2 Kiwi",
+   "유투"
+  ],
+  "length_ms": 418226,
+  "first_release_date": "1993-07-05",
+  "recording_id": "449e18be-3d81-47cc-ab79-f2fb99d4108c",
+  "_at": "2026-12-09T19:54:42.146313+00:00"
+ },
+ "rec:799fd5a6-7f33-4f30-bb69-c580f193d721|pva": {
+  "isrcs": [
+   "QMB622510002"
+  ],
+  "aliases": [],
+  "length_ms": 193000,
+  "first_release_date": "2025-11-05",
+  "recording_id": "799fd5a6-7f33-4f30-bb69-c580f193d721",
+  "_at": "2026-12-09T19:54:43.251955+00:00"
+ },
+ "q:sugar ris|morgunþema": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T19:54:44.269256+00:00"
+ },
+ "rec:0a89ab0a-1712-4f30-aa28-57e036307e32|rolling stones": {
+  "isrcs": [
+   "USA171610128",
+   "USA171910090",
+   "USA176910100"
+  ],
+  "aliases": [
+   "Stones",
+   "ローリング・ストーンズ"
+  ],
+  "length_ms": 450000,
+  "first_release_date": null,
+  "recording_id": "0a89ab0a-1712-4f30-aa28-57e036307e32",
+  "_at": "2026-12-09T19:55:26.563650+00:00"
+ },
+ "rec:0a1fcb9b-1ce4-4a6a-8405-12c12c15c6cb|crosby": {
+  "isrcs": [
+   "USAT20506569"
+  ],
+  "aliases": [
+   "Crosby, Stills & Nash",
+   "Stills & Nash Crosby",
+   "CSN"
+  ],
+  "length_ms": 194000,
+  "first_release_date": "2006-01-23",
+  "recording_id": "0a1fcb9b-1ce4-4a6a-8405-12c12c15c6cb",
+  "_at": "2026-12-09T19:55:27.929330+00:00"
+ },
+ "q:lanny cordola and the miraculous love kids|atmosphere and heroes featuring beth gibbons": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T19:55:32.853115+00:00"
+ },
+ "q:silverlake conservatory youth and master youth|space oddity": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T19:55:36.339838+00:00"
+ },
+ "rec:33c71ca8-b2b4-45b2-a117-9ce14ec6dae1|mister rogers": {
+  "isrcs": [],
+  "aliases": [
+   "Fred McFeely Rogers",
+   "Fred Rogers"
+  ],
+  "length_ms": 74240,
+  "first_release_date": "1973",
+  "recording_id": "33c71ca8-b2b4-45b2-a117-9ce14ec6dae1",
+  "_at": "2026-12-09T19:55:37.826924+00:00"
+ },
+ "rec:53c6740c-7a7d-4d07-a8d2-80cb828b3eb0|marvin gaye": {
+  "isrcs": [
+   "GBCBR0300012",
+   "USM019582697",
+   "USMO16800265",
+   "USMO16884718",
+   "USMO19582697"
+  ],
+  "aliases": [
+   "Marvin Gay",
+   "Marvin P. Gaye",
+   "Marvin Pentz Gay, Jr."
+  ],
+  "length_ms": 194307,
+  "first_release_date": "1968-08-26",
+  "recording_id": "53c6740c-7a7d-4d07-a8d2-80cb828b3eb0",
+  "_at": "2026-12-09T19:55:38.342551+00:00"
+ },
+ "rec:d84143a8-b7fc-4bba-91ff-b354cb3cebfa|daryl hall": {
+  "isrcs": [
+   "USRC10000831",
+   "USRC10301821",
+   "USRC10400906",
+   "USRC10600303",
+   "USRC18207933"
+  ],
+  "aliases": [
+   "Daryl Hall & John Oates",
+   "Daryl & Oates, John Hall",
+   "Darryl Hall & John Oates"
+  ],
+  "length_ms": 271920,
+  "first_release_date": "1982-10",
+  "recording_id": "d84143a8-b7fc-4bba-91ff-b354cb3cebfa",
+  "_at": "2026-12-09T19:55:39.672377+00:00"
+ },
+ "rec:adc3b7d9-8411-497b-8b29-b099407c5498|supremes": {
+  "isrcs": [
+   "AUV401446579",
+   "USMO16600346",
+   "USMO16682603",
+   "USMO16682632"
+  ],
+  "aliases": [
+   "Diana Ross & Supremes",
+   "Diana Ross & The Supremes",
+   "Diana Ross-Supremes"
+  ],
+  "length_ms": 167000,
+  "first_release_date": "1966-07-26",
+  "recording_id": "adc3b7d9-8411-497b-8b29-b099407c5498",
+  "_at": "2026-12-09T19:55:40.630163+00:00"
+ },
+ "rec:72204328-93af-4fb7-83e5-8b8ed8db357c|clash": {
+  "isrcs": [
+   "GBARL2101680"
+  ],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 173000,
+  "first_release_date": "2022-05-20",
+  "recording_id": "72204328-93af-4fb7-83e5-8b8ed8db357c",
+  "_at": "2026-12-09T19:55:41.752319+00:00"
+ },
+ "rec:bd79015b-34b2-421d-976e-4a0806859a5b|blind yeo": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 353000,
+  "first_release_date": "2025-12-10",
+  "recording_id": "bd79015b-34b2-421d-976e-4a0806859a5b",
+  "_at": "2026-12-09T19:55:42.543792+00:00"
+ },
+ "rec:476ce83c-2ab3-4ebb-a3d1-8d9e193ecfa5|head": {
+  "isrcs": [
+   "USUG12406565"
+  ],
+  "aliases": [
+   "The Head and the Heart"
+  ],
+  "length_ms": 194493,
+  "first_release_date": "2024-10-17",
+  "recording_id": "476ce83c-2ab3-4ebb-a3d1-8d9e193ecfa5",
+  "_at": "2026-12-09T19:55:43.473644+00:00"
+ },
+ "rec:e4cc4cf8-b087-4ed1-bea3-69279a81fcba|brandi carlile": {
+  "isrcs": [
+   "USSM10607485"
+  ],
+  "aliases": [
+   "Brandi Marie Carlile",
+   "Carlile, Brandi"
+  ],
+  "length_ms": 238000,
+  "first_release_date": "2006",
+  "recording_id": "e4cc4cf8-b087-4ed1-bea3-69279a81fcba",
+  "_at": "2026-12-09T19:55:44.329685+00:00"
+ },
+ "rec:79306079-f97d-477d-810f-5892cbf3f4f7|eaves wilder": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 248779,
+  "first_release_date": "2026-04-17",
+  "recording_id": "79306079-f97d-477d-810f-5892cbf3f4f7",
+  "_at": "2026-12-09T19:55:45.337853+00:00"
+ },
+ "rec:f60eb663-79bd-4c2c-b474-3538868ea33c|liz phair": {
+  "isrcs": [
+   "USCA29400614"
+  ],
+  "aliases": [
+   "Lis Phair",
+   "Phair, Liz"
+  ],
+  "length_ms": 258573,
+  "first_release_date": "1994-09-15",
+  "recording_id": "f60eb663-79bd-4c2c-b474-3538868ea33c",
+  "_at": "2026-12-09T19:55:46.328618+00:00"
+ },
+ "rec:936f1e43-0869-4720-868f-b2e1d40e1ccc|ani difranco": {
+  "isrcs": [
+   "USRB49000006"
+  ],
+  "aliases": [
+   "Angela Maria DiFranco",
+   "Ani DeFranco",
+   "Ani di Franco"
+  ],
+  "length_ms": 290600,
+  "first_release_date": "1990",
+  "recording_id": "936f1e43-0869-4720-868f-b2e1d40e1ccc",
+  "_at": "2026-12-09T19:55:47.497283+00:00"
+ },
+ "rec:648158f2-3044-451c-a306-ab1caaefc0e2|annie lennox": {
+  "isrcs": [
+   "GBARL9500011"
+  ],
+  "aliases": [
+   "A. Lennox",
+   "Ann Lennox",
+   "Anne Lennox"
+  ],
+  "length_ms": 284466,
+  "first_release_date": "1995-03-08",
+  "recording_id": "648158f2-3044-451c-a306-ab1caaefc0e2",
+  "_at": "2026-12-09T19:56:22.635225+00:00"
+ },
+ "q:john richards|the most hilarious introduction of idles ever": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T19:56:23.765914+00:00"
+ },
+ "rec:57698511-138a-4221-96ce-23200dd5bedc|clash": {
+  "isrcs": [
+   "GBARL1200720",
+   "GBBBN7802040",
+   "GBBBN9902469",
+   "GBBNN7802040"
+  ],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 220000,
+  "first_release_date": "1978-11-10",
+  "recording_id": "57698511-138a-4221-96ce-23200dd5bedc",
+  "_at": "2026-12-09T19:56:24.785233+00:00"
+ },
+ "q:tom morello|exclusive audio": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T19:56:26.979899+00:00"
+ },
+ "rec:2ee326c3-80be-453e-aee2-3c78d4bb4b1f|bruce springsteen": {
+  "isrcs": [
+   "QM9WB1400600"
+  ],
+  "aliases": [
+   "Bruce Frederick Joseph Springsteen",
+   "Bruce Springteen",
+   "The Boss"
+  ],
+  "length_ms": 214000,
+  "first_release_date": "2021-03-05",
+  "recording_id": "2ee326c3-80be-453e-aee2-3c78d4bb4b1f",
+  "_at": "2026-12-09T19:56:29.088069+00:00"
+ },
+ "rec:55382ac3-95ed-4214-8990-98f45add34d3|pearl jam": {
+  "isrcs": [
+   "USSM10310103"
+  ],
+  "aliases": [
+   "Mookie Blaylock"
+  ],
+  "length_ms": 221053,
+  "first_release_date": "2003-09-16",
+  "recording_id": "55382ac3-95ed-4214-8990-98f45add34d3",
+  "_at": "2026-12-09T19:56:30.506970+00:00"
+ },
+ "rec:694e47e0-1451-4f37-804d-c542f555c249|clash": {
+  "isrcs": [],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 305000,
+  "first_release_date": "2003",
+  "recording_id": "694e47e0-1451-4f37-804d-c542f555c249",
+  "_at": "2026-12-09T19:56:33.432875+00:00"
+ },
+ "rec:ce47c8cb-012b-4a25-937f-b80567fa7eed|clash": {
+  "isrcs": [
+   "GBARL1200710",
+   "GBBBN9902147"
+  ],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 360533,
+  "first_release_date": "1977-04-08",
+  "recording_id": "b0b6a875-794c-4f3c-966a-07d7cd8caf68",
+  "_at": "2026-12-09T19:56:35.472507+00:00"
+ },
+ "rec:8e576ef2-d195-4d39-9c9c-5d5bc1383a50|clash": {
+  "isrcs": [
+   "GBARL1202521",
+   "GBBBN7702009",
+   "GBBBN9902476"
+  ],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 119493,
+  "first_release_date": "1977-03-18",
+  "recording_id": "8e576ef2-d195-4d39-9c9c-5d5bc1383a50",
+  "_at": "2026-12-09T19:56:36.991924+00:00"
+ },
+ "rec:5860fc8c-1f8b-4378-95bb-4477faca2272|hinds": {
+  "isrcs": [
+   "GBJET2000001"
+  ],
+  "aliases": [
+   "Deers"
+  ],
+  "length_ms": 177521,
+  "first_release_date": "2020-07-31",
+  "recording_id": "5860fc8c-1f8b-4378-95bb-4477faca2272",
+  "_at": "2026-12-09T19:56:39.286908+00:00"
+ },
+ "rec:3ab41722-1fa5-493e-a585-a1537a270505|indigo girls": {
+  "isrcs": [
+   "USSM19704674"
+  ],
+  "aliases": [
+   "インディゴ・ガールズ"
+  ],
+  "length_ms": 196800,
+  "first_release_date": "1999-04-21",
+  "recording_id": "3ab41722-1fa5-493e-a585-a1537a270505",
+  "_at": "2026-12-09T19:56:41.204930+00:00"
+ },
+ "q:billy bragg|telling the story of his song city of heroes": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T19:56:44.423776+00:00"
+ },
+ "rec:baac0ac6-a87f-4fae-b497-bc2a25b34069|billy bragg": {
+  "isrcs": [
+   "GBP4C1100009"
+  ],
+  "aliases": [
+   "Bill Bragg",
+   "Billy Bragg and His Band",
+   "Stephen William Bragg"
+  ],
+  "length_ms": 153373,
+  "first_release_date": "2011-09",
+  "recording_id": "baac0ac6-a87f-4fae-b497-bc2a25b34069",
+  "_at": "2026-12-09T19:56:45.545578+00:00"
+ },
+ "rec:d44dfdc8-37cd-43b6-a70c-fd2f7125c216|clash": {
+  "isrcs": [],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 260000,
+  "first_release_date": "2022",
+  "recording_id": "d44dfdc8-37cd-43b6-a70c-fd2f7125c216",
+  "_at": "2026-12-09T19:56:46.552756+00:00"
+ },
+ "rec:3b9ddcaf-952e-4020-ab2d-e68b6b2c7165|spritely allstars": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": "2015-12-01",
+  "recording_id": "3b9ddcaf-952e-4020-ab2d-e68b6b2c7165",
+  "_at": "2026-12-09T19:56:48.810575+00:00"
+ },
+ "rec:664ce2e3-a442-4927-8e9b-6f008d760d99|clash": {
+  "isrcs": [
+   "GBARL1200673",
+   "GBBBN8202024",
+   "GBBBN9902470"
+  ],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 331106,
+  "first_release_date": "1982-05-14",
+  "recording_id": "2ebbdd67-0faa-4cc1-97a2-9ea1859daa5d",
+  "_at": "2026-12-09T19:56:50.990974+00:00"
+ },
+ "rec:eac39c81-4c13-4219-bf1a-c09bf1d77623|clash": {
+  "isrcs": [
+   "GBARL1201017",
+   "GBARL1202535",
+   "GBARL1300630",
+   "GBBBN7902001",
+   "GBBBN9902206",
+   "GBBBN9902483"
+  ],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 161000,
+  "first_release_date": "1979-05-11",
+  "recording_id": "674cd2c5-0da1-4c07-ada1-f59b2a19adca",
+  "_at": "2026-12-09T19:56:53.336266+00:00"
+ },
+ "rec:032430e1-49b3-494a-bdb6-2ae3d8b539ed|clash": {
+  "isrcs": [
+   "GBARL2101689"
+  ],
+  "aliases": [
+   "Clash, The",
+   "Clash, Thr"
+  ],
+  "length_ms": 202000,
+  "first_release_date": "2022-05-20",
+  "recording_id": "032430e1-49b3-494a-bdb6-2ae3d8b539ed",
+  "_at": "2026-12-09T19:56:55.199967+00:00"
+ },
+ "rec:cdc63eef-a12f-44ea-b62a-77ba10efa2d0|mc solaar": {
+  "isrcs": [
+   "FRZ029302610"
+  ],
+  "aliases": [
+   "C. M' Barali",
+   "CLAUDE HONORE MBARALI",
+   "Claude MC"
+  ],
+  "length_ms": 274333,
+  "first_release_date": "1993",
+  "recording_id": "cdc63eef-a12f-44ea-b62a-77ba10efa2d0",
+  "_at": "2026-12-09T19:57:25.272630+00:00"
+ },
+ "rec:7ef87e0b-cfc2-4d0f-b712-1f4ee9270aaf|digable planets": {
+  "isrcs": [
+   "USEM39200370"
+  ],
+  "aliases": [
+   "Digable Planet"
+  ],
+  "length_ms": 271373,
+  "first_release_date": "1993-03-25",
+  "recording_id": "7ef87e0b-cfc2-4d0f-b712-1f4ee9270aaf",
+  "_at": "2026-12-09T19:57:26.356001+00:00"
+ },
+ "rec:6601dd64-02ac-4ec4-84aa-0d51b424474c|annabelle chairlegs": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 227800,
+  "first_release_date": "2026-01-30",
+  "recording_id": "6601dd64-02ac-4ec4-84aa-0d51b424474c",
+  "_at": "2026-12-09T19:57:27.469558+00:00"
+ },
+ "rec:0ed40ce3-bfa2-485e-84f1-cae19ed673d5|television": {
+  "isrcs": [
+   "USEE10001268",
+   "USEE10181878",
+   "USEE10300878",
+   "USEE11500357",
+   "USEE11500368"
+  ],
+  "aliases": [
+   "텔레비전"
+  ],
+  "length_ms": 236000,
+  "first_release_date": "1977-02-08",
+  "recording_id": "0ed40ce3-bfa2-485e-84f1-cae19ed673d5",
+  "_at": "2026-12-09T19:57:28.250751+00:00"
+ },
+ "rec:e6aed5fd-a1e7-4545-b8f6-e3be63f3fbd9|dinosaur jr": {
+  "isrcs": [
+   "GBAHT9303687",
+   "GBBLY1903595"
+  ],
+  "aliases": [
+   "Dinosaur",
+   "Dinosaur Jnr",
+   "Dinosaur Junior"
+  ],
+  "length_ms": 309906,
+  "first_release_date": "1993-02-09",
+  "recording_id": "e6aed5fd-a1e7-4545-b8f6-e3be63f3fbd9",
+  "_at": "2026-12-09T19:57:29.277185+00:00"
+ },
+ "rec:a5c53e39-2718-45cf-917c-c0cbd5b588e7|green day": {
+  "isrcs": [
+   "USRE11600555",
+   "USRE11700445",
+   "USRE11700468",
+   "USRE19900152"
+  ],
+  "aliases": [
+   "Greenday",
+   "グリーン・デイ"
+  ],
+  "length_ms": 134293,
+  "first_release_date": "1994-01-28",
+  "recording_id": "7ed813a3-56b6-4acf-8cbe-c89bc750ec15",
+  "_at": "2026-12-09T19:57:30.493077+00:00"
+ },
+ "rec:5098d5cd-7f48-4cd7-8928-43e4f84cae0f|bad bunny": {
+  "isrcs": [
+   "QMFMF2447070"
+  ],
+  "aliases": [
+   "Benito Antonio Martínez Ocasio"
+  ],
+  "length_ms": 237000,
+  "first_release_date": "2025-01-05",
+  "recording_id": "5098d5cd-7f48-4cd7-8928-43e4f84cae0f",
+  "_at": "2026-12-09T19:57:31.269155+00:00"
+ },
+ "rec:920bce53-27a7-428f-9b9e-87118cbc07a2|rip magic": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 374987,
+  "first_release_date": "2026-03-06",
+  "recording_id": "920bce53-27a7-428f-9b9e-87118cbc07a2",
+  "_at": "2026-12-09T19:57:32.254567+00:00"
+ },
+ "rec:a1818245-54db-4881-86be-7ff3180c3e06|franz ferdinand": {
+  "isrcs": [
+   "GBCEL0300177",
+   "GBCEL0300192",
+   "GBCEL2100518",
+   "USSM10402947"
+  ],
+  "aliases": [
+   "Ferdinand, Franz"
+  ],
+  "length_ms": 237960,
+  "first_release_date": "2003-04-03",
+  "recording_id": "a1818245-54db-4881-86be-7ff3180c3e06",
+  "_at": "2026-12-09T19:57:33.403274+00:00"
+ },
+ "rec:4367ec69-95c0-4500-80a3-d06bc631cfa7|russian blue": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 223000,
+  "first_release_date": "2026-01-24",
+  "recording_id": "4367ec69-95c0-4500-80a3-d06bc631cfa7",
+  "_at": "2026-12-09T19:57:34.381368+00:00"
+ },
+ "rec:666547c2-a7b0-408d-9b6b-b47c125f3061|metric": {
+  "isrcs": [
+   "QMFMG2532673"
+  ],
+  "aliases": [],
+  "length_ms": 203307,
+  "first_release_date": "2026-02-03",
+  "recording_id": "666547c2-a7b0-408d-9b6b-b47c125f3061",
+  "_at": "2026-12-09T19:57:35.264717+00:00"
+ },
+ "rec:03eafdba-f562-48b4-8beb-ae3c0e4a51b9|cocteau twins": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 205400,
+  "first_release_date": "1988-09-19",
+  "recording_id": "03eafdba-f562-48b4-8beb-ae3c0e4a51b9",
+  "_at": "2026-12-09T19:57:36.259022+00:00"
+ },
+ "rec:d421aede-a2fc-4b1d-8ed3-2b7c8af3af0f|deary": {
+  "isrcs": [
+   "GBBRP2501585"
+  ],
+  "aliases": [],
+  "length_ms": 278000,
+  "first_release_date": "2026-01-12",
+  "recording_id": "d421aede-a2fc-4b1d-8ed3-2b7c8af3af0f",
+  "_at": "2026-12-09T19:57:37.330742+00:00"
+ },
+ "rec:2cbaca92-1455-45c3-826f-36a0277021eb|school of seven bells": {
+  "isrcs": [
+   "USVR90955001"
+  ],
+  "aliases": [
+   "SVIIB"
+  ],
+  "length_ms": 227800,
+  "first_release_date": "2008-09",
+  "recording_id": "e3ab82eb-11d9-4ecc-b713-e9ea59479326",
+  "_at": "2026-12-09T19:57:38.389643+00:00"
+ },
+ "rec:0ee845a5-c44b-480a-a692-55c8cf7aee9a|lala lala": {
+  "isrcs": [
+   "USSUB2569603"
+  ],
+  "aliases": [],
+  "length_ms": 209000,
+  "first_release_date": "2026-02-27",
+  "recording_id": "0ee845a5-c44b-480a-a692-55c8cf7aee9a",
+  "_at": "2026-12-09T19:57:39.324206+00:00"
+ },
+ "rec:daf677d1-5cee-4142-9b61-976dfa3f8fb8|pva": {
+  "isrcs": [
+   "QMB622510001"
+  ],
+  "aliases": [],
+  "length_ms": 347000,
+  "first_release_date": "2026-01-23",
+  "recording_id": "daf677d1-5cee-4142-9b61-976dfa3f8fb8",
+  "_at": "2026-12-09T19:57:40.252078+00:00"
+ },
+ "rec:6f1b4c36-837a-40dd-b178-c3a7d2348f31|emanuela hutter": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 208360,
+  "first_release_date": "2026-02-06",
+  "recording_id": "6f1b4c36-837a-40dd-b178-c3a7d2348f31",
+  "_at": "2026-12-09T19:58:27.710882+00:00"
+ },
+ "rec:eaf83421-d3d7-4661-a905-07fd5ab1ca61|carole king": {
+  "isrcs": [
+   "USSM17100509",
+   "USSM17100522"
+  ],
+  "aliases": [
+   "Carol Joan Klein",
+   "Carol King",
+   "キャロル・キング"
+  ],
+  "length_ms": 233000,
+  "first_release_date": "1971-01-30",
+  "recording_id": "eaf83421-d3d7-4661-a905-07fd5ab1ca61",
+  "_at": "2026-12-09T19:58:28.701877+00:00"
+ },
+ "rec:e35dc13b-3858-407e-8e1b-c51ac3e19153|roberta flack": {
+  "isrcs": [
+   "USAT22000354",
+   "USAT29500143"
+  ],
+  "aliases": [
+   "Roberta Cleopatra Flack",
+   "Rubina Flake"
+  ],
+  "length_ms": 316173,
+  "first_release_date": "1969",
+  "recording_id": "e35dc13b-3858-407e-8e1b-c51ac3e19153",
+  "_at": "2026-12-09T19:58:29.702228+00:00"
+ },
+ "rec:928cbe79-b957-4863-8045-7df0da1a46b5|softcult": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 215173,
+  "first_release_date": "2026-01-30",
+  "recording_id": "928cbe79-b957-4863-8045-7df0da1a46b5",
+  "_at": "2026-12-09T19:58:30.705117+00:00"
+ },
+ "rec:5d90e8be-5902-4668-9d2c-845f19ff2983|pva": {
+  "isrcs": [
+   "QMB622510003"
+  ],
+  "aliases": [],
+  "length_ms": 202000,
+  "first_release_date": "2026-01-23",
+  "recording_id": "5d90e8be-5902-4668-9d2c-845f19ff2983",
+  "_at": "2026-12-09T19:58:31.700617+00:00"
+ },
+ "rec:1c40603a-c0ff-4a8a-83b6-46c56e107ccb|guv": {
+  "isrcs": [
+   "QMCE72629005"
+  ],
+  "aliases": [
+   "Young Guv",
+   "Young Governor"
+  ],
+  "length_ms": 213160,
+  "first_release_date": "2026-01-30",
+  "recording_id": "1c40603a-c0ff-4a8a-83b6-46c56e107ccb",
+  "_at": "2026-12-09T19:58:32.711433+00:00"
+ },
+ "rec:6b837336-02e8-4022-8ae3-a2ade5aa8f00|adam ant": {
+  "isrcs": [
+   "GBBBN0500060",
+   "GBBBN8200001"
+  ],
+  "aliases": [
+   "Adam Alt",
+   "Adam Ants",
+   "Adam Antz"
+  ],
+  "length_ms": 210506,
+  "first_release_date": "1982-10-14",
+  "recording_id": "6b837336-02e8-4022-8ae3-a2ade5aa8f00",
+  "_at": "2026-12-09T19:58:33.727811+00:00"
+ },
+ "rec:6a2bea30-9cc6-4a77-832b-b1ce7afa6bb7|nothing": {
+  "isrcs": [
+   "QMCE72629503"
+  ],
+  "aliases": [],
+  "length_ms": 328000,
+  "first_release_date": "2026-02-27",
+  "recording_id": "6a2bea30-9cc6-4a77-832b-b1ce7afa6bb7",
+  "_at": "2026-12-09T19:58:34.846315+00:00"
+ },
+ "rec:eb3a88fd-9994-4121-a709-010d5c2d1995|caroline carter": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 217000,
+  "first_release_date": "2026-01-23",
+  "recording_id": "eb3a88fd-9994-4121-a709-010d5c2d1995",
+  "_at": "2026-12-09T19:58:35.718052+00:00"
+ },
+ "rec:4fd470a7-dc6d-4131-a728-9c172431a5d6|jenny on holiday": {
+  "isrcs": [
+   "GBKZV2500130"
+  ],
+  "aliases": [],
+  "length_ms": 258000,
+  "first_release_date": "2025-11-11",
+  "recording_id": "4fd470a7-dc6d-4131-a728-9c172431a5d6",
+  "_at": "2026-12-09T19:58:36.706982+00:00"
+ },
+ "rec:173897dd-a971-4b1e-9f01-771768a09c94|blackwater holylight": {
+  "isrcs": [
+   "US33X2624801"
+  ],
+  "aliases": [
+   "Black water Holy light"
+  ],
+  "length_ms": 337533,
+  "first_release_date": "2026-01-30",
+  "recording_id": "173897dd-a971-4b1e-9f01-771768a09c94",
+  "_at": "2026-12-09T19:58:38.074070+00:00"
+ },
+ "rec:68445748-1d87-4f02-95e4-257ab32d9b04|new order": {
+  "isrcs": [
+   "GBANQ8100003",
+   "GBCRL0800456",
+   "USQW10000002"
+  ],
+  "aliases": [
+   "England New Order",
+   "EnglandNewOrder",
+   "NewOrder"
+  ],
+  "length_ms": 330906,
+  "first_release_date": "1981-12",
+  "recording_id": "68445748-1d87-4f02-95e4-257ab32d9b04",
+  "_at": "2026-12-09T19:58:38.706940+00:00"
+ },
+ "rec:340098d8-c27d-4816-ab21-8dbb76db4d13|lcd soundsystem": {
+  "isrcs": [
+   "USSM11704962"
+  ],
+  "aliases": [
+   "LCD sound system"
+  ],
+  "length_ms": 297546,
+  "first_release_date": "2017-09-01",
+  "recording_id": "340098d8-c27d-4816-ab21-8dbb76db4d13",
+  "_at": "2026-12-09T19:58:39.942983+00:00"
+ },
+ "rec:c3ace904-a6bd-4e70-b550-c88785610ef9|massive attack": {
+  "isrcs": [
+   "GBAAA9800345",
+   "GBUM71805226"
+  ],
+  "aliases": [
+   "Massiv Attack",
+   "Massive"
+  ],
+  "length_ms": 366906,
+  "first_release_date": "1998-04-17",
+  "recording_id": "c3ace904-a6bd-4e70-b550-c88785610ef9",
+  "_at": "2026-12-09T19:58:40.791325+00:00"
+ },
+ "q:sir ian mckellen and dr amy lindsey|shakespearean monologue from the play sir thomas more": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T19:58:42.514351+00:00"
+ },
+ "rec:f7ae9907-3f44-4b56-b4af-8c9e4b6b7e79|guv": {
+  "isrcs": [
+   "QMCE72629004"
+  ],
+  "aliases": [
+   "Young Guv",
+   "Young Governor"
+  ],
+  "length_ms": 246813,
+  "first_release_date": "2026-01-30",
+  "recording_id": "f7ae9907-3f44-4b56-b4af-8c9e4b6b7e79",
+  "_at": "2026-12-09T19:59:23.853898+00:00"
+ },
+ "rec:643235b2-c476-4eb9-9e45-f993bf81d3a0|talking heads": {
+  "isrcs": [],
+  "aliases": [
+   "토킹 헤즈"
+  ],
+  "length_ms": 264240,
+  "first_release_date": "1983-06-01",
+  "recording_id": "643235b2-c476-4eb9-9e45-f993bf81d3a0",
+  "_at": "2026-12-09T19:59:24.928536+00:00"
+ },
+ "rec:71ef046b-efa2-48cb-b0fb-3b988e891757|kenny dope": {
+  "isrcs": [],
+  "aliases": [
+   "Kenny “Dope” Gonzalez",
+   "Axxis",
+   "C.K. Gonzalez"
+  ],
+  "length_ms": 228067,
+  "first_release_date": "2026-01-22",
+  "recording_id": "71ef046b-efa2-48cb-b0fb-3b988e891757",
+  "_at": "2026-12-09T19:59:27.129144+00:00"
+ },
+ "rec:cb704029-adf6-408f-b91b-6883df02540a|massive attack": {
+  "isrcs": [
+   "GBAAA0600011",
+   "GBAAA9800329",
+   "GBUM71805229"
+  ],
+  "aliases": [
+   "Massiv Attack",
+   "Massive"
+  ],
+  "length_ms": 356960,
+  "first_release_date": "1998-04-17",
+  "recording_id": "cb704029-adf6-408f-b91b-6883df02540a",
+  "_at": "2026-12-09T19:59:29.219975+00:00"
+ },
+ "rec:686e7534-cab9-4c01-b9f9-b01983da9faf|smiths": {
+  "isrcs": [
+   "GBCRL1100041"
+  ],
+  "aliases": [
+   "Smiths, The",
+   "The Smith"
+  ],
+  "length_ms": 298693,
+  "first_release_date": "1985-02-11",
+  "recording_id": "686e7534-cab9-4c01-b9f9-b01983da9faf",
+  "_at": "2026-12-09T19:59:31.461822+00:00"
+ },
+ "rec:6e71c125-3cb5-4a19-a1f0-66779c9ae9f4|tori amos": {
+  "isrcs": [
+   "USAT20303124",
+   "USAT21404707",
+   "USAT29100015"
+  ],
+  "aliases": [
+   "Clyde",
+   "Ellen Amos",
+   "Isabel"
+  ],
+  "length_ms": 300000,
+  "first_release_date": "1991",
+  "recording_id": "6e71c125-3cb5-4a19-a1f0-66779c9ae9f4",
+  "_at": "2026-12-09T19:59:33.494584+00:00"
+ },
+ "rec:47b7339f-8f7e-432e-acf1-8cb6b53a3554|buena vista social club": {
+  "isrcs": [
+   "GB5KW2100083",
+   "GBBGU9700150"
+  ],
+  "aliases": [],
+  "length_ms": 258000,
+  "first_release_date": "1997-06-23",
+  "recording_id": "47b7339f-8f7e-432e-acf1-8cb6b53a3554",
+  "_at": "2026-12-09T19:59:34.421574+00:00"
+ },
+ "rec:c5eee37f-9f97-48c9-b2e9-ffd20a6bb06e|bad bunny": {
+  "isrcs": [
+   "QMFMF2447055"
+  ],
+  "aliases": [
+   "Benito Antonio Martínez Ocasio"
+  ],
+  "length_ms": 184000,
+  "first_release_date": "2025-01-05",
+  "recording_id": "c5eee37f-9f97-48c9-b2e9-ffd20a6bb06e",
+  "_at": "2026-12-09T19:59:35.439825+00:00"
+ },
+ "rec:d178b767-f8a3-44c8-95a5-e2c78f0059a2|seu jorge": {
+  "isrcs": [
+   "USHR10522027"
+  ],
+  "aliases": [
+   "Jorge Mário da Silva"
+  ],
+  "length_ms": 209066,
+  "first_release_date": "2005-11-22",
+  "recording_id": "d178b767-f8a3-44c8-95a5-e2c78f0059a2",
+  "_at": "2026-12-09T19:59:36.416901+00:00"
+ },
+ "rec:e0dcaff3-941c-4f2e-bacd-949e88e1c72c|maro": {
+  "isrcs": [
+   "QZLBC2513534"
+  ],
+  "aliases": [
+   "Mariana Brito da Cruz Forjaz Secca"
+  ],
+  "length_ms": 241000,
+  "first_release_date": "2026-01-27",
+  "recording_id": "e0dcaff3-941c-4f2e-bacd-949e88e1c72c",
+  "_at": "2026-12-09T19:59:37.423053+00:00"
+ },
+ "rec:f535250e-079a-4f1a-9e89-ae5fd3bb1948|mavis staples": {
+  "isrcs": [
+   "QZ7KM1700018"
+  ],
+  "aliases": [],
+  "length_ms": 256546,
+  "first_release_date": "2017-06-02",
+  "recording_id": "f535250e-079a-4f1a-9e89-ae5fd3bb1948",
+  "_at": "2026-12-09T19:59:38.425278+00:00"
+ },
+ "rec:dcf22352-6b25-4585-be5a-652e18a11009|lumineers": {
+  "isrcs": [
+   "USDMG2224903"
+  ],
+  "aliases": [],
+  "length_ms": 172000,
+  "first_release_date": "2022-01-01",
+  "recording_id": "dcf22352-6b25-4585-be5a-652e18a11009",
+  "_at": "2026-12-09T19:59:40.683314+00:00"
+ },
+ "rec:87aa3e23-3f54-4197-8136-148474de7af9|palace": {
+  "isrcs": [],
+  "aliases": [
+   "Palace Music",
+   "Palace Brothers",
+   "Palace Songs"
+  ],
+  "length_ms": 234226,
+  "first_release_date": "1995-08-14",
+  "recording_id": "87aa3e23-3f54-4197-8136-148474de7af9",
+  "_at": "2026-12-09T19:59:41.571873+00:00"
+ },
+ "rec:189f015c-9ba0-4636-a022-80d207caee99|elliott smith": {
+  "isrcs": [
+   "USKRS0326906",
+   "USKRS1662006"
+  ],
+  "aliases": [
+   "Elliot Smith",
+   "Elliott Smoth",
+   "Steven P. Smith"
+  ],
+  "length_ms": 223493,
+  "first_release_date": "1997-02-25",
+  "recording_id": "189f015c-9ba0-4636-a022-80d207caee99",
+  "_at": "2026-12-09T19:59:42.565321+00:00"
+ },
+ "rec:45bc8627-f4b1-499b-9c99-1f79e24348a4|beck": {
+  "isrcs": [
+   "US3841400045"
+  ],
+  "aliases": [
+   "Beck David Hansen",
+   "Beck Hansen",
+   "Bek David Campbell"
+  ],
+  "length_ms": 319810,
+  "first_release_date": "2014-02-21",
+  "recording_id": "45bc8627-f4b1-499b-9c99-1f79e24348a4",
+  "_at": "2026-12-09T19:59:43.581320+00:00"
+ },
+ "q:venerable bhikkhu pannakara|thoughts after walking to d c from texas": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T19:59:44.796297+00:00"
+ },
+ "rec:bab45206-9862-4525-a15a-24dbb2035b09|blancmange": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 306333,
+  "first_release_date": "1982-09-24",
+  "recording_id": "bab45206-9862-4525-a15a-24dbb2035b09",
+  "_at": "2026-12-09T20:00:35.664034+00:00"
+ },
+ "rec:d6ed4759-0f9c-420f-8256-3f1ab854bbc1|daryl hall": {
+  "isrcs": [
+   "USRC10000828",
+   "USRC10301825",
+   "USRC10503593",
+   "USRC18108215",
+   "USRC18208063"
+  ],
+  "aliases": [
+   "Daryl Hall & John Oates",
+   "Daryl & Oates, John Hall",
+   "Darryl Hall & John Oates"
+  ],
+  "length_ms": 216000,
+  "first_release_date": "1981-09-01",
+  "recording_id": "d6ed4759-0f9c-420f-8256-3f1ab854bbc1",
+  "_at": "2026-12-09T20:00:36.776648+00:00"
+ },
+ "rec:15a4dc3a-464c-4183-ab64-4ff685403c39|unrighteous brothers": {
+  "isrcs": [
+   "USLN62000001"
+  ],
+  "aliases": [],
+  "length_ms": 235000,
+  "first_release_date": "2020-09-24",
+  "recording_id": "15a4dc3a-464c-4183-ab64-4ff685403c39",
+  "_at": "2026-12-09T20:00:37.679020+00:00"
+ },
+ "rec:71f97f6d-fe53-4594-b465-c9d7e6e72f8d|art of noise": {
+  "isrcs": [
+   "GBAHW0000226",
+   "GBAHW1000010",
+   "GBUM71801124"
+  ],
+  "aliases": [
+   "アート・オブ・ノイズ"
+  ],
+  "length_ms": 338000,
+  "first_release_date": "1984-06-19",
+  "recording_id": "71f97f6d-fe53-4594-b465-c9d7e6e72f8d",
+  "_at": "2026-12-09T20:00:38.681322+00:00"
+ },
+ "rec:5525ad3b-55c6-4594-bbd8-9b8609088489|owelu dreamhouse": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 227453,
+  "first_release_date": "2026-02-06",
+  "recording_id": "5525ad3b-55c6-4594-bbd8-9b8609088489",
+  "_at": "2026-12-09T20:00:39.734696+00:00"
+ },
+ "rec:39b28f7a-5d13-4930-964e-5cc136b9c919|ben harper": {
+  "isrcs": [
+   "USVI29500035"
+  ],
+  "aliases": [
+   "Ben Harper & the Innocent Criminals",
+   "Ben Harper and Relentless7",
+   "Benjamin Chase Harper"
+  ],
+  "length_ms": 246066,
+  "first_release_date": "1994",
+  "recording_id": "39b28f7a-5d13-4930-964e-5cc136b9c919",
+  "_at": "2026-12-09T20:00:40.679457+00:00"
+ },
+ "rec:31e32c64-bbd6-4935-9269-59d02809d8f3|wu lu": {
+  "isrcs": [],
+  "aliases": [
+   "Miles Romans-Hopcraft"
+  ],
+  "length_ms": 188133,
+  "first_release_date": "2026-01-22",
+  "recording_id": "31e32c64-bbd6-4935-9269-59d02809d8f3",
+  "_at": "2026-12-09T20:00:41.831986+00:00"
+ },
+ "rec:b2d40aa2-4e18-4569-a485-6e7513c0ab19|hollie cook": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 218444,
+  "first_release_date": "2026-02-04",
+  "recording_id": "b2d40aa2-4e18-4569-a485-6e7513c0ab19",
+  "_at": "2026-12-09T20:00:42.654160+00:00"
+ },
+ "rec:c671a7e3-dd6e-4d38-a96d-f30bcafe7dd5|massive attack": {
+  "isrcs": [
+   "GBAAA9800348",
+   "GBUM71805231"
+  ],
+  "aliases": [
+   "Massiv Attack",
+   "Massive"
+  ],
+  "length_ms": 356773,
+  "first_release_date": "1998-04-17",
+  "recording_id": "c671a7e3-dd6e-4d38-a96d-f30bcafe7dd5",
+  "_at": "2026-12-09T20:00:44.829324+00:00"
+ },
+ "rec:96e8c97e-90f6-4db2-93d9-2a32b03817e3|orb": {
+  "isrcs": [
+   "GBAAN9100004",
+   "GBUM70600961"
+  ],
+  "aliases": [
+   "Orb, The"
+  ],
+  "length_ms": 267040,
+  "first_release_date": "1991-04-15",
+  "recording_id": "96e8c97e-90f6-4db2-93d9-2a32b03817e3",
+  "_at": "2026-12-09T20:00:46.365758+00:00"
+ },
+ "rec:5a2c1ecc-87c3-446c-9bd0-aa254393a0df|thievery corporation": {
+  "isrcs": [
+   "QZUDB2200025",
+   "USESL9700511"
+  ],
+  "aliases": [
+   "Theivery Corporation",
+   "Thievery Corp"
+  ],
+  "length_ms": 339106,
+  "first_release_date": "1996",
+  "recording_id": "5a2c1ecc-87c3-446c-9bd0-aa254393a0df",
+  "_at": "2026-12-09T20:00:47.203846+00:00"
+ },
+ "rec:1bfc064e-fcd0-406b-98ca-1ec69f72fef6|massive attack": {
+  "isrcs": [
+   "GBAAA9800344",
+   "GBUM71805236"
+  ],
+  "aliases": [
+   "Massiv Attack",
+   "Massive"
+  ],
+  "length_ms": 251200,
+  "first_release_date": "1998-04-17",
+  "recording_id": "1bfc064e-fcd0-406b-98ca-1ec69f72fef6",
+  "_at": "2026-12-09T20:00:48.015990+00:00"
+ },
+ "rec:e7abbcbd-7126-4274-81bd-4788d42e3095|good day father": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 268904,
+  "first_release_date": "2026-02-10",
+  "recording_id": "e7abbcbd-7126-4274-81bd-4788d42e3095",
+  "_at": "2026-12-09T20:01:20.956260+00:00"
+ },
+ "rec:30e5dfc3-8982-44bc-8caa-829f4c7f3bf6|anna calvi": {
+  "isrcs": [
+   "GBCEL1900422"
+  ],
+  "aliases": [
+   "Anna Margaret Michelle Calvi",
+   "アンナ・カルビ",
+   "アンナ・カルヴィ"
+  ],
+  "length_ms": 163120,
+  "first_release_date": "2026-02-09",
+  "recording_id": "30e5dfc3-8982-44bc-8caa-829f4c7f3bf6",
+  "_at": "2026-12-09T20:01:23.075511+00:00"
+ },
+ "rec:f99a25b3-1129-4eb4-9565-8dde1c1cd6c5|monkees": {
+  "isrcs": [
+   "USRH10104159",
+   "USRH10125792",
+   "USRH10281275",
+   "USRH10651232",
+   "USRH10661232",
+   "USRH11301478",
+   "USRH11401073",
+   "USWI19600023"
+  ],
+  "aliases": [
+   "Monkees The",
+   "The Monkeys",
+   "モンキーズ"
+  ],
+  "length_ms": 165840,
+  "first_release_date": "1966-10-10",
+  "recording_id": "f99a25b3-1129-4eb4-9565-8dde1c1cd6c5",
+  "_at": "2026-12-09T20:01:25.190483+00:00"
+ },
+ "rec:ec0da94e-fbfe-4eb0-968e-024d4c32d1d0|new order": {
+  "isrcs": [
+   "GBAAP1500069",
+   "GBANP9400062",
+   "GBCRL0800371",
+   "GBCRL2200644",
+   "GBCRL2200666",
+   "GBCRL2500123"
+  ],
+  "aliases": [
+   "England New Order",
+   "EnglandNewOrder",
+   "NewOrder"
+  ],
+  "length_ms": 289960,
+  "first_release_date": "1985-05-01",
+  "recording_id": "ec0da94e-fbfe-4eb0-968e-024d4c32d1d0",
+  "_at": "2026-12-09T20:01:27.253128+00:00"
+ },
+ "rec:17f470ae-538c-4494-a5d1-1873c3a0c7e2|peter gabriel": {
+  "isrcs": [
+   "GBCPB0100091",
+   "GBCPB0900726"
+  ],
+  "aliases": [
+   "Gabriel, Peter",
+   "Peter Brian Gabriel",
+   "Peter Gabriel / Me"
+  ],
+  "length_ms": 316200,
+  "first_release_date": "1992-09-14",
+  "recording_id": "17f470ae-538c-4494-a5d1-1873c3a0c7e2",
+  "_at": "2026-12-09T20:01:29.533892+00:00"
+ },
+ "rec:ab779057-efcd-4dc9-bb57-1f13a28d5a04|book of love": {
+  "isrcs": [
+   "USWB10100432"
+  ],
+  "aliases": [],
+  "length_ms": 275066,
+  "first_release_date": "1986",
+  "recording_id": "ab779057-efcd-4dc9-bb57-1f13a28d5a04",
+  "_at": "2026-12-09T20:01:31.457699+00:00"
+ },
+ "rec:8962b526-7857-4a38-969e-72279526c193|william maranci": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 159406,
+  "first_release_date": "2020-09-18",
+  "recording_id": "8962b526-7857-4a38-969e-72279526c193",
+  "_at": "2026-12-09T20:01:33.637227+00:00"
+ },
+ "q:bill mcclintock|ratte smooth operattor": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T20:01:35.678891+00:00"
+ },
+ "rec:af4ac82f-da01-49f7-9449-1c96133d35b9|sixpence none the richer": {
+  "isrcs": [
+   "USEE11200775",
+   "USEE19900312",
+   "USWR60400390",
+   "USWR60611739"
+  ],
+  "aliases": [
+   "Sispence None the Richer",
+   "Sixpence",
+   "Sixpence Non The Richer"
+  ],
+  "length_ms": 208040,
+  "first_release_date": "1997-11-22",
+  "recording_id": "af4ac82f-da01-49f7-9449-1c96133d35b9",
+  "_at": "2026-12-09T20:01:36.773598+00:00"
+ },
+ "rec:726ce3f4-a875-41e0-98e5-78960c32c190|champagne bubblebath": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 206725,
+  "first_release_date": "2026-03-20",
+  "recording_id": "726ce3f4-a875-41e0-98e5-78960c32c190",
+  "_at": "2026-12-09T20:01:37.829754+00:00"
+ },
+ "rec:02011500-814c-461c-b3a6-f24fe68ee5a1|massive attack": {
+  "isrcs": [
+   "GBAAA0600012",
+   "GBAAA9710463",
+   "GBAAA9800328",
+   "GBUM71805232"
+  ],
+  "aliases": [
+   "Massiv Attack",
+   "Massive"
+  ],
+  "length_ms": 298800,
+  "first_release_date": "1997-06-30",
+  "recording_id": "02011500-814c-461c-b3a6-f24fe68ee5a1",
+  "_at": "2026-12-09T20:01:38.660198+00:00"
+ },
+ "rec:70dec07f-23d4-4320-868f-d00bdfe591db|pva": {
+  "isrcs": [
+   "QMB622510007"
+  ],
+  "aliases": [],
+  "length_ms": 196942,
+  "first_release_date": "2025-09-17",
+  "recording_id": "fa3d608e-d7da-4871-bafb-3cb6c1141a32",
+  "_at": "2026-12-09T20:01:39.804673+00:00"
+ },
+ "rec:1234a7ae-2af2-4291-aa84-bd0bafe291a1|portishead": {
+  "isrcs": [
+   "GBAQT9400032"
+  ],
+  "aliases": [
+   "Postishead"
+  ],
+  "length_ms": 253760,
+  "first_release_date": "1994-08-22",
+  "recording_id": "1234a7ae-2af2-4291-aa84-bd0bafe291a1",
+  "_at": "2026-12-09T20:01:40.794207+00:00"
+ },
+ "rec:e6414080-1abb-43d5-b601-00da828d8712|marvin gaye": {
+  "isrcs": [],
+  "aliases": [
+   "Marvin Gay",
+   "Marvin P. Gaye",
+   "Marvin Pentz Gay, Jr."
+  ],
+  "length_ms": 179000,
+  "first_release_date": "2011",
+  "recording_id": "e6414080-1abb-43d5-b601-00da828d8712",
+  "_at": "2026-12-09T20:01:41.703633+00:00"
+ },
+ "rec:09f8da10-4edf-4a21-bb29-dea372832faa|cat stevens": {
+  "isrcs": [
+   "GBUM71905971"
+  ],
+  "aliases": [
+   "Steven Demetre Georgiou",
+   "Stevens, C.",
+   "Yusuf / Cat Stevens"
+  ],
+  "length_ms": 306466,
+  "first_release_date": "2022-02-11",
+  "recording_id": "09f8da10-4edf-4a21-bb29-dea372832faa",
+  "_at": "2026-12-09T20:02:13.466034+00:00"
+ },
+ "rec:1ba8ed47-c4f0-4cd5-94c1-37bbee7edc50|donovan": {
+  "isrcs": [
+   "GBAYE0500415",
+   "USSM19805195"
+  ],
+  "aliases": [
+   "Danovan",
+   "Donavan",
+   "Donovan Leitch"
+  ],
+  "length_ms": 301173,
+  "first_release_date": "1969-08-11",
+  "recording_id": "c69d6b87-b9c1-4fca-9f1f-130b8eb8a859",
+  "_at": "2026-12-09T20:02:17.476744+00:00"
+ },
+ "rec:9bb3e183-9bb4-4d36-b1c4-d430cb7f21c3|cardinals": {
+  "isrcs": [
+   "GB6TW2500147"
+  ],
+  "aliases": [],
+  "length_ms": 188000,
+  "first_release_date": "2025-09-15",
+  "recording_id": "9bb3e183-9bb4-4d36-b1c4-d430cb7f21c3",
+  "_at": "2026-12-09T20:02:19.395433+00:00"
+ },
+ "rec:72e52e92-c273-4b19-9821-5f812484d76d|snow patrol": {
+  "isrcs": [
+   "GBUM70600345",
+   "GBUV70600745"
+  ],
+  "aliases": [],
+  "length_ms": 267891,
+  "first_release_date": "2006-04-26",
+  "recording_id": "72e52e92-c273-4b19-9821-5f812484d76d",
+  "_at": "2026-12-09T20:02:21.350445+00:00"
+ },
+ "rec:5d47f483-a458-4bd8-a367-7258830dae36|ratboys": {
+  "isrcs": [
+   "US27Q2561901"
+  ],
+  "aliases": [],
+  "length_ms": 305306,
+  "first_release_date": "2026-02-06",
+  "recording_id": "0af27e76-9be9-40d1-9208-18966f4d1e4e",
+  "_at": "2026-12-09T20:02:24.121277+00:00"
+ },
+ "rec:24538eb0-7f5d-4c95-bfaf-b9ca862ede7c|cat stevens": {
+  "isrcs": [
+   "GBUM71905956"
+  ],
+  "aliases": [
+   "Steven Demetre Georgiou",
+   "Stevens, C.",
+   "Yusuf / Cat Stevens"
+  ],
+  "length_ms": 163906,
+  "first_release_date": "2022-02-11",
+  "recording_id": "24538eb0-7f5d-4c95-bfaf-b9ca862ede7c",
+  "_at": "2026-12-09T20:02:25.898256+00:00"
+ },
+ "rec:99a8489b-ea62-4827-a839-47bc28b87cd5|harold": {
+  "isrcs": [
+   "USKLP2100645"
+  ],
+  "aliases": [
+   "Bud Cort",
+   "Walter Edward Cox"
+  ],
+  "length_ms": 55026,
+  "first_release_date": "2022-02-11",
+  "recording_id": "99a8489b-ea62-4827-a839-47bc28b87cd5",
+  "_at": "2026-12-09T20:02:26.587819+00:00"
+ },
+ "rec:7d45dc91-8a43-4dc8-b93d-3581b1d37fb4|kristin hersh": {
+  "isrcs": [
+   "GBAFL0000098"
+  ],
+  "aliases": [
+   "Kirstin Hersh",
+   "Kristen Hersh",
+   "Kristin Hersch"
+  ],
+  "length_ms": 205000,
+  "first_release_date": "2001-03-06",
+  "recording_id": "7d45dc91-8a43-4dc8-b93d-3581b1d37fb4",
+  "_at": "2026-12-09T20:02:29.719153+00:00"
+ },
+ "rec:7052b15f-f48d-4d6a-9eb1-2dd075f75b96|pinback": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 240160,
+  "first_release_date": "2007-09-05",
+  "recording_id": "7052b15f-f48d-4d6a-9eb1-2dd075f75b96",
+  "_at": "2026-12-09T20:02:30.578742+00:00"
+ },
+ "rec:6a7e2895-1be1-4037-9a23-a0f7d987e589|black rebel motorcycle club": {
+  "isrcs": [
+   "USVI20000643"
+  ],
+  "aliases": [
+   "B.R.M.C.",
+   "BRMC",
+   "Black Rebel Motor Cycle Club"
+  ],
+  "length_ms": 424186,
+  "first_release_date": "2008-08-25",
+  "recording_id": "6a7e2895-1be1-4037-9a23-a0f7d987e589",
+  "_at": "2026-12-09T20:02:31.578449+00:00"
+ },
+ "rec:376d3b07-a42d-4039-a9cc-930aee7e856a|belly": {
+  "isrcs": [
+   "GBAFL9300010",
+   "USRE19901627"
+  ],
+  "aliases": [],
+  "length_ms": 182666,
+  "first_release_date": "1993-01-25",
+  "recording_id": "376d3b07-a42d-4039-a9cc-930aee7e856a",
+  "_at": "2026-12-09T20:02:34.623121+00:00"
+ },
+ "rec:42933ea3-9f5c-426c-9e86-24de756eae60|paul simon": {
+  "isrcs": [
+   "USSM11002273",
+   "USSM11002369",
+   "USWB10401045",
+   "USWB18600016",
+   "USWB19903139"
+  ],
+  "aliases": [
+   "Paul Frederic Simon",
+   "Paul Kane",
+   "ポール・サイモン"
+  ],
+  "length_ms": 348400,
+  "first_release_date": "1986-08-29",
+  "recording_id": "42933ea3-9f5c-426c-9e86-24de756eae60",
+  "_at": "2026-12-09T20:03:11.450943+00:00"
+ },
+ "rec:aeaca6aa-b4dd-4096-94b3-44e86935e540|ladysmith black mambazo": {
+  "isrcs": [],
+  "aliases": [
+   "Ladismith Black Mambasa",
+   "Ladysmith Black Mambozo",
+   "Ladysmith Black Mazembe"
+  ],
+  "length_ms": 218520,
+  "first_release_date": "1997-09-01",
+  "recording_id": "93fb7e66-de38-4c01-8c80-fe9d087e354d",
+  "_at": "2026-12-09T20:03:13.699050+00:00"
+ },
+ "rec:07695e2e-988f-46b1-a6a5-a284d855bdba|roge": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 269533,
+  "first_release_date": "2026-01-22",
+  "recording_id": "07695e2e-988f-46b1-a6a5-a284d855bdba",
+  "_at": "2026-12-09T20:03:15.510252+00:00"
+ },
+ "rec:345b6c01-f0f7-4f91-ad2f-7a272d25d2d9|talking heads": {
+  "isrcs": [
+   "GB01A0500079",
+   "GB01A8500012",
+   "USCK30802813",
+   "USWB10302452",
+   "USWB19900876"
+  ],
+  "aliases": [
+   "토킹 헤즈"
+  ],
+  "length_ms": 260133,
+  "first_release_date": "1985-06-10",
+  "recording_id": "345b6c01-f0f7-4f91-ad2f-7a272d25d2d9",
+  "_at": "2026-12-09T20:03:17.601967+00:00"
+ },
+ "rec:0f3676c6-54a3-476d-9ed1-9562ee74b85a|james": {
+  "isrcs": [
+   "GBF089290347"
+  ],
+  "aliases": [],
+  "length_ms": 284933,
+  "first_release_date": "1992-03-17",
+  "recording_id": "0f3676c6-54a3-476d-9ed1-9562ee74b85a",
+  "_at": "2026-12-09T20:03:19.710487+00:00"
+ },
+ "rec:29670036-8197-4b36-a172-03b91c830bc2|champagne bubblebath": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 224660,
+  "first_release_date": "2026-03-20",
+  "recording_id": "29670036-8197-4b36-a172-03b91c830bc2",
+  "_at": "2026-12-09T20:03:20.828740+00:00"
+ },
+ "rec:561c7255-e24e-4f29-a813-a39377163be8|honeydrippers": {
+  "isrcs": [],
+  "aliases": [
+   "The Honey Drippers",
+   "The Honey Dippers"
+  ],
+  "length_ms": 199546,
+  "first_release_date": "1973",
+  "recording_id": "561c7255-e24e-4f29-a813-a39377163be8",
+  "_at": "2026-12-09T20:03:21.697194+00:00"
+ },
+ "rec:28a38ecd-2283-4281-9e35-1135f28718c9|temptations": {
+  "isrcs": [
+   "USMO10111067",
+   "USMO16800261",
+   "USMO16882601",
+   "USMO16890001"
+  ],
+  "aliases": [
+   "The Original Lead Singers of The Temptations",
+   "The Original Singers of the Temptations",
+   "The Tempations"
+  ],
+  "length_ms": 211693,
+  "first_release_date": "1969-02",
+  "recording_id": "28a38ecd-2283-4281-9e35-1135f28718c9",
+  "_at": "2026-12-09T20:03:22.777449+00:00"
+ },
+ "rec:cd1b6609-eb88-4d13-ab1d-7a570121035d|pace setters": {
+  "isrcs": [],
+  "aliases": [
+   "PaceSetters"
+  ],
+  "length_ms": 325000,
+  "first_release_date": "2005-08-08",
+  "recording_id": "cd1b6609-eb88-4d13-ab1d-7a570121035d",
+  "_at": "2026-12-09T20:03:24.204088+00:00"
+ },
+ "rec:53a82405-28cb-4e3a-8510-c95224ad28e6|king biscuit time": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 351946,
+  "first_release_date": "2000-06-19",
+  "recording_id": "53a82405-28cb-4e3a-8510-c95224ad28e6",
+  "_at": "2026-12-09T20:03:25.337376+00:00"
+ },
+ "rec:4f9176cb-2869-4a63-9cda-7129d51def97|rolling stones": {
+  "isrcs": [],
+  "aliases": [
+   "Stones",
+   "ローリング・ストーンズ"
+  ],
+  "length_ms": 191000,
+  "first_release_date": "1968-05-24",
+  "recording_id": "4f9176cb-2869-4a63-9cda-7129d51def97",
+  "_at": "2026-12-09T20:03:27.430305+00:00"
+ },
+ "rec:0dddbd5d-1852-40d5-8b8f-fe0591da3dc7|nick cave": {
+  "isrcs": [
+   "GBSG42000006"
+  ],
+  "aliases": [
+   "Edward Cave",
+   "Nic Cave",
+   "Nicholas Cave"
+  ],
+  "length_ms": 183653,
+  "first_release_date": "2020-11-20",
+  "recording_id": "0dddbd5d-1852-40d5-8b8f-fe0591da3dc7",
+  "_at": "2026-12-09T20:03:29.625133+00:00"
+ },
+ "rec:0eef35b5-1a93-46a9-bf6a-e36fc64fa8be|public enemy": {
+  "isrcs": [
+   "USDJ28800026"
+  ],
+  "aliases": [],
+  "length_ms": 302706,
+  "first_release_date": "1988-06-28",
+  "recording_id": "0eef35b5-1a93-46a9-bf6a-e36fc64fa8be",
+  "_at": "2026-12-09T20:03:31.188945+00:00"
+ },
+ "rec:08d64b22-dba9-4cb3-a38b-a5804c119452|soul children": {
+  "isrcs": [
+   "USFI87200055"
+  ],
+  "aliases": [],
+  "length_ms": 409200,
+  "first_release_date": "1972",
+  "recording_id": "08d64b22-dba9-4cb3-a38b-a5804c119452",
+  "_at": "2026-12-09T20:03:33.244063+00:00"
+ },
+ "rec:f25b1a34-0916-4a3b-aedc-c3fdf7f4fccf|cannonball adderley": {
+  "isrcs": [],
+  "aliases": [
+   "Cannonball Adderly",
+   "Julian Adderley",
+   "Julian Cannonball Adderley"
+  ],
+  "length_ms": null,
+  "first_release_date": "1975",
+  "recording_id": "f25b1a34-0916-4a3b-aedc-c3fdf7f4fccf",
+  "_at": "2026-12-09T20:03:35.694077+00:00"
+ },
+ "rec:8d20267d-9763-4cec-8d58-2b7d264169b0|flesh for lulu": {
+  "isrcs": [
+   "GBAZP8800182"
+  ],
+  "aliases": [
+   "Fresh for Lulu"
+  ],
+  "length_ms": 232000,
+  "first_release_date": "1986-06-01",
+  "recording_id": "8d20267d-9763-4cec-8d58-2b7d264169b0",
+  "_at": "2026-12-09T20:04:19.673959+00:00"
+ },
+ "rec:9b39a2a7-c12c-4cb3-a5d3-53972558536d|psychedelic furs": {
+  "isrcs": [
+   "GBBBN8602005",
+   "GBBBN8602029",
+   "USSM10110704"
+  ],
+  "aliases": [
+   "Psycheldic Furs",
+   "The Furs",
+   "The Psychadelic Furs"
+  ],
+  "length_ms": 279706,
+  "first_release_date": "1986",
+  "recording_id": "9b39a2a7-c12c-4cb3-a5d3-53972558536d",
+  "_at": "2026-12-09T20:04:21.777221+00:00"
+ },
+ "rec:83d71b89-716d-4616-979b-056182ef0440|oingo boingo": {
+  "isrcs": [
+   "USMC18518378",
+   "USMC18519529"
+  ],
+  "aliases": [
+   "Boingo",
+   "Mystic Knights Of The Oingo Boingo",
+   "Ongo Bongo"
+  ],
+  "length_ms": 229226,
+  "first_release_date": "1985",
+  "recording_id": "dfa94921-c6c3-43bd-bb48-a0b2d8005e9e",
+  "_at": "2026-12-09T20:04:22.996189+00:00"
+ },
+ "rec:c5ae0851-4c52-43e3-978d-c17563e9b9cd|lindsey buckingham": {
+  "isrcs": [
+   "TCACH1509831",
+   "USRE10901266",
+   "USRH11802767",
+   "USRH12400370"
+  ],
+  "aliases": [
+   "Lindsey Adams Buckingham",
+   "Lyndsay Buckingham"
+  ],
+  "length_ms": 131000,
+  "first_release_date": "1983-06-24",
+  "recording_id": "c5ae0851-4c52-43e3-978d-c17563e9b9cd",
+  "_at": "2026-12-09T20:04:24.349682+00:00"
+ },
+ "rec:7caceafa-ffaa-4dd5-bbd5-6b8148129b92|throwing muses": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 195933,
+  "first_release_date": "1991-01-28",
+  "recording_id": "7caceafa-ffaa-4dd5-bbd5-6b8148129b92",
+  "_at": "2026-12-09T20:04:24.964310+00:00"
+ },
+ "rec:109db648-d77a-4dbe-be80-ac5db045d824|book of love": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 232973,
+  "first_release_date": "2001",
+  "recording_id": "109db648-d77a-4dbe-be80-ac5db045d824",
+  "_at": "2026-12-09T20:04:26.043651+00:00"
+ },
+ "rec:1c1ab4ec-325a-4f59-9d6e-3ee47847cd55|angelica garcia": {
+  "isrcs": [
+   "USBQU2200394"
+  ],
+  "aliases": [],
+  "length_ms": 194293,
+  "first_release_date": "2024-06-07",
+  "recording_id": "1c1ab4ec-325a-4f59-9d6e-3ee47847cd55",
+  "_at": "2026-12-09T20:04:26.962923+00:00"
+ },
+ "rec:754c0bac-7884-4b37-8d6d-a5f6aac78de7|ao": {
+  "isrcs": [
+   "BEKE52500088"
+  ],
+  "aliases": [],
+  "length_ms": 244000,
+  "first_release_date": "2025-11-05",
+  "recording_id": "c045101e-ef72-4eb9-8098-1d10607e5b4f",
+  "_at": "2026-12-09T20:04:28.116304+00:00"
+ },
+ "rec:2bc43d99-fd69-4e17-9d82-e5e80e56f216|depeche mode": {
+  "isrcs": [
+   "GBAJH0401790"
+  ],
+  "aliases": [
+   "DM",
+   "デペッシュ・モード"
+  ],
+  "length_ms": 277720,
+  "first_release_date": "2004-10-25",
+  "recording_id": "2bc43d99-fd69-4e17-9d82-e5e80e56f216",
+  "_at": "2026-12-09T20:04:29.094682+00:00"
+ },
+ "rec:6c6fd197-1f9c-4bed-ad77-8026c6d2c274|cure": {
+  "isrcs": [
+   "GBALB0300046"
+  ],
+  "aliases": [],
+  "length_ms": 223773,
+  "first_release_date": "1990-10-16",
+  "recording_id": "6c6fd197-1f9c-4bed-ad77-8026c6d2c274",
+  "_at": "2026-12-09T20:04:29.971444+00:00"
+ },
+ "rec:de3fe463-85d5-4a94-8e0a-3a1886ca64ca|olafur arnalds": {
+  "isrcs": [
+   "GBWZD1103701"
+  ],
+  "aliases": [
+   "Ólafur Þór Andrésson Arnalds",
+   "Óli",
+   "オーラヴル・アルナルズ"
+  ],
+  "length_ms": 256000,
+  "first_release_date": "2011-12-02",
+  "recording_id": "de3fe463-85d5-4a94-8e0a-3a1886ca64ca",
+  "_at": "2026-12-09T20:04:30.999213+00:00"
+ },
+ "rec:623becd0-f6f2-4891-81ae-2d9f487447d8|falco": {
+  "isrcs": [
+   "ATB150800032",
+   "ATB152200113",
+   "ATB158200018",
+   "DEA619362770"
+  ],
+  "aliases": [
+   "Hans Hölzel",
+   "Johann Hölzel",
+   "Johannes Hölzel"
+  ],
+  "length_ms": 231000,
+  "first_release_date": "1982-08",
+  "recording_id": "623becd0-f6f2-4891-81ae-2d9f487447d8",
+  "_at": "2026-12-09T20:05:05.298206+00:00"
+ },
+ "rec:55a21d7b-22e6-4b4c-a9ec-46eb6d957433|menomena": {
+  "isrcs": [
+   "USBS50611447"
+  ],
+  "aliases": [],
+  "length_ms": 262160,
+  "first_release_date": "2007-01-23",
+  "recording_id": "55a21d7b-22e6-4b4c-a9ec-46eb6d957433",
+  "_at": "2026-12-09T20:05:07.386613+00:00"
+ },
+ "rec:3f16a59e-a807-49ef-9930-ee98b63c9cc2|ratboys": {
+  "isrcs": [
+   "US27Q2561904"
+  ],
+  "aliases": [],
+  "length_ms": 182825,
+  "first_release_date": "2025-10-28",
+  "recording_id": "d76b362d-d574-4a86-a1e4-a4c1fcbc1fb2",
+  "_at": "2026-12-09T20:05:09.818802+00:00"
+ },
+ "rec:c42fc117-a6b0-460f-b1db-1ef0a427001e|remember sports": {
+  "isrcs": [
+   "USA2B2512591"
+  ],
+  "aliases": [
+   "Sports"
+  ],
+  "length_ms": 199520,
+  "first_release_date": "2025-09-30",
+  "recording_id": "c42fc117-a6b0-460f-b1db-1ef0a427001e",
+  "_at": "2026-12-09T20:05:11.585141+00:00"
+ },
+ "rec:05bd91e3-b701-455b-8024-0ec892b6dfdd|peach truck hijackers": {
+  "isrcs": [
+   "KSB022503271"
+  ],
+  "aliases": [],
+  "length_ms": 270000,
+  "first_release_date": "2025-11-18",
+  "recording_id": "05bd91e3-b701-455b-8024-0ec892b6dfdd",
+  "_at": "2026-12-09T20:05:13.727156+00:00"
+ },
+ "rec:5067ae6b-1414-4702-933b-e6ad3c51a0e7|don henley": {
+  "isrcs": [
+   "USGF18502601",
+   "USGF18502607"
+  ],
+  "aliases": [
+   "DonHenley",
+   "Donald Hugh Henley"
+  ],
+  "length_ms": 288000,
+  "first_release_date": "1984-10-29",
+  "recording_id": "5067ae6b-1414-4702-933b-e6ad3c51a0e7",
+  "_at": "2026-12-09T20:05:16.180322+00:00"
+ },
+ "rec:146d1ab9-8139-4613-9783-62d3e60c44b2|victoryland": {
+  "isrcs": [
+   "QZNWP2552225"
+  ],
+  "aliases": [],
+  "length_ms": 167174,
+  "first_release_date": "2026-01-23",
+  "recording_id": "146d1ab9-8139-4613-9783-62d3e60c44b2",
+  "_at": "2026-12-09T20:05:16.852174+00:00"
+ },
+ "rec:df7e28b8-d1af-40db-a44d-e8884074aa92|damon albarn": {
+  "isrcs": [
+   "GBAZP2500235",
+   "GBAZP2500255"
+  ],
+  "aliases": [],
+  "length_ms": 306537,
+  "first_release_date": "2026-02-12",
+  "recording_id": "295e5e11-9442-4a61-8c9e-9c60856f691c",
+  "_at": "2026-12-09T20:05:17.998574+00:00"
+ },
+ "rec:d9db4d72-fa60-4a5d-be7f-1911363f2c46|horace andy": {
+  "isrcs": [],
+  "aliases": [
+   "Andy",
+   "Horace \"Andy\" Hinds",
+   "Horace Hinds"
+  ],
+  "length_ms": 205426,
+  "first_release_date": "1972-04-20",
+  "recording_id": "d9db4d72-fa60-4a5d-be7f-1911363f2c46",
+  "_at": "2026-12-09T20:05:18.837433+00:00"
+ },
+ "rec:3c0a6fa7-bab5-4a38-8460-ad987a004df3|cat stevens": {
+  "isrcs": [
+   "GBAAN7000083",
+   "GBUM71905955"
+  ],
+  "aliases": [
+   "Steven Demetre Georgiou",
+   "Stevens, C.",
+   "Yusuf / Cat Stevens"
+  ],
+  "length_ms": 236000,
+  "first_release_date": "1970-06",
+  "recording_id": "899daa3a-5d12-49f8-b24a-1fba4720d22b",
+  "_at": "2026-12-09T20:05:19.980876+00:00"
+ },
+ "rec:7a3a960e-7e07-41df-823e-f456daba9909|michael gira": {
+  "isrcs": [
+   "USA3T0400137",
+   "USA3T1504910"
+  ],
+  "aliases": [
+   "M. Gira",
+   "Swans Related Project: M. Gira"
+  ],
+  "length_ms": 271133,
+  "first_release_date": "1995-06-09",
+  "recording_id": "7a3a960e-7e07-41df-823e-f456daba9909",
+  "_at": "2026-12-09T20:05:20.835638+00:00"
+ },
+ "rec:c7490b0d-8c71-403b-98ce-00b73c358d18|pva": {
+  "isrcs": [
+   "QMB622510004"
+  ],
+  "aliases": [],
+  "length_ms": 225831,
+  "first_release_date": "2026-01-14",
+  "recording_id": "c7490b0d-8c71-403b-98ce-00b73c358d18",
+  "_at": "2026-12-09T20:05:58.119367+00:00"
+ },
+ "rec:2351cd90-50cc-4862-bba0-6fa8b807b4e3|lcd soundsystem": {
+  "isrcs": [
+   "US4GE1000019"
+  ],
+  "aliases": [
+   "LCD sound system"
+  ],
+  "length_ms": 536106,
+  "first_release_date": "2010-05-12",
+  "recording_id": "2351cd90-50cc-4862-bba0-6fa8b807b4e3",
+  "_at": "2026-12-09T20:05:59.112492+00:00"
+ },
+ "rec:480c4341-aa37-4937-8b7a-3c616822885b|u2": {
+  "isrcs": [
+   "GBUM72600829"
+  ],
+  "aliases": [
+   "U2 - Until The",
+   "U2 Kiwi",
+   "유투"
+  ],
+  "length_ms": 266000,
+  "first_release_date": "2026-02-18",
+  "recording_id": "480c4341-aa37-4937-8b7a-3c616822885b",
+  "_at": "2026-12-09T20:06:00.145455+00:00"
+ },
+ "rec:1adfecb7-875f-4203-b3b1-8e2e643f94a2|nirvana": {
+  "isrcs": [
+   "USSUB0200005",
+   "USSUB0200006",
+   "USSUB0983405"
+  ],
+  "aliases": [
+   "Nirvana US",
+   "ニルヴァーナ"
+  ],
+  "length_ms": 215120,
+  "first_release_date": "1989-06-15",
+  "recording_id": "1adfecb7-875f-4203-b3b1-8e2e643f94a2",
+  "_at": "2026-12-09T20:06:01.113778+00:00"
+ },
+ "q:charles r cross|the story of nirvana being played on kcmu kexp": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T20:06:02.837481+00:00"
+ },
+ "q:kurt cobain|telling the story of being played on kcmu kexp": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T20:06:05.003315+00:00"
+ },
+ "rec:7dedb24a-c6a7-4610-b91b-f4c3103e9dde|vaselines": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 210360,
+  "first_release_date": "1992-05-01",
+  "recording_id": "609aba77-a5cc-41bf-be38-75e7d5cd554c",
+  "_at": "2026-12-09T20:06:06.209600+00:00"
+ },
+ "rec:a28f6569-8885-40d9-a34c-5fbebed5488c|department": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 290093,
+  "first_release_date": "2026-02-13",
+  "recording_id": "a28f6569-8885-40d9-a34c-5fbebed5488c",
+  "_at": "2026-12-09T20:06:06.989738+00:00"
+ },
+ "q:james van der beek|worthy of gods love": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T20:06:08.158130+00:00"
  }
 }

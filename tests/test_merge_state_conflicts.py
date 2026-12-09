@@ -134,3 +134,93 @@ def test_workflow_still_wired_and_parses():
     if yaml:
         assert "jobs" in yaml.safe_load(text)
     assert "\t" not in text
+
+
+def _push(run, monkeypatch):
+    monkeypatch.chdir(run)
+    assert msc.push_with_merge("main", sleep=lambda n: None)
+
+
+def test_three_way_keeps_upstream_correction_of_untouched_key(repos, monkeypatch):
+    run, other = repos
+    # compact one-line JSON (like the real cache) so git reports a real conflict
+    write(other, "data/release_dates.json", json.dumps({"a": {"date": "1999"}, "shared": 1}))
+    commit_all(other, "fix a")
+    git(other, "push", "-q", "origin", "main")
+    write(run, "data/release_dates.json", json.dumps(
+        {"a": {"date": "2020"}, "shared": 1, "new": {"date": "2023"}}))
+    commit_all(run, "add new")
+    _push(run, monkeypatch)
+    d = json.loads(read(run, "data/release_dates.json"))
+    assert d == {"a": {"date": "1999"}, "shared": 1, "new": {"date": "2023"}}
+
+
+def test_three_way_deletions_and_both_changed(repos, monkeypatch):
+    run, other = repos
+    write(other, "data/release_dates.json", json.dumps({"a": {"date": "2020"}, "shared": 5}, indent=2))
+    commit_all(other, "up: change shared, keep a")
+    git(other, "push", "-q", "origin", "main")
+    write(run, "data/release_dates.json", json.dumps({"shared": 7}, indent=2))
+    commit_all(run, "run")
+    _push(run, monkeypatch)
+    assert json.loads(read(run, "data/release_dates.json")) == {"shared": 7}
+
+
+def test_three_way_run_deletion_does_not_override_upstream_change(repos, monkeypatch):
+    run, other = repos
+    write(other, "data/release_dates.json", json.dumps({"a": {"date": "1999"}, "shared": 1}))
+    commit_all(other, "up")
+    git(other, "push", "-q", "origin", "main")
+    write(run, "data/release_dates.json", json.dumps({"shared": 2}))
+    commit_all(run, "run drops a")
+    _push(run, monkeypatch)
+    assert json.loads(read(run, "data/release_dates.json")) == {"a": {"date": "1999"}, "shared": 2}
+
+
+def test_csv_multiline_records_not_split(repos, monkeypatch):
+    run, other = repos
+
+    def rows(*extra):
+        buf = io.StringIO()
+        csv.writer(buf, lineterminator="\n").writerows([["artist", "title"], ["base", "song"], *extra])
+        return buf.getvalue()
+    write(other, "data/not_found.csv", rows(["First\nLive", "not_found"]))
+    commit_all(other, "up")
+    git(other, "push", "-q", "origin", "main")
+    write(run, "data/not_found.csv", rows(["Second\nLive", "not_found"]))
+    commit_all(run, "run")
+    _push(run, monkeypatch)
+    got = list(csv.reader(io.StringIO(read(run, "data/not_found.csv"), newline="")))
+    assert got == [["artist", "title"], ["base", "song"],
+                   ["First\nLive", "not_found"], ["Second\nLive", "not_found"]]
+
+
+def test_modify_delete_keeps_upstream_pending_additions(repos, monkeypatch):
+    run, other = repos
+    A, B = {"id": "A"}, {"id": "B"}
+    write(other, "data/pending_outputs.json", json.dumps([A]))
+    commit_all(other, "pending A")
+    git(other, "push", "-q", "origin", "main")
+    git(run, "pull", "-q", "origin", "main")
+    write(other, "data/pending_outputs.json", json.dumps([A, B]))
+    commit_all(other, "pending B")
+    git(other, "push", "-q", "origin", "main")
+    git(run, "rm", "-q", "data/pending_outputs.json")
+    commit_all(run, "run completes A")
+    _push(run, monkeypatch)
+    assert B in json.loads(read(run, "data/pending_outputs.json"))
+
+
+def test_modify_delete_still_deletes_when_upstream_unchanged(repos, monkeypatch):
+    run, other = repos
+    write(run, "data/pending_outputs.json", "[1]")
+    commit_all(run, "pend")
+    git(run, "push", "-q", "origin", "main")
+    git(other, "pull", "-q", "origin", "main")
+    write(other, "docs/feed.xml", "<rss>up</rss>\n")
+    commit_all(other, "unrelated")
+    git(other, "push", "-q", "origin", "main")
+    git(run, "rm", "-q", "data/pending_outputs.json")
+    commit_all(run, "done")
+    _push(run, monkeypatch)
+    assert not os.path.exists(os.path.join(run, "data/pending_outputs.json"))

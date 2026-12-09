@@ -5,10 +5,13 @@ Scheduled runs push the same data files concurrently, so ``git pull --rebase``
 can stop with conflicts. During a rebase, index stage 2 is upstream ("ours" in
 git's inverted rebase terms) and stage 3 is this run's own commit. Rules:
 
-* ``*.json``: dicts merge recursively; for the same scalar key the run's own
-  version wins; lists concatenate with unique items, order preserved.
-* ``*.jsonl`` / ``*.csv``: union of lines, upstream first, exact duplicates
-  dropped (so a CSV header survives once).
+* ``*.json``: true 3-way merge against the rebase merge base (stage 1): a key
+  changed only upstream keeps upstream's value, only by the run keeps the
+  run's, by both the run's wins (dicts recurse, lists union uniquely).
+  Deletions apply only if the other side did not change the key.
+* ``*.jsonl``: union of lines, upstream first, duplicates dropped.
+* ``*.csv``: union of complete CSV records (header once; multiline fields safe).
+* modify/delete (run deleted, upstream modified): upstream's file is kept.
 * everything else (e.g. docs/feed.xml): the run's own version.
 * unparseable file: fall back to upstream, logged loudly. Never leaves markers.
 
@@ -16,6 +19,8 @@ Usage:
     merge_state_conflicts.py resolve          # resolve current conflicts, then continue the rebase
     merge_state_conflicts.py push BRANCH      # pull --rebase / resolve / push, up to 3 attempts
 """
+import csv
+import io
 import json
 import os
 import subprocess
@@ -43,21 +48,66 @@ def _key(item):
     return json.dumps(item, sort_keys=True)
 
 
-def merge_json(upstream, mine):
+_MISSING = object()
+
+
+def _union_lists(upstream, mine):
+    out, seen = [], set()
+    for item in upstream + mine:
+        k = _key(item)
+        if k not in seen:
+            seen.add(k)
+            out.append(item)
+    return out
+
+
+def merge3(base, upstream, mine):
+    """Three-way merge of parsed JSON values; any argument may be _MISSING.
+
+    Changed only upstream -> upstream; only the run -> the run; both ->
+    containers merge recursively (lists: unique union), scalars: the run wins,
+    except that a run-side deletion does not override an upstream change.
+    """
+    if upstream == mine:
+        return upstream
+    if base == mine:
+        return upstream
+    if base == upstream:
+        return mine
+    if upstream is _MISSING:
+        return mine
+    if mine is _MISSING:
+        return upstream
     if isinstance(upstream, dict) and isinstance(mine, dict):
-        out = dict(upstream)
-        for k, v in mine.items():
-            out[k] = merge_json(upstream[k], v) if k in upstream else v
+        b = base if isinstance(base, dict) else {}
+        out = {}
+        for k in list(upstream) + [k for k in mine if k not in upstream]:
+            v = merge3(b.get(k, _MISSING), upstream.get(k, _MISSING), mine.get(k, _MISSING))
+            if v is not _MISSING:
+                out[k] = v
         return out
     if isinstance(upstream, list) and isinstance(mine, list):
-        out, seen = [], set()
-        for item in upstream + mine:
-            k = _key(item)
+        return _union_lists(upstream, mine)
+    return mine
+
+
+def merge_json(upstream, mine, base=_MISSING):
+    return merge3(base, upstream, mine)
+
+
+def merge_csv(upstream, mine):
+    """Union of complete CSV records (quoted multiline fields stay intact)."""
+    out, seen = [], set()
+    for text in (upstream, mine):
+        for row in csv.reader(io.StringIO(text, newline="")):
+            k = tuple(row)
             if k not in seen:
                 seen.add(k)
-                out.append(item)
-        return out
-    return mine
+                out.append(row)
+    buf = io.StringIO(newline="")
+    eol = "\r\n" if "\r\n" in upstream else "\n"
+    csv.writer(buf, lineterminator=eol).writerows(out)
+    return buf.getvalue()
 
 
 def merge_lines(upstream, mine):
@@ -69,17 +119,23 @@ def merge_lines(upstream, mine):
     return "\n".join(out) + "\n" if out else ""
 
 
-def merge_text(path, upstream, mine):
+def merge_text(path, upstream, mine, base=None):
     """Return merged text for `path` (both sides present)."""
     lower = path.lower()
     if lower.endswith(".json"):
         try:
-            merged = merge_json(json.loads(upstream), json.loads(mine))
+            try:
+                b = json.loads(base) if base is not None else _MISSING
+            except ValueError:
+                b = _MISSING
+            merged = merge_json(json.loads(upstream), json.loads(mine), b)
         except ValueError as e:
             log(f"ERROR: cannot parse {path} ({e}); FALLING BACK TO UPSTREAM version")
             return upstream
         return json.dumps(merged, indent=2, ensure_ascii=False) + "\n"
-    if lower.endswith((".jsonl", ".csv")):
+    if lower.endswith(".csv"):
+        return merge_csv(upstream, mine)
+    if lower.endswith(".jsonl"):
         return merge_lines(upstream, mine)
     return mine
 
@@ -92,11 +148,18 @@ def conflicted_files():
 
 
 def resolve_file(path):
-    up, mine = stage(path, 2), stage(path, 3)
+    base, up, mine = stage(path, 1), stage(path, 2), stage(path, 3)
     if mine is None and up is None:
         git("rm", "--quiet", "--cached", "--", path, check=False)
         return
     if mine is None:      # this run deleted it
+        if up is not None and up != base:
+            # modify/delete: upstream added data the run never reconciled; keep it
+            log(f"{path}: deleted by this run but modified upstream; keeping upstream")
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(up)
+            git("add", "--", path)
+            return
         log(f"{path}: deleted by this run; removing")
         git("rm", "--quiet", "-f", "--", path, check=False)
         return
@@ -104,7 +167,7 @@ def resolve_file(path):
         text = mine
     else:
         try:
-            text = merge_text(path, up, mine)
+            text = merge_text(path, up, mine, base)
         except Exception as e:  # never abort silently
             log(f"ERROR: merging {path} failed ({e!r}); FALLING BACK TO UPSTREAM version")
             text = up

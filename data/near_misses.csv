@@ -31,3 +31,11 @@ timestamp,artist,song,candidate,spotify_id,reason
 2026-12-09T13:44:43.047567-08:00,Dick Dale and His Del‐Tones,Misirlou,Dick Dale & His Del-Tones — Misirlou,3yuhWcddu8hgwlMIAyFamR,duration_mismatch
 2026-12-09T13:44:43.047567-08:00,Richie Havens,Freedom,Richie Havens — Freedom,1lJBRKkB6eIL98dv1c1PCC,duration_mismatch
 2026-12-09T13:44:43.047567-08:00,Bryan Ferry,Slave to Love (Special 12″ remix),"Bryan Ferry, Bob Clearmountain — Slave To Love - 12"" Remix",5Rk6rplf77LAXnsnfuaWnN,unclassified_decoration
+2026-12-09T14:15:40.418847-08:00,ABBA,Dancing Queen,ABBA — Dancing Queen,1rMfDvE2C8ne8UZj847rKM,duration_mismatch
+2026-12-09T14:15:40.418847-08:00,Talking Heads,Making Flippy Floppy,Talking Heads — Making Flippy Floppy,2G6JBfCoeigrYoLGFSIA2X,duration_mismatch
+2026-12-09T14:15:40.418847-08:00,John Barry,The James Bond Theme,John Barry — The James Bond Theme,2glpVq8PNGpuh0loFt4feC,duration_mismatch
+2026-12-09T14:15:40.418847-08:00,Chinese American Bear,Chant (Namo Amituofo),Chinese American Bear — Chant (南无阿弥陀佛),3NksjDreOcxIZvae499FVh,unclassified_decoration
+2026-12-09T14:15:40.418847-08:00,Sonny Rollins,Django (take 8),Sonny Rollins — Django - 1997 Remastered - Take 8,2omlbzPT4Dwrnug16bAiDe,unclassified_decoration
+2026-12-09T14:15:40.418847-08:00,John Lennon,Isolation,John Lennon — Isolation - Remastered 2010,2gHWYBlLkJupAvizrLWUep,duration_mismatch
+2026-12-09T14:15:40.418847-08:00,Deluxx Folk Implosion,Daddy Never Understood,The Folk Implosion — Daddy Never Understood,74ogX0YtmNA3Rln65OFQFR,artist_token_overlap
+2026-12-09T14:15:40.418847-08:00,Blur,"Girls & Boys (Pet Shop Boys 7"" remix)","Blur, Pet Shop Boys — Girls & Boys - Pet Shop Boys Remix, 2012 Remaster",3L5122kKzoI6UV4T3ei3N4,unclassified_decoration

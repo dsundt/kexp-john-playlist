@@ -50,6 +50,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "abba|dancing queen": {
+   "key": "abba|dancing queen",
+   "artist": "ABBA",
+   "song": "Dancing Queen",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "1rMfDvE2C8ne8UZj847rKM",
+    "uri": "spotify:track:1rMfDvE2C8ne8UZj847rKM",
+    "name": "Dancing Queen",
+    "artist": "ABBA",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-01T08:43:45-07:00",
+   "recording_id": "67e12774-2045-4e6f-a69e-071da1e00d6d",
+   "source": "recovery"
+  },
   "adorable|homeboy": {
    "key": "adorable|homeboy",
    "artist": "Adorable",
@@ -64,6 +86,21 @@
    "airdate": "2025-08-15T19:57:09.615093-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "adrian quesada|contra el sol": {
+   "key": "adrian quesada|contra el sol",
+   "artist": "Adrian Quesada",
+   "song": "Contra El Sol",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-05T07:55:07-07:00",
+   "recording_id": "2d37d066-1df0-4e09-9210-618582448a3d",
+   "source": "recovery"
   },
   "alan sparhawk with trampled by turtles|get still": {
    "key": "alan sparhawk with trampled by turtles|get still",
@@ -401,6 +438,21 @@
    "airdate": "2025-08-15T19:58:42.226955-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "beastie boys|three mcs and one dj": {
+   "key": "beastie boys|three mcs and one dj",
+   "artist": "Beastie Boys",
+   "song": "Three MCs and One DJ",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-15T09:25:00-07:00",
+   "recording_id": "378937d0-ec32-4b3b-834b-192272dde336",
+   "source": "recovery"
   },
   "beatrice deer feat johnny saunders|arranged": {
    "key": "beatrice deer feat johnny saunders|arranged",
@@ -746,6 +798,28 @@
    "airdate": "2025-08-15T20:15:56.504152-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "blur|girls and boys pet shop boys 7 remix": {
+   "key": "blur|girls and boys pet shop boys 7 remix",
+   "artist": "Blur",
+   "song": "Girls & Boys (Pet Shop Boys 7\" remix)",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "3L5122kKzoI6UV4T3ei3N4",
+    "uri": "spotify:track:3L5122kKzoI6UV4T3ei3N4",
+    "name": "Girls & Boys - Pet Shop Boys Remix, 2012 Remaster",
+    "artist": "Blur, Pet Shop Boys",
+    "score": 0.8,
+    "reason": "unclassified_decoration"
+   },
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-29T08:15:01-07:00",
+   "recording_id": "1c70e1da-b40c-45fb-a7e6-cd5a294e5c88",
+   "source": "recovery"
   },
   "bob dylan with johnny cash|girl from the north country": {
    "key": "bob dylan with johnny cash|girl from the north country",
@@ -1263,6 +1337,28 @@
    "recording_id": null,
    "source": "recovery"
   },
+  "chinese american bear|chant namo amituofo": {
+   "key": "chinese american bear|chant namo amituofo",
+   "artist": "Chinese American Bear",
+   "song": "Chant (Namo Amituofo)",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "3NksjDreOcxIZvae499FVh",
+    "uri": "spotify:track:3NksjDreOcxIZvae499FVh",
+    "name": "Chant (南无阿弥陀佛)",
+    "artist": "Chinese American Bear",
+    "score": 0.8,
+    "reason": "unclassified_decoration"
+   },
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-19T09:20:43-07:00",
+   "recording_id": "59d5b32e-2551-4f2e-805b-bf1b334f1e28",
+   "source": "recovery"
+  },
   "chocolate genius|my mom": {
    "key": "chocolate genius|my mom",
    "artist": "Chocolate Genius",
@@ -1464,6 +1560,21 @@
    "airdate": "2026-07-08T07:57:49.380204-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "corey feldman jami gertz corey haim jason patric kiefer mullet sutherland|im telling mom": {
+   "key": "corey feldman jami gertz corey haim jason patric kiefer mullet sutherland|im telling mom",
+   "artist": "Corey Feldman, Jami Gertz, Corey Haim, Jason Patric Kiefer \"Mullet\" Sutherland",
+   "song": "I'm Telling Mom",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-22T07:54:31-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "couch riffs|highwayman feat mark lanegan ben gibbard isaac brock and duff mckagan": {
    "key": "couch riffs|highwayman feat mark lanegan ben gibbard isaac brock and duff mckagan",
@@ -1742,6 +1853,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "david bowie|heroes heros helden double secret probation english french german version": {
+   "key": "david bowie|heroes heros helden double secret probation english french german version",
+   "artist": "David Bowie",
+   "song": "Heroes-Héros-Helden (double secret probation English-French-German Version)",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-20T09:37:29-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "david bowie|heroes heros helden morning show secret double probation remix": {
    "key": "david bowie|heroes heros helden morning show secret double probation remix",
    "artist": "David Bowie",
@@ -1996,6 +2122,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "deluxx folk implosion|daddy never understood": {
+   "key": "deluxx folk implosion|daddy never understood",
+   "artist": "Deluxx Folk Implosion",
+   "song": "Daddy Never Understood",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "74ogX0YtmNA3Rln65OFQFR",
+    "uri": "spotify:track:74ogX0YtmNA3Rln65OFQFR",
+    "name": "Daddy Never Understood",
+    "artist": "The Folk Implosion",
+    "score": 0.75,
+    "reason": "artist_token_overlap"
+   },
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-29T08:43:18-07:00",
+   "recording_id": "811e3fcd-5583-44d7-8c63-664e54b12850",
+   "source": "recovery"
+  },
   "depeche mode|enjoy the silence": {
    "key": "depeche mode|enjoy the silence",
    "artist": "Depeche Mode",
@@ -2039,6 +2187,21 @@
    "next_retry_at": "2026-12-10T08:35:04.276611-08:00",
    "airdate": "2025-12-16T07:12:58-08:00",
    "recording_id": "3354678d-8f2b-436c-8537-9077e2ed49b3",
+   "source": "recovery"
+  },
+  "depeche mode|strangelove tim simenon and mark saunders remix": {
+   "key": "depeche mode|strangelove tim simenon and mark saunders remix",
+   "artist": "Depeche Mode",
+   "song": "Strangelove (Tim Simenon & Mark Saunders remix)",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-08T07:20:39-07:00",
+   "recording_id": "f54a1bcb-7f53-4a77-80c7-6029a67d6154",
    "source": "recovery"
   },
   "desire|under your spell": {
@@ -2317,6 +2480,21 @@
    "recording_id": null,
    "source": "recovery"
   },
+  "dr amy|the morning show theme": {
+   "key": "dr amy|the morning show theme",
+   "artist": "Dr. Amy",
+   "song": "The Morning Show Theme",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-26T07:04:23-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "duran duran and john barry|a view to a kill": {
    "key": "duran duran and john barry|a view to a kill",
    "artist": "Duran Duran & John Barry",
@@ -2481,6 +2659,21 @@
    "airdate": "2025-08-15T19:53:50.378233-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "erasure|oh lamour pwl funky sisters say ooh la la": {
+   "key": "erasure|oh lamour pwl funky sisters say ooh la la",
+   "artist": "Erasure",
+   "song": "Oh l’amour (PWL Funky Sisters Say ‘Ooh La La’)",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-26T07:22:40-07:00",
+   "recording_id": "a3bcbb92-6fa1-4e70-a7c3-6cac9ddb10c3",
+   "source": "recovery"
   },
   "errol eats everything feat isaac sawyer|dont matter none": {
    "key": "errol eats everything feat isaac sawyer|dont matter none",
@@ -3179,6 +3372,21 @@
    "recording_id": null,
    "source": "recovery"
   },
+  "ian mckellen|shakespearean monologue from the play sir thomas more": {
+   "key": "ian mckellen|shakespearean monologue from the play sir thomas more",
+   "artist": "Ian McKellen",
+   "song": "Shakespearean monologue from the play Sir Thomas More",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-21T07:02:54-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "ian of nation of language fame|thank you john sub pop and the kexp community": {
    "key": "ian of nation of language fame|thank you john sub pop and the kexp community",
    "artist": "Ian of Nation of Language Fame",
@@ -3327,6 +3535,21 @@
    "airdate": "2026-08-14T07:45:40.804658-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "james|sometimes": {
+   "key": "james|sometimes",
+   "artist": "James",
+   "song": "Sometimes",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-27T07:10:13-07:00",
+   "recording_id": "fce848fc-89b3-471d-a499-a97e62208865",
+   "source": "recovery"
   },
   "jamie xx feat romy|loud places": {
    "key": "jamie xx feat romy|loud places",
@@ -3598,6 +3821,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "john barry|the james bond theme": {
+   "key": "john barry|the james bond theme",
+   "artist": "John Barry",
+   "song": "The James Bond Theme",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "2glpVq8PNGpuh0loFt4feC",
+    "uri": "spotify:track:2glpVq8PNGpuh0loFt4feC",
+    "name": "The James Bond Theme",
+    "artist": "John Barry",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-06T09:23:20-07:00",
+   "recording_id": "99ce47e6-4367-4803-ac7c-6380446dd87e",
+   "source": "recovery"
+  },
   "john cale|all my friends": {
    "key": "john cale|all my friends",
    "artist": "John Cale",
@@ -3755,6 +4000,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "john lennon|isolation": {
+   "key": "john lennon|isolation",
+   "artist": "John Lennon",
+   "song": "Isolation",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "2gHWYBlLkJupAvizrLWUep",
+    "uri": "spotify:track:2gHWYBlLkJupAvizrLWUep",
+    "name": "Isolation - Remastered 2010",
+    "artist": "John Lennon",
+    "score": 0.825,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-28T07:37:01-07:00",
+   "recording_id": "4d22adeb-824d-41e1-a8a4-e26f107134be",
+   "source": "recovery"
+  },
   "john lennon|on making the song fame with one david bowie": {
    "key": "john lennon|on making the song fame with one david bowie",
    "artist": "John Lennon",
@@ -3769,6 +4036,21 @@
    "airdate": "2026-01-08T08:46:03.213353-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "john peel|announces the loss of ian curtis lead singer of joy division": {
+   "key": "john peel|announces the loss of ian curtis lead singer of joy division",
+   "artist": "John Peel",
+   "song": "Announces the loss of Ian Curtis, lead singer of Joy Division",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-18T07:04:37-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "john prine|when i get to heaven": {
    "key": "john prine|when i get to heaven",
@@ -3949,6 +4231,36 @@
    "airdate": "2025-08-15T20:06:36.021153-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "kexp community|kexp listeners yell chris": {
+   "key": "kexp community|kexp listeners yell chris",
+   "artist": "KEXP community",
+   "song": "KEXP Listeners Yell Chris",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-18T07:09:38-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
+  "kindt|morning show theme": {
+   "key": "kindt|morning show theme",
+   "artist": "Kindt",
+   "song": "Morning Show Theme",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-05T07:01:43-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "kindt|the morning show theme": {
    "key": "kindt|the morning show theme",
@@ -4430,6 +4742,21 @@
    "recording_id": "f4a0179f-2930-4f46-af2b-a11a946ef696",
    "source": "recovery"
   },
+  "love and rockets|haunted when the minutes drag usa mix": {
+   "key": "love and rockets|haunted when the minutes drag usa mix",
+   "artist": "Love and Rockets",
+   "song": "Haunted When the Minutes Drag (USA mix)",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-22T08:32:15-07:00",
+   "recording_id": "d48d8a71-05f4-44bb-8d18-31d14c2e60ca",
+   "source": "recovery"
+  },
   "love spit love|how soon is now": {
    "key": "love spit love|how soon is now",
    "artist": "Love Spit Love",
@@ -4444,6 +4771,21 @@
    "airdate": "2025-08-15T19:54:55.695565-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "low|over the ocean skull valley dubs re remix of tranquility bass 91 party dance mix": {
+   "key": "low|over the ocean skull valley dubs re remix of tranquility bass 91 party dance mix",
+   "artist": "Low",
+   "song": "Over the Ocean (Skull Valley Dub's re-remix of Tranquility Bass' '91 Party dance mix)",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-08T07:11:57-07:00",
+   "recording_id": "45c70973-69e7-4d76-8cca-1b22a1ea8ff9",
+   "source": "recovery"
   },
   "m a r r s|pump up the voume": {
    "key": "m a r r s|pump up the voume",
@@ -4700,6 +5042,21 @@
    "recording_id": "f535250e-079a-4f1a-9e89-ae5fd3bb1948",
    "source": "recovery"
   },
+  "mcclusky|she will only bring happiness": {
+   "key": "mcclusky|she will only bring happiness",
+   "artist": "McClusky",
+   "song": "She Will Only Bring Happiness",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-08T09:20:18-07:00",
+   "recording_id": "71d92db8-e8ad-4058-9839-cd92186dc208",
+   "source": "recovery"
+  },
   "megan jasper sub pop ceo|memories of the gits and seattle in the early 90s": {
    "key": "megan jasper sub pop ceo|memories of the gits and seattle in the early 90s",
    "artist": "Megan Jasper (Sub Pop CEO)",
@@ -4804,6 +5161,21 @@
    "airdate": "2025-08-15T19:54:11.953866-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "mint royale of doom|show me death": {
+   "key": "mint royale of doom|show me death",
+   "artist": "Mint Royale of Doom",
+   "song": "Show Me Death",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-22T07:57:59-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "mint royale queen and david bowie sort of|show me pressure queen": {
    "key": "mint royale queen and david bowie sort of|show me pressure queen",
@@ -4970,6 +5342,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "mr rogers|the seattle special olympics": {
+   "key": "mr rogers|the seattle special olympics",
+   "artist": "Mr. Rogers",
+   "song": "The Seattle Special Olympics",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-28T09:28:13-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "mt fog|the sky surrounds us all the time": {
    "key": "mt fog|the sky surrounds us all the time",
    "artist": "Mt Fog",
@@ -5118,6 +5505,36 @@
    "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
    "airdate": "2026-04-17T08:42:26-07:00",
    "recording_id": "66220dfd-985d-4616-8335-bdea29181173",
+   "source": "recovery"
+  },
+  "nine inch nails and boys noize|came back haunted": {
+   "key": "nine inch nails and boys noize|came back haunted",
+   "artist": "Nine Inch Nails & Boys Noize",
+   "song": "Came Back Haunted",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-22T09:16:59-07:00",
+   "recording_id": "1793305d-ffc1-4a9a-9b10-8253fe576877",
+   "source": "recovery"
+  },
+  "nine inch nails and boys noize|me im not": {
+   "key": "nine inch nails and boys noize|me im not",
+   "artist": "Nine Inch Nails & Boys Noize",
+   "song": "Me, I'm Not",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-06T08:45:32-07:00",
+   "recording_id": "5204a7c9-d3b2-4955-93e3-905f9def2201",
    "source": "recovery"
   },
   "nine inch nails and boys noize|shes gone away": {
@@ -5411,6 +5828,21 @@
    "airdate": "2025-08-15T20:04:41.769772-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "phoebe bridgers|black boys on mopeds": {
+   "key": "phoebe bridgers|black boys on mopeds",
+   "artist": "Phoebe Bridgers",
+   "song": "Black Boys on Mopeds",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-21T08:44:47-07:00",
+   "recording_id": "cdf690ba-55ae-4df5-a071-5bfc25e8f76f",
+   "source": "recovery"
   },
   "phoebe bridgers|friday im in love": {
    "key": "phoebe bridgers|friday im in love",
@@ -6039,6 +6471,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "sera cahoone|the morning show theme": {
+   "key": "sera cahoone|the morning show theme",
+   "artist": "Sera Cahoone",
+   "song": "The Morning Show Theme",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-27T07:01:21-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "sera cahoone|the morning show theme song": {
    "key": "sera cahoone|the morning show theme song",
    "artist": "Sera Cahoone",
@@ -6406,6 +6853,28 @@
    "recording_id": "f5bdad33-cd0f-4536-8b95-3d77b9fff6bb",
    "source": "recovery"
   },
+  "sonny rollins|django take 8": {
+   "key": "sonny rollins|django take 8",
+   "artist": "Sonny Rollins",
+   "song": "Django (take 8)",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "2omlbzPT4Dwrnug16bAiDe",
+    "uri": "spotify:track:2omlbzPT4Dwrnug16bAiDe",
+    "name": "Django - 1997 Remastered - Take 8",
+    "artist": "Sonny Rollins",
+    "score": 0.8,
+    "reason": "unclassified_decoration"
+   },
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-26T09:38:43-07:00",
+   "recording_id": "e5841e6a-24e7-4564-b115-f97ef8a28980",
+   "source": "recovery"
+  },
   "soul ii soul feat caron wheeler|back to life": {
    "key": "soul ii soul feat caron wheeler|back to life",
    "artist": "Soul II Soul feat. Caron Wheeler",
@@ -6435,6 +6904,21 @@
    "airdate": "2025-11-11T08:48:10.319518-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "specimen|kiss kiss bang bang": {
+   "key": "specimen|kiss kiss bang bang",
+   "artist": "Specimen",
+   "song": "Kiss Kiss Bang Bang",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-22T08:48:18-07:00",
+   "recording_id": "b5b4f4cf-0cd7-4706-9470-4321fcfa36b6",
+   "source": "recovery"
   },
   "spellling feat brendan yates|portrait of my heart": {
    "key": "spellling feat brendan yates|portrait of my heart",
@@ -6653,6 +7137,28 @@
    "recording_id": "643235b2-c476-4eb9-9e45-f993bf81d3a0",
    "source": "recovery"
   },
+  "talking heads|making flippy floppy": {
+   "key": "talking heads|making flippy floppy",
+   "artist": "Talking Heads",
+   "song": "Making Flippy Floppy",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "2G6JBfCoeigrYoLGFSIA2X",
+    "uri": "spotify:track:2G6JBfCoeigrYoLGFSIA2X",
+    "name": "Making Flippy Floppy",
+    "artist": "Talking Heads",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-04T08:03:17-07:00",
+   "recording_id": "0e33dc8c-fb57-4db9-a8d3-69335b7349f5",
+   "source": "recovery"
+  },
   "tanya donelly and dylan in the movies|the lovecats": {
    "key": "tanya donelly and dylan in the movies|the lovecats",
    "artist": "Tanya Donelly & Dylan in the Movies",
@@ -6764,6 +7270,21 @@
    "airdate": "2025-12-04T07:26:56.241019-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "the afghan whigs|creep": {
+   "key": "the afghan whigs|creep",
+   "artist": "The Afghan Whigs",
+   "song": "Creep",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-27T07:57:44-07:00",
+   "recording_id": "0cf01437-d73d-4558-8362-4a0a189936db",
+   "source": "recovery"
   },
   "the alarm|68 guns full version": {
    "key": "the alarm|68 guns full version",
@@ -7647,6 +8168,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "the the|this is the day": {
+   "key": "the the|this is the day",
+   "artist": "The The",
+   "song": "This Is the Day",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-07T08:38:07-07:00",
+   "recording_id": "06dcf833-f0e9-423c-8c10-19cc920a4f03",
+   "source": "recovery"
+  },
   "the true loves|listening to john in the morning": {
    "key": "the true loves|listening to john in the morning",
    "artist": "The True Loves",
@@ -7992,6 +8528,21 @@
    "recording_id": "0d554058-737c-4a50-b1cc-3ac10f7153ee",
    "source": "recovery"
   },
+  "u2|new years day usa remix": {
+   "key": "u2|new years day usa remix",
+   "artist": "U2",
+   "song": "New Year’s Day (USA remix)",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-29T08:31:47-07:00",
+   "recording_id": "f404d188-14b7-43a1-a375-a0628d84b8d3",
+   "source": "recovery"
+  },
   "uestlove|dj kool herc births hip hop plus the history of scratching n more": {
    "key": "uestlove|dj kool herc births hip hop plus the history of scratching n more",
    "artist": "?uestlove",
@@ -8081,6 +8632,21 @@
    "airdate": "2026-04-30T07:14:30.704889-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "was not was|hello dad im in jail": {
+   "key": "was not was|hello dad im in jail",
+   "artist": "Was (Not Was)",
+   "song": "Hello Dad... I'm in Jail",
+   "first_seen": "2026-12-09T14:15:40.418847-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:15:40.418847-08:00",
+   "airdate": "2026-05-29T08:44:32-07:00",
+   "recording_id": "78cac52d-582b-4beb-b001-a06923b37bbd",
+   "source": "recovery"
   },
   "wax audio|careless rebel": {
    "key": "wax audio|careless rebel",

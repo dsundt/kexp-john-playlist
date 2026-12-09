@@ -9,5 +9,15 @@
     "missing": [
       "Deep Sea Diver — Teardrop"
     ]
+  },
+  "2026-12-08": {
+    "date": "2026-12-08",
+    "plays": 34,
+    "examined": 34,
+    "unexamined": 0,
+    "host_lookup_errors": 0,
+    "near_misses": 0,
+    "unexamined_pct": 0.0,
+    "missing": []
   }
 }

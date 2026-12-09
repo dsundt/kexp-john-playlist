@@ -4799,5 +4799,19 @@
   "first_release_date": "2003-01-24",
   "recording_id": "0134772f-ffeb-4d94-b9fe-38b90e39602a",
   "_at": "2026-12-09T17:52:07.284556+00:00"
+ },
+ "rec:c8e08a90-1f89-4e53-ab88-a3332f8b20fe|r e m": {
+  "isrcs": [
+   "USWB11004173",
+   "USWB11400919"
+  ],
+  "aliases": [
+   "REM",
+   "アール・イー・エム"
+  ],
+  "length_ms": 229000,
+  "first_release_date": "2010-12-20",
+  "recording_id": "c8e08a90-1f89-4e53-ab88-a3332f8b20fe",
+  "_at": "2026-12-09T18:06:35.699257+00:00"
  }
 }

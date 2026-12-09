@@ -139,12 +139,21 @@ def test_network_exception_never_raises():
     assert mb.errored
 
 
-def test_bad_json_is_none():
+def test_bad_json_is_none_and_errored():
+    # A malformed 200 is a failure (not cacheable), unlike a definitive 404.
     s = FakeSession()
     s.queue("get", FakeResponse(200, None))
     mb, _ = make_mb(s)
     assert mb.recording_date("r") is None
-    assert not mb.errored
+    assert mb.errored
+
+
+def test_non_object_json_is_errored():
+    s = FakeSession()
+    s.queue("get", FakeResponse(200, ["not", "an", "object"]))
+    mb, _ = make_mb(s)
+    assert mb.recording_date("r") is None
+    assert mb.errored
 
 
 def test_recording_requests_work_rels():

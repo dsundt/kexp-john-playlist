@@ -8,8 +8,11 @@ alias spellings, and sanity-check duration / release year.
 
 It never raises and never blocks: any failure returns None, and after
 `max_failures` consecutive failures the assist disables itself for the rest of
-the run. Definitive answers (including "nothing found") are cached; failures are
-not. `mb` is a `kexp.release_dates.MusicBrainz` (throttled, never raises) or a
+the run. Definitive answers (including "nothing found") are cached with a
+timestamp and refreshed after NEGATIVE_TTL_DAYS ("nothing found") or
+POSITIVE_TTL_DAYS (a recording), so a long-lived retry can pick up a later
+MusicBrainz edit; failures (including malformed responses) are never cached.
+`mb` is a `kexp.release_dates.MusicBrainz` (throttled, never raises) or a
 zero-arg callable returning one, resolved on the first real MB call.
 
 lookup() returns a fresh dict:
@@ -19,6 +22,7 @@ lookup() returns a fresh dict:
 """
 import re
 import unicodedata
+from datetime import datetime, timedelta, timezone
 
 from kexp import matching
 from kexp.fileutil import atomic_write_json, load_json
@@ -27,6 +31,8 @@ from kexp.matching import fold
 MB_MATCH_CACHE_PATH = "data/mb_match_cache.json"
 MAX_ALIASES = 3
 SEARCH_LIMIT = 5
+NEGATIVE_TTL_DAYS = 30    # a cached "nothing found" is re-asked after this
+POSITIVE_TTL_DAYS = 180   # a cached recording (ISRCs, aliases) is refreshed after this
 
 _ASIDE_RE = re.compile(r"\([^)]*\)|\[[^\]]*\]|[\"“”„][^\"“”„]*[\"“”„]")
 _SEP_RE = re.compile(
@@ -99,9 +105,19 @@ def _credits(body):
     return [c for c in ac or [] if isinstance(c, dict)]
 
 
+def _utcnow():
+    return datetime.now(timezone.utc)
+
+
+def _has_answer(entry):
+    return bool(entry.get("isrcs") or entry.get("aliases") or entry.get("recording_id"))
+
+
 class MatchAssist:
-    def __init__(self, mb, *, cache_path=MB_MATCH_CACHE_PATH, persist=True, max_failures=2):
+    def __init__(self, mb, *, cache_path=MB_MATCH_CACHE_PATH, persist=True, max_failures=2,
+                 now=_utcnow):
         self._mb_src = mb
+        self._now = now
         self._mb_obj = None
         self._n = 0  # MB calls made by the lookup in progress
         self.cache_path = cache_path
@@ -118,9 +134,24 @@ class MatchAssist:
             self._cache = data if isinstance(data, dict) else {}
         return self._cache
 
+    def _fresh(self, key):
+        """The cached answer for `key` while within its TTL, else None. Entries
+        without a timestamp (written before TTLs existed) are stale."""
+        entry = self._load().get(key)
+        if not isinstance(entry, dict):
+            return None
+        try:
+            at = datetime.fromisoformat(entry.get("_at"))
+        except (TypeError, ValueError):
+            return None
+        if at.tzinfo is None:
+            at = at.replace(tzinfo=timezone.utc)
+        ttl = POSITIVE_TTL_DAYS if _has_answer(entry) else NEGATIVE_TTL_DAYS
+        return entry if self._now() - at < timedelta(days=ttl) else None
+
     def _store(self, key, value):
         cache = self._load()
-        cache[key] = value
+        cache[key] = dict(value, _at=self._now().isoformat())
         if self.persist:
             try:
                 atomic_write_json(self.cache_path, cache, indent=1)
@@ -187,9 +218,9 @@ class MatchAssist:
         if recording_id:
             return self._by_id(recording_id, primary)
         key = f"q:{fold(artist)}|{fold(song)}"
-        cache = self._load()
-        if isinstance(cache.get(key), dict):
-            return cache[key]
+        cached = self._fresh(key)
+        if cached is not None:
+            return cached
         body, failed = self._call(
             "/recording",
             {"query": f'recording:"{song}" AND artist:"{primary}"', "limit": SEARCH_LIMIT})
@@ -197,7 +228,7 @@ class MatchAssist:
             self._record_failure()
             return None
         self.failures = 0
-        mbid = self._accept(body, primary, song)
+        mbid = self._accept(body, artist, song)
         if mbid is None:
             result = _empty()
         else:
@@ -208,23 +239,31 @@ class MatchAssist:
         self._store(key, result)
         return result
 
-    def _accept(self, body, primary, song):
+    def _accept(self, body, artist, song):
+        """The id of the first search hit with the same core title whose credits
+        cover the primary AND every co-artist of the play (the matcher's "full"
+        artist tier). A solo recording by the primary is not the identity of an
+        "A with B" play: its ISRCs would otherwise lift a solo candidate to 1.0."""
         want = _song_core(song)
+        play = matching.parse_play(artist, "")
         for rec in (body or {}).get("recordings") or []:
             if not isinstance(rec, dict) or not rec.get("id"):
                 continue
             if _song_core(rec.get("title") or "") != want:
                 continue
-            for credit in _credits(rec):
-                if any(_akey(n) == _akey(primary) for n in _credit_names(credit)):
-                    return rec["id"]
+            names = [n for c in _credits(rec) for n in _credit_names(c)]
+            item = {"artists": [{"name": n} for n in names]}
+            if matching._artist_compare(item, play, {})["tier"] == "full":
+                return rec["id"]
         return None
 
     def _by_id(self, mbid, primary):
-        key = f"rec:{mbid}"
-        cache = self._load()
-        if isinstance(cache.get(key), dict):
-            return cache[key]
+        # Aliases are extracted FOR `primary`, so the primary is part of the key
+        # (a co-credited artist must never inherit another artist's aliases).
+        key = f"rec:{mbid}|{_akey(primary)}"
+        cached = self._fresh(key)
+        if cached is not None:
+            return cached
         if self.disabled:
             return None
         body, failed = self._call(f"/recording/{mbid}",

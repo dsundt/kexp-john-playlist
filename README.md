@@ -124,9 +124,13 @@ Spotify id in `data/match_overrides.json` (see *Retry queue*) or add the track b
 MusicBrainz recording with at most 2 requests, takes its ISRCs, length, first release date
 and up to 3 alternative spellings of the primary artist (credit name, reversed sort name such
 as "Sakamoto, Ryuichi" → "Ryuichi Sakamoto", aliases; Latin script first). It shares the
-release-date resolver's single throttled MusicBrainz client (1 request/second). Answers,
-including a definitive "nothing found", are cached in `data/mb_match_cache.json`; failures
-are never cached and never raise: after 2 consecutive failures the assist switches itself
+release-date resolver's single throttled MusicBrainz client (1 request/second). A title
+search hit is taken as the play's recording only when its credits cover the primary AND every
+co-artist (a solo recording is never the identity of an "A with B" play). Answers,
+including a definitive "nothing found" (404), are cached in `data/mb_match_cache.json` (recordings
+keyed per primary artist) and refreshed after 30 days ("nothing found") or 180 days (a
+recording), so a retry can benefit from a later MusicBrainz edit; failures, including a
+malformed 200 response, are never cached and never raise: after 2 consecutive failures the assist switches itself
 off for the rest of the run and matching simply continues on Spotify alone. Set
 `MB_ASSIST=0` to disable it. Dry runs keep the cache in memory only.
 

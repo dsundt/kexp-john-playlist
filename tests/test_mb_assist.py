@@ -1,9 +1,13 @@
 """MusicBrainz match assist: offline, injected MB client."""
 import json
 import os
+from datetime import datetime, timedelta, timezone
+
+import requests
 
 from kexp.mb_assist import MB_MATCH_CACHE_PATH, MatchAssist
 from kexp.release_dates import MusicBrainz
+from tests.conftest import FakeResponse, FakeSession
 
 
 class FakeMB:
@@ -151,7 +155,8 @@ def test_definitive_empty_result_is_cached(tmp_path):
     assert a.lookup("A", "S", recording_id="gone") == dict(EMPTY, requests=0)
     assert len(mb.calls) == 1
     data = json.load(open(tmp_path / "cache.json", encoding="utf-8"))
-    assert data["rec:gone"] == EMPTY
+    entry = dict(data["rec:gone|a"])
+    assert entry.pop("_at") and entry == EMPTY
 
 
 def test_failure_is_not_cached(tmp_path):
@@ -217,7 +222,8 @@ def test_cache_written_atomically_and_reloaded(tmp_path):
     first = a.lookup("坂本龍一", "S", recording_id="rec-1")
     assert path.exists() and not os.path.exists(str(path) + ".tmp")
     cached = {k: v for k, v in first.items() if k != "requests"}
-    assert json.load(open(path, encoding="utf-8"))["rec:rec-1"] == cached
+    stored = dict(json.load(open(path, encoding="utf-8"))["rec:rec-1|坂本龍一"])
+    assert stored.pop("_at") and stored == cached
     mb2 = FakeMB()
     b = MatchAssist(mb2, cache_path=str(path))
     assert b.lookup("坂本龍一", "S", recording_id="rec-1") == dict(cached, requests=0)
@@ -272,17 +278,19 @@ def test_requests_not_in_cache_and_results_are_copies(tmp_path):
     out["aliases"].append("MUTATED")
     out["length_ms"] = 1
     data = json.load(open(tmp_path / "cache.json", encoding="utf-8"))
-    assert "requests" not in data["rec:rec-1"]
+    assert "requests" not in data["rec:rec-1|a"]
     again = a.lookup("A", "S", recording_id="rec-1")
     assert again["isrcs"] == ["I1"] and again["aliases"] == [] and again["length_ms"] == 245000
 
 
 def test_old_format_cache_entry_loads_with_none_fill(tmp_path):
+    now = datetime(2026, 12, 8, tzinfo=timezone.utc)
     (tmp_path / "cache.json").write_text(
-        json.dumps({"rec:old": {"isrcs": ["X1"], "aliases": ["Al"]},
-                    "q:a|s": {"isrcs": [], "aliases": []}}), encoding="utf-8")
+        json.dumps({"rec:old|a": {"isrcs": ["X1"], "aliases": ["Al"], "_at": now.isoformat()},
+                    "q:a|s": {"isrcs": [], "aliases": [], "_at": now.isoformat()}}),
+        encoding="utf-8")
     mb = FakeMB()
-    a = _assist(tmp_path, mb)
+    a = _assist(tmp_path, mb, now=lambda: now)
     assert a.lookup("A", "S", recording_id="old") == {
         "isrcs": ["X1"], "aliases": ["Al"], "length_ms": None,
         "first_release_date": None, "recording_id": None, "requests": 0}
@@ -290,9 +298,24 @@ def test_old_format_cache_entry_loads_with_none_fill(tmp_path):
     assert mb.calls == []
 
 
+def test_entries_without_timestamp_or_old_rec_key_are_reasked(tmp_path):
+    # Pre-TTL entries and artist-independent "rec:<id>" keys are never reused.
+    (tmp_path / "cache.json").write_text(
+        json.dumps({"rec:old": {"isrcs": ["X1"], "aliases": ["Al"]},
+                    "rec:old|a": {"isrcs": ["X1"], "aliases": ["Al"]},
+                    "q:a|s": {"isrcs": [], "aliases": []}}), encoding="utf-8")
+    mb = FakeMB({"/recording/old": _rec_body(id="old")})
+    a = _assist(tmp_path, mb)
+    assert a.lookup("A", "S", recording_id="old")["isrcs"] == ["I1"]
+    a.lookup("A", "S")
+    assert [c[0] for c in mb.calls] == ["/recording/old", "/recording"]
+
+
 def test_lazy_factory_not_resolved_on_cache_hit(tmp_path):
     (tmp_path / "cache.json").write_text(
-        json.dumps({"rec:r": dict(EMPTY, isrcs=["X"])}), encoding="utf-8")
+        json.dumps({"rec:r|a": dict(EMPTY, isrcs=["X"],
+                                    _at=datetime.now(timezone.utc).isoformat())}),
+        encoding="utf-8")
     built = []
 
     def factory():
@@ -381,3 +404,113 @@ def test_real_musicbrainz_client_is_throttled_to_one_request_per_second(tmp_path
                    "first_release_date": None, "recording_id": "rec-1", "requests": 2}
     assert len(session.times) == 2
     assert session.times[1] - session.times[0] >= 1.0
+
+
+# ------------------------------------------------- PR #9 review (CodeRabbit)
+
+class _UtcClock:
+    def __init__(self):
+        self.t = datetime(2026, 12, 8, tzinfo=timezone.utc)
+
+    def __call__(self):
+        return self.t
+
+
+def _real_mb(session):
+    return MusicBrainz(session, sleep=lambda s: None, clock=lambda: 0.0, min_interval=0)
+
+
+def test_malformed_200_is_a_failure_and_not_cached(tmp_path):
+    """4850240793: a 200 with bad JSON / a non-object body is not "nothing found"."""
+    s = FakeSession()
+    s.queue("get", FakeResponse(200, None), FakeResponse(200, ["x"]),
+            FakeResponse(200, _rec_body()))
+    a = _assist(tmp_path, _real_mb(s), max_failures=5)
+    assert a.lookup("A", "S", recording_id="rec-1") is None      # bad JSON
+    assert a.lookup("A", "S", recording_id="rec-1") is None      # JSON list
+    assert not os.path.exists(tmp_path / "cache.json")           # nothing cached
+    assert a.lookup("A", "S", recording_id="rec-1")["isrcs"] == ["I1"]
+    assert len(s.calls) == 3
+
+
+def test_404_stays_a_cacheable_definitive_absence(tmp_path):
+    s = FakeSession()
+    s.queue("get", FakeResponse(404))
+    a = _assist(tmp_path, _real_mb(s))
+    assert a.lookup("A", "S", recording_id="gone") == dict(EMPTY, requests=1)
+    assert a.lookup("A", "S", recording_id="gone") == dict(EMPTY, requests=0)
+    assert len(s.calls) == 1
+
+
+def test_cached_answers_expire_so_long_lived_retries_can_recover(tmp_path):
+    """4850240801: "nothing found" and recording answers are refreshed after their TTL."""
+    import kexp.mb_assist as mba
+    clock = _UtcClock()
+    search_hit = {"recordings": [
+        {"id": "rec-1", "title": "S", "artist-credit": [{"name": "A", "artist": {"name": "A"}}]}]}
+    mb = FakeMB({"/recording": {"recordings": []}})
+    a = _assist(tmp_path, mb, now=clock)
+    assert a.lookup("A", "S")["isrcs"] == []
+    clock.t += timedelta(days=mba.NEGATIVE_TTL_DAYS - 1)
+    assert a.lookup("A", "S")["requests"] == 0                   # fresh: no request
+    clock.t += timedelta(days=2)                                 # past the negative TTL
+    mb.responses.update({"/recording": search_hit, "/recording/rec-1": _rec_body()})
+    assert a.lookup("A", "S")["isrcs"] == ["I1"]                 # MB now knows it
+    n = len(mb.calls)
+    clock.t += timedelta(days=mba.POSITIVE_TTL_DAYS - 1)
+    assert a.lookup("A", "S")["requests"] == 0
+    assert a.lookup("A", "S", recording_id="rec-1")["requests"] == 0
+    clock.t += timedelta(days=2)                                 # past the positive TTL
+    mb.responses["/recording/rec-1"] = _rec_body(isrcs=["I1", "I2"])
+    assert a.lookup("A", "S", recording_id="rec-1")["isrcs"] == ["I1", "I2"]
+    assert len(mb.calls) == n + 1
+
+
+def test_title_search_requires_every_co_artist(tmp_path):
+    """4850240811: a solo-A recording is not the identity of "A with B"."""
+    search = {"recordings": [
+        {"id": "solo", "title": "Song", "artist-credit": [{"name": "A", "artist": {"name": "A"}}]},
+        {"id": "duet", "title": "Song", "artist-credit": [
+            {"name": "A", "artist": {"name": "A"}, "joinphrase": " & "},
+            {"name": "B", "artist": {"name": "B"}}]}]}
+    mb = FakeMB({"/recording": search,
+                 "/recording/solo": _rec_body(id="solo", isrcs=["SOLO1"]),
+                 "/recording/duet": _rec_body(id="duet", isrcs=["DUET1"])})
+    out = _assist(tmp_path, mb).lookup("A with B", "Song")
+    assert out["recording_id"] == "duet" and out["isrcs"] == ["DUET1"]
+
+    mb2 = FakeMB({"/recording": {"recordings": search["recordings"][:1]},
+                  "/recording/solo": _rec_body(id="solo", isrcs=["SOLO1"])})
+    out2 = _assist(tmp_path / "x", mb2).lookup("A with B", "Song")
+    assert out2["isrcs"] == [] and out2["recording_id"] is None
+    assert [c[0] for c in mb2.calls] == ["/recording"]           # solo never fetched
+
+
+def test_title_search_without_co_artists_still_accepts_the_primary(tmp_path):
+    search = {"recordings": [
+        {"id": "rec-1", "title": "Song", "artist-credit": [{"name": "The A", "artist": {"name": "The A"}}]}]}
+    mb = FakeMB({"/recording": search, "/recording/rec-1": _rec_body()})
+    assert _assist(tmp_path, mb).lookup("A", "Song")["recording_id"] == "rec-1"
+
+
+def test_supplied_recording_id_is_still_trusted_for_collaborations(tmp_path):
+    mb = FakeMB({"/recording/solo": _rec_body(id="solo", isrcs=["SOLO1"])})
+    out = _assist(tmp_path, mb).lookup("A with B", "Song", recording_id="solo")
+    assert out["isrcs"] == ["SOLO1"] and out["recording_id"] == "solo"
+
+
+def test_recording_cache_is_per_primary_artist(tmp_path):
+    """4850240817: B must not inherit the aliases extracted for A."""
+    body = {"id": "r", "isrcs": [], "artist-credit": [
+        {"name": "A", "artist": {"name": "A", "aliases": [{"name": "A Official"}]},
+         "joinphrase": " & "},
+        {"name": "B", "artist": {"name": "B", "aliases": [{"name": "B Alias"}]}}]}
+    mb = FakeMB({"/recording/r": body})
+    a = _assist(tmp_path, mb)
+    assert a.lookup("A", "S", recording_id="r")["aliases"] == ["A Official"]
+    assert a.lookup("B", "S", recording_id="r")["aliases"] == ["B Alias"]
+    assert len(mb.calls) == 2
+    # and a fresh process reading the persisted cache keeps them apart
+    b = _assist(tmp_path, FakeMB())
+    assert b.lookup("B", "S", recording_id="r")["aliases"] == ["B Alias"]
+    assert b.lookup("A", "S", recording_id="r")["aliases"] == ["A Official"]

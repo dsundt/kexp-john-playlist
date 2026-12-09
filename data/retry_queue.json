@@ -2284,6 +2284,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "hot chip and peter gabriel|cape cod kwassa kwassa": {
+   "key": "hot chip and peter gabriel|cape cod kwassa kwassa",
+   "artist": "Hot Chip & Peter Gabriel",
+   "song": "Cape Cod Kwassa Kwassa",
+   "first_seen": "2026-12-09T08:20:10.650913-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T08:20:10.650913-08:00",
+   "airdate": "2026-12-09T08:03:04-08:00",
+   "recording_id": "5ee374f0-456b-46c1-b72a-105c467486b0",
+   "source": "live"
+  },
   "hot chip feat beth ditto|me in your head": {
    "key": "hot chip feat beth ditto|me in your head",
    "artist": "Hot Chip feat. Beth Ditto",

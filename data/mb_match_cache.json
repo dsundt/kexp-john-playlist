@@ -3136,5 +3136,42 @@
   "first_release_date": "1972-09-19",
   "recording_id": "90982229-060f-4088-95d9-4509d9d4311d",
   "_at": "2026-12-09T16:10:10.362255+00:00"
+ },
+ "rec:b1dddcd9-1052-4bd1-a9f2-ba13d4bcd0cd|bruce springsteen": {
+  "isrcs": [
+   "USSM18700365"
+  ],
+  "aliases": [
+   "Bruce Frederick Joseph Springsteen",
+   "Bruce Springteen",
+   "The Boss"
+  ],
+  "length_ms": 311000,
+  "first_release_date": "1987-09-30",
+  "recording_id": "b1dddcd9-1052-4bd1-a9f2-ba13d4bcd0cd",
+  "_at": "2026-12-09T16:20:51.018157+00:00"
+ },
+ "rec:5ee374f0-456b-46c1-b72a-105c467486b0|hot chip": {
+  "isrcs": [],
+  "aliases": [
+   "Hotchip",
+   "ホット・チップ"
+  ],
+  "length_ms": 253426,
+  "first_release_date": "2008",
+  "recording_id": "5ee374f0-456b-46c1-b72a-105c467486b0",
+  "_at": "2026-12-09T16:20:53.462509+00:00"
+ },
+ "rec:9a2bef96-d790-48a1-bdb2-e0107c116a6c|hamilton leithauser": {
+  "isrcs": [
+   "USYAH1600114"
+  ],
+  "aliases": [
+   "James Hamilton Leithauser"
+  ],
+  "length_ms": 248360,
+  "first_release_date": "2016-09-23",
+  "recording_id": "9a2bef96-d790-48a1-bdb2-e0107c116a6c",
+  "_at": "2026-12-09T16:20:55.044958+00:00"
  }
 }

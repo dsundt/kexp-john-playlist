@@ -4777,5 +4777,27 @@
   "first_release_date": "1994-10-18",
   "recording_id": "a4d196a9-8e29-4d12-94a5-da3235296241",
   "_at": "2026-12-09T17:42:44.729875+00:00"
+ },
+ "rec:0134772f-ffeb-4d94-b9fe-38b90e39602a|benjamin gibbard": {
+  "isrcs": [],
+  "aliases": [
+   "Ben Gibbard",
+   "Benjamin D. Gibbard"
+  ],
+  "length_ms": null,
+  "first_release_date": "2003-01-24",
+  "recording_id": "0134772f-ffeb-4d94-b9fe-38b90e39602a",
+  "_at": "2026-12-09T17:52:07.279615+00:00"
+ },
+ "q:benjamin gibbard|they dont know": {
+  "isrcs": [],
+  "aliases": [
+   "Ben Gibbard",
+   "Benjamin D. Gibbard"
+  ],
+  "length_ms": null,
+  "first_release_date": "2003-01-24",
+  "recording_id": "0134772f-ffeb-4d94-b9fe-38b90e39602a",
+  "_at": "2026-12-09T17:52:07.284556+00:00"
  }
 }

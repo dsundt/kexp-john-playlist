@@ -410,6 +410,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "benjamin gibbard|they dont know": {
+   "key": "benjamin gibbard|they dont know",
+   "artist": "Benjamin Gibbard",
+   "song": "They Don't Know",
+   "first_seen": "2026-12-09T09:52:04.377109-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T09:52:04.377109-08:00",
+   "airdate": "2026-12-09T09:48:39-08:00",
+   "recording_id": null,
+   "source": "live"
+  },
   "berliner philharmoniker|symphony no 35 in d major k 385 haffner iii minuetto": {
    "key": "berliner philharmoniker|symphony no 35 in d major k 385 haffner iii minuetto",
    "artist": "Berliner Philharmoniker",

@@ -37,6 +37,97 @@ def _ledger_songs():
 
 
 # --------------------------------------------------------------------------- #
+# 4850240825: the matcher (and the retry queue) get KEXP's original title
+# --------------------------------------------------------------------------- #
+def test_live_version_play_is_not_matched_to_the_studio_track(world):
+    studio = make_track("spSTUDIO0001", "Band L", "Song")
+    world.catalog.append(studio)
+    world.plays.append(make_play("t1", "Band L", "Song (Live)", THU, 8, 50))
+
+    run(world, at(THU, 8, 55))                       # real matcher, MB assist off
+
+    assert world.playlist_posts() == []              # studio version vetoed
+    q = RetryQueue.load(pipeline.RETRY_QUEUE_PATH, not_found_path=pipeline.LOG_NOT_FOUND,
+                        now=NOW)
+    assert [e["song"] for e in q.entries.values()] == ["Song (Live)"]
+    with open(pipeline.LOG_NOT_FOUND, encoding="utf-8", newline="") as f:
+        assert [r["song"] for r in csv.DictReader(f)] == ["Song (Live)"]
+
+
+def test_plain_title_play_still_matches_and_displays_clean(world):
+    t = make_track("spPLAIN00001", "Band L", "Song")
+    world.catalog.append(t)
+    world.plays.append(make_play("t1", "Band L", "Song", THU, 8, 50))
+    run(world, at(THU, 8, 55))
+    assert [x["id"] for x in world.playlist] == ["spPLAIN00001"]
+    assert feed_titles() == ["Band L — Song"]
+
+
+# --------------------------------------------------------------------------- #
+# 4850240831: a failed window rolls back its speculative membership
+# --------------------------------------------------------------------------- #
+def test_failed_queue_save_does_not_leave_speculative_membership(world):
+    t = make_track("spHIGH000001", "Band H", "Hit")
+    world.catalog.append(t)
+    mon = "2026-07-20"
+    world.plays += [make_play("p1", "Band H", "Hit", mon, 8, 0),
+                    make_play("p2", "Nobody", "Nothing", mon, 8, 10),
+                    make_play("p3", "Band H", "Hit", THU, 8, 0)]
+    kx = KexpClient(world)
+    config = pipeline.Config.from_env(dict(BASE_ENV))
+    opts = pipeline.options_from_env(BASE_ENV)
+    membership = pipeline.build_membership([])
+
+    real_save = RetryQueue.save
+
+    def boom(self, path=None):
+        raise OSError("disk full")
+
+    RetryQueue.save = boom
+    try:
+        s1, e1 = pipeline.show_window(at(mon, 8).date())
+        with pytest.raises(OSError):
+            pipeline.process_window(kx, world, "tok", config, s1, e1, set(), membership,
+                                    dry_run=False, opts=opts, now_pt=NOW,
+                                    sinks=pipeline.CATCHUP_SINKS, added_via="sweep")
+    finally:
+        RetryQueue.save = real_save
+    assert membership == (set(), set(), set())       # rolled back
+
+    s2, e2 = pipeline.show_window(at(THU, 8).date())
+    seen = set()
+    res = pipeline.process_window(kx, world, "tok", config, s2, e2, seen, membership,
+                                  dry_run=False, opts=opts, now_pt=NOW,
+                                  sinks=pipeline.CATCHUP_SINKS, added_via="sweep")
+    assert res.skipped_present == 0
+    assert [c["id"] for c in res.candidates] == ["spHIGH000001"]
+    assert "jr::p3" not in seen                      # not marked seen before its insert
+
+
+# --------------------------------------------------------------------------- #
+# 4850240886: a near-miss-only day still gets the email
+# --------------------------------------------------------------------------- #
+def test_email_is_sent_when_today_has_only_near_misses(world):
+    FakeSMTP.sent = []
+    pipeline.ensure_dirs()
+    pipeline.log_near_miss("Beck", "Odd Song", "Beck — Odd Song (Sometimes)", "spX",
+                           "unclassified_decoration", now_pt=NOW)
+    opts = pipeline.options_from_env(BASE_ENV)
+    sent, why = pipeline.maybe_send_email(_email_cfg(), {"keys": [], "flags": {}}, [],
+                                          now_pt=NOW, opts=opts, smtp_factory=FakeSMTP)
+    assert sent, why
+    assert "Needs a look" in FakeSMTP.sent[0].get_content()
+
+
+def test_email_is_skipped_with_neither_rows_nor_near_misses(world):
+    pipeline.ensure_dirs()
+    opts = pipeline.options_from_env(BASE_ENV)
+    sent, why = pipeline.maybe_send_email(_email_cfg(), {"keys": [], "flags": {}}, [],
+                                          now_pt=NOW, opts=opts, smtp_factory=FakeSMTP)
+    assert not sent and why == "No rows for today"
+
+
+# --------------------------------------------------------------------------- #
 # 4850240892: legacy unquoted not_found.csv rows
 # --------------------------------------------------------------------------- #
 def _write_nf(path, text):

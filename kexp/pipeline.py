@@ -590,7 +590,24 @@ def process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
 
     `membership` is the (ids, isrcs, safe_keys) tuple; it is mutated in place so
     later plays/windows in the same run also skip just-produced candidates.
+    If the window raises (e.g. the retry-queue save fails) those speculative
+    additions are rolled back: its candidates will never be committed, so a
+    later window must not treat their tracks as already in the playlist.
     """
+    before = tuple(set(x) for x in membership)
+    try:
+        return _process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
+                               membership, dry_run=dry_run, opts=opts, now_pt=now_pt,
+                               sinks=sinks, added_via=added_via, assist=assist)
+    except BaseException:
+        for live, saved in zip(membership, before):
+            live.clear()
+            live.update(saved)
+        raise
+
+
+def _process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
+                    membership, *, dry_run, opts, now_pt, sinks, added_via, assist):
     plays = kx.fetch_plays(start_pt.isoformat(), end_pt.isoformat())
 
     search_fn = _make_search_fn(session, token)
@@ -612,7 +629,11 @@ def process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
 
     for p in jplays:
         artist = (p.get("artist") or "").strip()
-        song = clean_title(p.get("song") or "")
+        # The matcher, the logs and the retry queue get KEXP's ORIGINAL title:
+        # "Song (Live)" must reach the version-aware matcher (and a later retry)
+        # intact. The cleaned title is display-only (feed / daily CSV).
+        raw_song = (p.get("song") or "").strip()
+        song = clean_title(raw_song)
 
         key = play_key(p)
         if key in seen_keys:
@@ -620,14 +641,14 @@ def process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
 
         res.examined += 1
         try:
-            m = _match_play(search_fn, assist, artist, song, p.get("recording_id"))
+            m = _match_play(search_fn, assist, artist, raw_song, p.get("recording_id"))
         except requests.HTTPError as e:
             code = getattr(e.response, "status_code", "?")
-            _log_nf(sinks, artist, song, f"spotify_http_{code}", now_pt)
+            _log_nf(sinks, artist, raw_song, f"spotify_http_{code}", now_pt)
             res.errors += 1
             continue
         except Exception:
-            _log_nf(sinks, artist, song, "spotify_search_error", now_pt)
+            _log_nf(sinks, artist, raw_song, "spotify_search_error", now_pt)
             res.errors += 1
             continue
 
@@ -637,23 +658,26 @@ def process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
         if confidence == "review" and tr:
             # Possible match, NOT added: surface it for a human; the retry queue
             # re-checks it on its backoff schedule (or an owner override decides).
+            # Logged and queued under the original title, so an owner override
+            # written from near_misses.csv has the queue entry's key.
             if sinks.not_found_log:
-                log_near_miss(artist, song, _near_miss_candidate_str(tr, artist, song),
+                log_near_miss(artist, raw_song,
+                              _near_miss_candidate_str(tr, artist, raw_song),
                               tr.get("id"), m.get("reason") or "", now_pt=now_pt)
-            _log_nf(sinks, artist, song, "near_miss", now_pt)
+            _log_nf(sinks, artist, raw_song, "near_miss", now_pt)
             seen_keys.add(key)
             res.near_misses += 1
             if track_queue:
-                to_enqueue.append((p, artist, song, "review",
-                                   _best_candidate(tr, m, artist, song)))
+                to_enqueue.append((p, artist, raw_song, "review",
+                                   _best_candidate(tr, m, artist, raw_song)))
             continue
 
         if confidence != "high" or not tr:
-            _log_nf(sinks, artist, song, "not_found", now_pt)
+            _log_nf(sinks, artist, raw_song, "not_found", now_pt)
             seen_keys.add(key)
             res.not_found += 1
             if track_queue:
-                to_enqueue.append((p, artist, song, "pending", None))
+                to_enqueue.append((p, artist, raw_song, "pending", None))
             continue
 
         # Add-time dedupe: skip anything already in the playlist.
@@ -1497,15 +1521,16 @@ def maybe_send_email(config, seen, near_report, *, now_pt, opts, smtp_factory=sm
         return False, "Already sent today"
 
     rows = read_daily_rows(now_pt.date())
-    if not rows and not opts.email_test_mode:
+    # A day whose only results need a look still gets the email.
+    near_misses = audit_mod.read_near_misses(NEAR_MISSES_PATH, now_pt.date())
+    if not rows and not near_misses and not opts.email_test_mode:
         return False, "No rows for today"
 
     date_str = now_pt.date().isoformat()
     subject, body = emailer.render_daily(rows, near_report, date_str=date_str,
                                          prefix=config.mail_subject_prefix,
                                          anomalies=_todays_anomalies(now_pt),
-                                         near_misses=audit_mod.read_near_misses(
-                                             NEAR_MISSES_PATH, now_pt.date()),
+                                         near_misses=near_misses,
                                          retry_stats=retry_stats)
     if opts.email_test_mode:
         subject = "[TEST] " + subject

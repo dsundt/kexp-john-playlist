@@ -209,17 +209,11 @@ jobs:
           # Rebase-safe push: another run (or a person) may have pushed meanwhile.
           # --autostash: unstaged tracked changes (e.g. seen.json in a dry-run dispatch)
           # would otherwise make `pull --rebase` refuse to run.
-          for attempt in 1 2 3; do
-            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
-              echo "Pushed on attempt ${attempt}."
-              exit 0
-            fi
-            echo "Push attempt ${attempt} failed."
-            git rebase --abort 2>/dev/null || true
-            if [ "${attempt}" -lt 3 ]; then sleep $((attempt * 10)); fi
-          done
-          echo "Failed to push after 3 attempts." >&2
-          exit 1
+          # If the rebase stops on conflicts (concurrent runs touching the same data
+          # files), scripts/merge_state_conflicts.py resolves them by semantic union and
+          # continues the rebase, so this run's state is never lost. Up to 3 attempts,
+          # each with a fresh fetch and a short sleep between them.
+          python3 scripts/merge_state_conflicts.py push "${GITHUB_REF_NAME}"
 
       - name: Upload artifacts (feed & data snapshot)
         if: always()

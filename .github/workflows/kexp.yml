@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "live = normal tick, sweep = force the post-show sweep, recover = replay past show days"
+        description: "live = normal tick, sweep = force the post-show sweep, recover = replay past show days, retry = work the standing retry queue (data/retry_queue.json) now, including historic entries"
         type: choice
-        options: [live, sweep, recover]
+        options: [live, sweep, recover, retry]
         default: live
       recover_from:
         description: "recover mode: first show day, YYYY-MM-DD"
@@ -23,12 +23,16 @@ on:
         description: "recover mode: max show days processed per run"
         type: string
         default: "30"
+      retry_max:
+        description: "retry mode (and every normal tick): max due retry-queue entries re-matched per run"
+        type: string
+        default: "40"
       canary:
-        description: "recover mode: perform exactly one real insertion, verify its position, then stop"
+        description: "recover and retry modes: perform exactly one real insertion, verify its position, then stop"
         type: boolean
         default: false
       dry_run:
-        description: "manual runs only: do not touch the playlist (recover mode then only writes data/recovery_plan.json)"
+        description: "manual runs only: do not touch the playlist (recover and retry modes then only write data/recovery_plan.json or data/retry_plan.json)"
         type: boolean
         default: true
 
@@ -106,11 +110,15 @@ jobs:
           FEED_MAX_ITEMS: "200"  # max items kept in docs/feed.xml
 
           # Run mode (workflow_dispatch inputs; scheduled runs are always "live")
-          RUN_MODE: ${{ inputs.mode || 'live' }}  # live | sweep | recover
+          RUN_MODE: ${{ inputs.mode || 'live' }}  # live | sweep | recover | retry
           RECOVER_FROM: ${{ (inputs.mode == 'recover' && inputs.recover_from) || '' }}  # first show day to replay
           RECOVER_TO: ${{ (inputs.mode == 'recover' && inputs.recover_to) || '' }}      # last show day (empty = previous weekday)
           RECOVER_MAX_DAYS: ${{ inputs.recover_max_days || '30' }}  # show days processed per run (bounded)
           RECOVER_CANARY: ${{ inputs.canary && '1' || '0' }}        # "1" = one real insert, verify position, stop
+          RETRY_MAX: ${{ inputs.retry_max || '40' }}                # due retry-queue entries re-matched per run (bounded)
+
+          # MusicBrainz match assist (ISRC / artist-alias fallback, cached in data/mb_match_cache.json)
+          MB_ASSIST: "1"              # "0" disables it
 
           # Post-show sweep (re-walks today's 07:00-10:00 PT show; Mondays also the previous 7 days)
           SWEEP_AFTER_HOUR_PT: "10"   # sweep once per weekday after 10:05 AM PT
@@ -170,9 +178,10 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           if [ "${DISPATCH_DRY_RUN}" = "1" ]; then
-            # Manual dry run: commit nothing except the recovery plan.
-            echo "Dry-run dispatch: staging only data/recovery_plan.json."
+            # Manual dry run: commit nothing except the recovery and retry plans.
+            echo "Dry-run dispatch: staging only data/recovery_plan.json and data/retry_plan.json."
             if [ -f data/recovery_plan.json ]; then git add data/recovery_plan.json; fi
+            if [ -f data/retry_plan.json ]; then git add data/retry_plan.json; fi
           else
             # Stage files only if they exist
             [ -f docs/feed.xml ] && git add docs/feed.xml
@@ -181,7 +190,9 @@ jobs:
             [ -f data/not_found.csv ] && git add data/not_found.csv
             git add data/daily || true
             for f in data/ledger.jsonl data/release_dates.json data/release_anomalies.jsonl \
-                     data/coverage.json data/recovery_plan.json data/release_overrides.json; do
+                     data/coverage.json data/recovery_plan.json data/release_overrides.json \
+                     data/near_misses.csv data/retry_plan.json data/retry_queue.json \
+                     data/match_overrides.json data/mb_match_cache.json; do
               if [ -f "$f" ]; then git add "$f"; fi
             done
             # The pending-output journal is deleted once reconciled: stage removals too.
@@ -225,6 +236,11 @@ jobs:
             data/release_anomalies.jsonl
             data/coverage.json
             data/recovery_plan.json
+            data/retry_plan.json
+            data/retry_queue.json
+            data/match_overrides.json
+            data/near_misses.csv
+            data/mb_match_cache.json
             data/release_overrides.json
             data/pending_outputs.json
           if-no-files-found: ignore

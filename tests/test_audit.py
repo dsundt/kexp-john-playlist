@@ -136,6 +136,44 @@ def test_successful_non_john_plays_do_not_count(world, config, alerts):
     assert alerts == []
 
 
+def test_audit_day_counts_near_misses_logged_on_that_pt_day(world, tmp_path):
+    ten_plays(world)
+    nm = tmp_path / "nm.csv"
+    nm.write_text(
+        "timestamp,artist,song,candidate,spotify_id,reason\n"
+        f"{WED_S}T08:00:00-07:00,A,S,C,id1,missing_co_artist\n"
+        f'{WED_S}T23:30:00-07:00,"A, B",S2,C2,id2,title_near_miss\n'
+        "2026-07-23T08:00:00-07:00,A,S3,C3,id3,title_near_miss\n"
+        f"{WED_S}T23:00:00-10:00,A,S4,C4,id4,title_near_miss\n",   # 02:00 PT Thursday
+        encoding="utf-8")
+    r = audit.audit_day(KexpClient(world), WED, set(), skip_host_check=True,
+                        near_misses_path=str(nm))
+    assert r["near_misses"] == 2          # rows 3 and 4 fall on Thursday (PT)
+    r2 = audit.audit_day(KexpClient(world), WED, set(), skip_host_check=True,
+                         near_misses_path=str(tmp_path / "missing.csv"))
+    assert r2["near_misses"] == 0
+
+
+def test_coverage_json_persists_the_near_miss_count(world, config, alerts, tmp_path):
+    ten_plays(world)
+    nm = tmp_path / "nm.csv"
+    nm.write_text("timestamp,artist,song,candidate,spotify_id,reason\n"
+                  f"{WED_S}T08:00:00-07:00,A,S,C,id1,missing_co_artist\n",
+                  encoding="utf-8")
+    r = audit.run_coverage_audit(KexpClient(world), config, WED, keys(world, 10),
+                                 skip_host_check=True, near_misses_path=str(nm))
+    assert r["near_misses"] == 1
+    assert json.load(open("data/coverage.json"))[WED_S]["near_misses"] == 1
+    assert audit.latest_coverage()["near_misses"] == 1
+
+
+def test_read_near_misses_tolerates_missing_and_garbage(tmp_path):
+    assert audit.read_near_misses(str(tmp_path / "none.csv")) == []
+    bad = tmp_path / "bad.csv"
+    bad.write_bytes(b"\xff\xfe\x00garbage")
+    assert audit.read_near_misses(str(bad), WED) == []
+
+
 def test_save_result_keeps_only_last_keep_days(tmp_path):
     path = str(tmp_path / "coverage.json")
     start = date(2026, 1, 1)

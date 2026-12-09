@@ -41,6 +41,38 @@ def test_no_anomaly_section_without_anomalies():
         assert "needs a look" not in body
 
 
+def test_near_miss_section_rendered_and_capped():
+    nm = [{"artist": f"A{i}", "song": f"S{i}", "candidate": f"C{i} — T{i}",
+           "reason": "missing_co_artist"} for i in range(25)]
+    _, body = render_daily([], [], date_str="2026-07-23", prefix="KEXP", near_misses=nm)
+    assert "Needs a look — possible matches NOT added:" in body
+    assert "- A0 — S0 -> C0 — T0 (missing_co_artist)" in body
+    assert "A19 — S19" in body and "A20 — S20" not in body
+    assert "(+5 more in data/near_misses.csv)" in body
+
+
+def test_no_near_miss_section_without_near_misses():
+    for nm in (None, []):
+        _, body = render_daily([], [], date_str="2026-07-23", prefix="KEXP", near_misses=nm)
+        assert "Needs a look" not in body
+
+
+def test_retry_queue_line_rendered_only_with_stats():
+    stats = {"total": 12, "pending": 9, "review": 3, "due": 4, "historic": 8}
+    _, body = render_daily([], [], date_str="2026-07-23", prefix="KEXP", retry_stats=stats)
+    assert "Retry queue: 12 waiting (3 need a look)" in body
+    for none in (None, {}):
+        _, body = render_daily([], [], date_str="2026-07-23", prefix="KEXP", retry_stats=none)
+        assert "Retry queue" not in body
+
+
+def test_retry_line_follows_the_near_miss_section():
+    nm = [{"artist": "A", "song": "S", "candidate": "C", "reason": "missing_co_artist"}]
+    _, body = render_daily([], [], date_str="2026-07-23", prefix="KEXP", near_misses=nm,
+                           retry_stats={"total": 1, "review": 1})
+    assert body.index("Needs a look") < body.index("Retry queue: 1 waiting (1 need a look)")
+
+
 def test_near_dupe_section_appears_only_when_report_nonempty():
     report = [
         {

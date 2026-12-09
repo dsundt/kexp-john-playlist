@@ -95,11 +95,13 @@ class MusicBrainz:
                 break
             code = r.status_code
             if code == 200:
+                # A 200 whose body is not a JSON object is a protocol failure,
+                # not a definitive "nothing found": flag it so nobody caches it.
                 try:
                     body = r.json()
                 except ValueError:
-                    return None
-                return body if isinstance(body, dict) else None
+                    return self._finish(None, True)
+                return body if isinstance(body, dict) else self._finish(None, True)
             if code == 404:
                 return None
             if code in (503, 429):

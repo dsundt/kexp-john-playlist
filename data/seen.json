@@ -6529,6 +6529,9 @@
     "recover_done_2026-01-27": true,
     "recover_done_2026-01-28": true,
     "recover_done_2026-01-29": true,
-    "recover_done_2026-01-30": true
+    "recover_done_2026-01-30": true,
+    "email_sent_2026-12-09": true,
+    "dedupe_done_2026-12-09": true,
+    "reorder_done_2026-12-09": true
   }
 }

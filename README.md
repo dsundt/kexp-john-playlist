@@ -43,8 +43,12 @@ Every 10 minutes (gated to the show hours) the pipeline:
    (`RUN_MODE=sweep`) before `SWEEP_AFTER_*` processes what has aired but does not set the
    flag, so the scheduled post-show sweep still runs. The sweep ends with the coverage
    audit (below).
+   **Retry queue** — right after the sweep, up to `RETRY_MAX` due entries of the standing
+   retry queue (plays that were not matched or only near-matched earlier) are re-matched
+   (see *Retry queue*).
 5. **Email** — after 10:10 AM PT on weekdays, sends one daily summary, including a short
-   "needs a look" list of release-date anomalies.
+   "needs a look" list of release-date anomalies and a "Needs a look — possible matches NOT
+   added" section of today's near misses (see *Matching*).
 6. **Dedupe** (after 10:25 AM PT) — snapshot-guarded, URI-based `DELETE` of duplicates
    with kept exact-URI copies re-added; **never** a full-replace/truncate.
 7. **Reorder check** (after 10:20 AM PT; see *Reorder is repair-only*) — runs last so it
@@ -54,6 +58,77 @@ Every 10 minutes (gated to the show hours) the pipeline:
 
 The whole run is wrapped in a failure-alert email that re-raises so a failed run
 still shows red in GitHub Actions.
+
+### Matching (`kexp/matching.py`, `kexp/mb_assist.py`)
+
+Each play is matched like a record-linkage problem: parse → gather candidates by layered
+queries (strictest first) → score every candidate once on one scale → three-way decision.
+
+```text
+KEXP play ─ L0 parse ─► primary artist, co-/featured artists, core title, version flags
+   │
+   ├─ L1  identity     MusicBrainz recording (KEXP recording_id) → ISRCs → Spotify `isrc:<code>`
+   ├─ L2  structured   `artist:{artist} track:{song}` (always first), `track:"{core}" artist:"{primary}"`
+   ├─ L3  unstructured `{artist} {song}`, then the accent-folded / decoration-stripped form
+   └─ L1b/L2b          only if still no HIGH: MusicBrainz title search → ISRCs, artist aliases
+ candidates are de-duplicated by Spotify id and scored ONCE by `score_candidate()`
+```
+
+The KEXP artist is split into a primary artist plus co-artists (`&`, `and`, `x`, `vs`, `,`,
+`/`) and featured artists (`feat.`, `ft.`, `featuring`); `with`/`w/` are co-artists. Accents,
+curly quotes and `&`/`and` are folded away. A candidate's credited names include the names
+inside title decorations such as `(feat. X)`, but those never stand in for the primary artist.
+Titles are compared exactly, then after removing standard decorations (`feat.`, `Remastered`,
+`Radio Edit`, `from "…"`, a year), then with a strict spelling-variant fuzzy rule (same word
+count, never a different word). A candidate that adds remix / live / acoustic / demo /
+instrumental / karaoke / cover / version wording the play did not have is vetoed, and so is a
+studio candidate for a play that is itself a live/session version, a karaoke/tribute
+candidate, zero artist overlap, a different title word set, or an album that predates the
+recording's first release.
+
+**Scoring and decision.** `score = 0.5·artist_tier + 0.5·title_tier` (+0.05 when the
+MusicBrainz length agrees within 3 s, −0.15 when it is off by more than 15 s), clipped to
+[0, 1]; an ISRC match with the primary artist scores 1.0. Thresholds, weights and tier
+scores live in ONE constant block at the top of `kexp/matching.py`:
+
+| Decision | Score | Meaning | Action |
+| --- | --- | --- | --- |
+| `high` | `≥ HIGH` (0.90) | Every co-artist and the primary are credited and the title is exact, decoration-only or a spelling variant (`isrc`, `exact_title`, `decorated_title`, `fuzzy_title`) | Added to the playlist |
+| `review` | `REVIEW` (0.70) `≤ s < HIGH` | Only some artists credited (`missing_co_artist`, `secondary_artist_only`, `artist_token_overlap`), an unclassified title decoration (`unclassified_decoration`), or a duration mismatch | **Not added**; `data/near_misses.csv`, the daily email, the retry queue |
+| `none` | `< REVIEW` | `no_candidates` or `no_acceptable_candidate` | Not added; `data/not_found.csv`, the retry queue |
+
+With these numbers no non-`full` artist tier and no `unclassified` title can reach `HIGH`
+even with the duration bonus (unit-tested). Wrong adds are worse than misses, so only `high`
+ever reaches the playlist. A Spotify search error is never marked seen and never queued.
+
+**Budgets.** At most **6** Spotify searches and **3** MusicBrainz requests per play; querying
+stops as soon as a candidate scores 1.0. Identical queries are sent once; 429 responses are
+retried by the shared HTTP helper (`Retry-After` honoured).
+
+**Re-calibrating.** `scripts/matching_eval.py` runs the matcher over the labelled gold file
+`tests/fixtures/matching_gold.json` and prints precision, recall, review rate, per-layer yield
+and every wrong accept; `--sweep` shows precision/recall for `HIGH` in 0.80–1.00 and `--strict`
+exits non-zero below 99% precision or on any wrong accept. Add every new failure to the gold
+file first, change the constants, then re-run the eval and `pytest`.
+
+**Near misses.** A `review` result is appended to `data/near_misses.csv`
+(`timestamp,artist,song,candidate,spotify_id,reason`; `candidate` is `Artist — Title`),
+also logged to `data/not_found.csv` with reason `near_miss`, marked seen, and queued for
+retry with status `review`. The daily email lists today's near misses under "Needs a look —
+possible matches NOT added:" (first 20, then `(+N more in data/near_misses.csv)`), and
+`data/coverage.json` records a `near_misses` count per audited day. To accept one, put its
+Spotify id in `data/match_overrides.json` (see *Retry queue*) or add the track by hand.
+
+**MusicBrainz assist** (`kexp/mb_assist.py`). Used by L1 (when KEXP supplies a
+`recording_id`) and, only for a play still without a `high`, by L1b/L2b. It resolves the
+MusicBrainz recording with at most 2 requests, takes its ISRCs, length, first release date
+and up to 3 alternative spellings of the primary artist (credit name, reversed sort name such
+as "Sakamoto, Ryuichi" → "Ryuichi Sakamoto", aliases; Latin script first). It shares the
+release-date resolver's single throttled MusicBrainz client (1 request/second). Answers,
+including a definitive "nothing found", are cached in `data/mb_match_cache.json`; failures
+are never cached and never raise: after 2 consecutive failures the assist switches itself
+off for the rest of the run and matching simply continues on Spotify alone. Set
+`MB_ASSIST=0` to disable it. Dry runs keep the cache in memory only.
 
 ### Sorted insertion by release date
 
@@ -170,7 +245,7 @@ Append-only, one JSON object per **added or recovered** track, de-duplicated by
 | `kexp_track_id` | KEXP track id of the play |
 | `artist`, `song` | As played on KEXP |
 | `first_aired_at` | ISO timestamp (with offset) of the play |
-| `added_via` | `live`, `sweep` or `recovery` |
+| `added_via` | `live`, `sweep`, `recovery` or `retry` |
 | `release_date`, `release_date_source`, `release_date_precision` | Chosen date, where it came from, `year`/`month`/`day` |
 | `release_version` | `original` or `distinct_version` |
 | `kexp_recording_id`, `kexp_release_group_id`, `kexp_artist_ids` | MusicBrainz ids from KEXP |
@@ -213,10 +288,84 @@ is 0. Scheduled runs always add (they are never dry runs). A manual dry run neve
 state except `data/recovery_plan.json` (live/sweep paths can still mark plays seen without
 adding them, so persisting that would skip those songs forever).
 
+### Retry queue (`data/retry_queue.json`, `kexp/retry_queue.py`)
+
+Nothing is ever dropped. Every play that could not be placed with confidence — `none` and
+`review` results — is kept in a standing queue and retried on a backoff schedule, because a
+song that is missing from Spotify today may appear later, and a better matcher or a MusicBrainz
+answer may place it tomorrow. A Spotify *error* is not queued (it is simply never marked
+seen, so the sweep retries it). `data/not_found.csv` remains an append-only audit log for
+humans; the queue is the source of truth for retries.
+
+* **Entry fields** (one per folded `artist|song` key): `first_seen`, `last_tried`,
+  `attempts`, `last_layer_reached`, `status` (`pending` | `review`), `best_candidate`
+  (`spotify_id`, `uri`, `name`, `artist`, `score`, `reason`), `next_retry_at`, `airdate`,
+  `recording_id`, `source` (`live`, `sweep`, `recovery`, `backfill` or `not_found_csv`).
+* **Seeding.** The first time the queue is loaded without a file it is seeded from
+  `data/not_found.csv` (idempotently, source `not_found_csv`, "historic"). A corrupt or
+  wrong-shaped queue file self-heals the same way. Writes are atomic.
+* **Backoff.** After each unsuccessful try: 1, 3, 7, 14 then 30 days; then every 30 days
+  until 12 months after `first_seen`; afterwards yearly. An entry is never dropped; it leaves
+  the queue only when its track is inserted, is found already in the playlist, or the owner
+  rejects it. Resolved entries survive only in the ledger (`added_via: "retry"`).
+* **When it runs.** At the end of every normal (non-dry) tick, after the live window and the
+  sweep and before the email, at most `RETRY_MAX` (default `40`) due entries are re-matched,
+  so retries never starve new plays. A failure of the retry pass is logged and counted
+  (`counts.retry.error`) but never aborts the tick and never marks anything seen. The daily
+  email gets one line, `Retry queue: N waiting (M need a look)`, and `data/heartbeat.json`
+  carries `retry_queue` stats.
+* **Feed rules.** A retry that lands a play aired *today* follows the normal live rules (feed
+  item, daily CSV, ledger). Older ones are inserted feed-silent (ledger only).
+* **Resolved only after a successful insert.** An entry is removed only if its insert POST
+  succeeded (`commit_adds` marks it); if a POST fails the entry stays (its attempt is recorded
+  so one bad candidate cannot hog every tick) and the queue is saved before the error
+  propagates. A search error leaves the entry untouched and due.
+* **Review entries** are re-logged to `data/near_misses.csv` only when the best candidate
+  changes.
+* **Historic gate.** Seeded `not_found_csv` entries are *not* worked by ordinary ticks until
+  the owner releases them with one real manual run of `RUN_MODE=retry` (non-dry, non-canary,
+  finishing without error), which sets `meta.historic_released`. Until then only entries
+  created live are retried.
+* **Owner overrides** — `data/match_overrides.json`, keys `"Artist|Song"` (case, accents and
+  `&`/`and` folded):
+
+  ```json
+  {
+    "Beck|Odd Song":        {"accept": "4uLU6hMCjMI75M1A2tKUQC"},
+    "Bat for Lashes|Daniel": {"reject": true}
+  }
+  ```
+
+  `accept` takes a Spotify track id, `spotify:track:` URI or open.spotify.com URL: on the
+  next pass the track is fetched (`GET /v1/tracks/{id}`), inserted, and the entry resolved
+  (an accept entry is worked even when it is not yet due). `reject` removes the entry and
+  keeps the play out of the queue for good. A missing or corrupt file is ignored.
+
+### Retry mode (`RUN_MODE=retry`)
+
+Works the queue *now*, including historic entries, instead of waiting for ticks. It replaces
+the normal tick and cannot be combined with recovery mode (that exits non-zero).
+
+* **Dry run first.** With `DO_SPOTIFY_ADDS=0` (the workflow's `dry_run`, default on) nothing
+  is mutated: the queue file, `seen.json`, ledger, feed and playlist are untouched and the
+  only file written is `data/retry_plan.json` — the summary (`processed`, `added`,
+  `already_present`, `review`, `none`, `errors`, `rejected`, `resolved`, `due_remaining`,
+  `queue` stats) plus one entry per processed play with status (`would_add`, `review`,
+  `none`, `already_present`, `error`), score, reason, candidate, release date and planned
+  position.
+* **Bounded.** At most `RETRY_MAX` entries per run; run again to continue.
+* **Canary.** `RECOVER_CANARY=1` (the workflow's `canary`, real runs only) performs exactly
+  one verified insertion and stops, as in recovery mode (and does *not* release the historic
+  gate). It prints `canary cannot verify positional insertion` and inserts nothing if no
+  candidate is planned before an existing item.
+* A real manual run also writes `data/retry_plan.json` as a report and, when it finishes
+  without raising, releases the historic entries for the normal ticks.
+
 ### Coverage audit (`kexp/audit.py`)
 
 At the end of each sweep, yesterday's show is compared against `seen.json`: how many of
-John's KEXP plays were never examined. The result is saved to `data/coverage.json` (last 60
+John's KEXP plays were never examined. Near misses logged for that day are counted in
+`near_misses`. The result is saved to `data/coverage.json` (last 60
 days) and into `data/heartbeat.json`. If **more than 10%** were never examined, the
 failure-alert email is sent (with up to 20 of the missing songs). The audit never fails
 the run.
@@ -241,7 +390,9 @@ kexp/
   http.py           Shared requests.Session + retrying request_json helper
   kexp_client.py    KEXP plays API + per-show "is this John Richards?" check
   spotify_client.py Token refresh, playlist fetch (cached by snapshot), insert, move
-  matching.py       Artist/song → best Spotify track match, title normalization
+  matching.py       Layered, scored Spotify track match (high/review/none), title normalization
+  mb_assist.py      MusicBrainz identity/ISRC/alias lookup used by the matcher (cached)
+  retry_queue.py    Standing retry queue, backoff policy, owner overrides, not_found.csv reader
   ordering.py       Date parsing, sort keys, insertion and move planning (pure)
   release_dates.py  Original-release-date model, MusicBrainz client, cache, overrides
   ledger.py         Append-only ledger of added/recovered tracks
@@ -254,10 +405,13 @@ kexp/
   backup.py         Playlist snapshot/backup helpers
 scripts/run.py      Thin entrypoint: `python scripts/run.py`
 scripts/release_date_report.py  Read-only before/after release-date ordering report
+scripts/matching_eval.py        Offline matcher evaluation against tests/fixtures/matching_gold.json
 tests/              pytest suite (fake session/env/clock — no network)
 data/               seen.json, ledger.jsonl, release_dates.json, release_anomalies.jsonl,
-                    release_overrides.json, coverage.json, recovery_plan.json, daily CSVs,
-                    backups, not_found.csv (committed state; playlist_cache.json is not)
+                    release_overrides.json, coverage.json, recovery_plan.json, retry_plan.json,
+                    retry_queue.json, match_overrides.json (owner-edited), near_misses.csv,
+                    mb_match_cache.json, daily CSVs, backups,
+                    not_found.csv (committed state; playlist_cache.json is not)
 docs/feed.xml       Published RSS feed
 ```
 
@@ -322,13 +476,20 @@ clock — fully offline. A conftest fixture blocks real network access in every 
 
 | Variable | Default | Effect |
 | --- | --- | --- |
-| `RUN_MODE` | `live` | `live` (normal tick), `sweep` (force today's sweep now), `recover` (requires `RECOVER_FROM`) |
+| `RUN_MODE` | `live` | `live` (normal tick), `sweep` (force today's sweep now), `recover` (requires `RECOVER_FROM`), `retry` (work the retry queue now, including historic entries; not combinable with `RECOVER_FROM`) |
 | `SWEEP_AFTER_HOUR_PT` / `SWEEP_AFTER_MIN_PT` | `10` / `5` | Earliest sweep time (PT) |
 | `SWEEP_CATCHUP` | `0` | `1` = on a forced sweep (`RUN_MODE=sweep`), also run the 7-day catch-up (otherwise Mondays only) |
 | `RECOVER_FROM` | *(empty)* | First show day to replay (`YYYY-MM-DD`); setting it enables recovery |
 | `RECOVER_TO` | *(empty)* | Last show day; empty = previous weekday |
 | `RECOVER_MAX_DAYS` | `30` | Max show days per recovery run |
-| `RECOVER_CANARY` | `0` | `1` = perform one real insertion, verify its position, stop |
+| `RECOVER_CANARY` | `0` | `1` = perform one real insertion, verify its position, stop (recovery and `RUN_MODE=retry`) |
+| `RETRY_MAX` | `40` | Max due retry-queue entries re-matched per pass (every normal tick and `RUN_MODE=retry`) |
+
+**Matching:**
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `MB_ASSIST` | `1` | `0` = disable the MusicBrainz identity/ISRC/alias layers (Spotify-only matching) |
 
 **Backfill & timing:**
 
@@ -369,11 +530,23 @@ serialises runs (GitHub keeps at most one pending run per group, replacing an ol
 pending one), the job has a 60-minute timeout, and the playlist cache is kept in the
 Actions cache (restored by prefix, saved under a content-hash key so an unchanged file is
 not re-uploaded every tick). Each run commits any changes to `docs/feed.xml` and `data/` (ledger,
-release-date cache, anomalies, coverage, recovery plan, pending-output journal), pulling
+release-date cache, anomalies, coverage, recovery and retry plans, the retry queue and owner
+overrides, near misses, MusicBrainz match cache, pending-output journal), pulling
 with rebase and retrying the push up to 3 times so a racing run cannot lose state. The
 commit and artifact steps also run after a failed or timed-out script, so checkpointed
-progress survives; the job still reports the failure, and a manual dry run still stages
-only `data/recovery_plan.json`. **Run workflow** (manual
-dispatch) offers `mode`, `recover_from`, `recover_to`, `recover_max_days`, `canary` and
-`dry_run` (default on). A separate `tests.yml` runs the pytest suite on every push and
-pull request.
+progress survives; the job still reports the failure, and a manual dry run stages only
+`data/recovery_plan.json` and `data/retry_plan.json`. **Run workflow** (manual
+dispatch) offers `mode` (`live`, `sweep`, `recover`, `retry`), `recover_from`,
+`recover_to`, `recover_max_days`, `retry_max` (default `40`), `canary` and `dry_run` (default
+on). A separate `tests.yml` runs the pytest suite on every push and pull request.
+
+**Safe steps for the retry queue** (Actions → Run workflow):
+
+1. `mode = retry`, `dry_run` ticked. Read `data/retry_plan.json` (committed, and uploaded as
+   an artifact): check the `would_add` entries are the right songs and that `review`/`none`
+   ones are not. Nothing else changes. Fix any bad match with `data/match_overrides.json`.
+2. `mode = retry`, `canary` ticked, `dry_run` unticked. Exactly one verified insertion;
+   confirm it landed at its release-date position.
+3. `mode = retry`, both unticked, with `retry_max` set to a bounded batch (default `40`).
+   Repeat while `due_remaining` in `data/retry_plan.json` is above `0`. The first such real
+   run releases the historic (seeded) entries to the ordinary ticks.

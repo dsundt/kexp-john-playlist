@@ -50,7 +50,13 @@ from kexp.kexp_client import KexpClient
 from kexp import ordering
 from kexp import release_dates
 from kexp.release_dates import ReleaseDateResolver, mode_from_env
-from kexp.matching import normalize_title, search_best
+from kexp.matching import fold_key, normalize_title, search_match
+# RETRY_QUEUE_PATH / MATCH_OVERRIDES_PATH are module constants here (tests
+# monkeypatch them); read_not_found_rows moved to kexp.retry_queue but stays
+# importable from this module.
+from kexp.retry_queue import (DEFAULT_RETRY_MAX, MATCH_OVERRIDES_PATH,
+                              RETRY_QUEUE_PATH, RetryQueue, load_overrides,
+                              read_not_found_rows)
 from kexp.plays import (PT, clean_title, is_morning_show_airdate,  # noqa: F401 (re-exported)
                         john_trackplays, play_key, previous_weekday, show_window)
 from kexp.spotify_client import SpotifyClient, PlaylistVerifyError
@@ -65,6 +71,8 @@ HEARTBEAT_PATH = "data/heartbeat.json"
 LEDGER_PATH = ledger_mod.LEDGER_PATH
 PENDING_PATH = pending_mod.PENDING_PATH
 RECOVERY_PLAN_PATH = "data/recovery_plan.json"
+RETRY_PLAN_PATH = "data/retry_plan.json"
+NEAR_MISSES_PATH = audit_mod.NEAR_MISSES_PATH
 ANOMALIES_PATH = release_dates.ANOMALIES_PATH
 
 FEED_TITLE = "KEXP — John Richards — Spotify Matches"
@@ -73,6 +81,7 @@ FEED_DESC = ("Tracks played during The Morning Show (KEXP) matched on Spotify; "
              "also auto-added to the target playlist.")
 
 SPOTIFY_SEARCH_URL = "https://api.spotify.com/v1/search"
+SPOTIFY_TRACK_URL_TPL = "https://api.spotify.com/v1/tracks/{track_id}"
 PLAYLIST_ITEMS_TPL = "https://api.spotify.com/v1/playlists/{playlist_id}/tracks"
 
 ROLLING_WINDOW_MINUTES = 30
@@ -104,6 +113,8 @@ class Options:
     reorder_apply: bool = False
     allow_full_replace: bool = False
     reorder_max_moves: int = 200
+    retry_max: int = DEFAULT_RETRY_MAX
+    mb_assist: bool = True
 
 
 def options_from_env(env) -> Options:
@@ -129,6 +140,8 @@ def options_from_env(env) -> Options:
         reorder_apply=(env.get("REORDER_APPLY", "0") or "0") == "1",
         allow_full_replace=(env.get("ALLOW_FULL_REPLACE", "0") or "0") == "1",
         reorder_max_moves=int(env.get("REORDER_MAX_MOVES", "200") or "200"),
+        retry_max=int(env.get("RETRY_MAX", str(DEFAULT_RETRY_MAX)) or DEFAULT_RETRY_MAX),
+        mb_assist=(env.get("MB_ASSIST", "1") or "1") != "0",
     )
 
 
@@ -163,11 +176,26 @@ def save_seen(seen):
 
 def log_not_found(artist, song, reason, *, now_pt=None):
     new = not os.path.exists(LOG_NOT_FOUND)
-    with open(LOG_NOT_FOUND, "a", encoding="utf-8") as f:
+    with open(LOG_NOT_FOUND, "a", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
         if new:
-            f.write("timestamp_pt,artist,song,reason\n")
+            w.writerow(["timestamp_pt", "artist", "song", "reason"])
         ts = (now_pt or datetime.now(PT)).isoformat()
-        f.write(f"{ts},{artist},{song},{reason}\n")
+        w.writerow([ts, artist, song, reason])
+
+
+NEAR_MISS_HEADER = ["timestamp", "artist", "song", "candidate", "spotify_id", "reason"]
+
+
+def log_near_miss(artist, song, candidate, spotify_id, reason, *, now_pt=None):
+    path = NEAR_MISSES_PATH
+    new = not os.path.exists(path)
+    with open(path, "a", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        if new:
+            w.writerow(NEAR_MISS_HEADER)
+        ts = (now_pt or datetime.now(PT)).isoformat()
+        w.writerow([ts, artist, song, candidate, spotify_id or "", reason])
 
 
 def daily_csv_path(day_pt: date) -> str:
@@ -442,6 +470,7 @@ LIVE_SINKS = Sinks(True, True, True, True)
 CATCHUP_SINKS = Sinks(False, False, True, True)
 RECOVERY_SINKS = Sinks(False, False, True, True)
 RECOVERY_DRY_SINKS = Sinks(False, False, False, False)
+RETRY_SINKS = Sinks(False, False, False, True)
 
 
 @dataclass
@@ -450,6 +479,7 @@ class WindowResult:
     errors: int = 0
     not_found: int = 0
     skipped_present: int = 0
+    near_misses: int = 0
     candidates: list = field(default_factory=list)
 
 
@@ -467,9 +497,90 @@ def _log_nf(sinks, artist, song, reason, now_pt):
         log_not_found(artist, song, reason, now_pt=now_pt)
 
 
+def _match_play(search_fn, assist, artist, song, recording_id):
+    """Run matching v2 for one play -> MatchResult (search errors propagate)."""
+    return search_match(search_fn, artist, song, assist=assist,
+                        recording_id=recording_id)
+
+
+def _track_view(tr, artist, song):
+    """(id, isrc, name, artist-string, safe_key) of a Spotify track object."""
+    tid = tr.get("id")
+    isrc = (tr.get("external_ids") or {}).get("isrc")
+    tname = tr.get("name") or song
+    tartist = ", ".join(a.get("name", "") for a in (tr.get("artists") or [])) or artist
+    safe_key = (normalize_title(tartist), normalize_title(tname))
+    return tid, isrc, tname, tartist, safe_key
+
+
+def _already_present(tr, artist, song, membership):
+    ids, isrcs, safe_keys = membership
+    tid, isrc, _tname, _tartist, safe_key = _track_view(tr, artist, song)
+    return bool((tid and tid in ids) or (isrc and isrc in isrcs)
+                or (safe_key in safe_keys))
+
+
+def _remember_in_membership(tr, artist, song, membership):
+    ids, isrcs, safe_keys = membership
+    tid, isrc, _tname, _tartist, safe_key = _track_view(tr, artist, song)
+    if tid:
+        ids.add(tid)
+    if isrc:
+        isrcs.add(isrc)
+    safe_keys.add(safe_key)
+
+
+def _candidate_from_track(tr, p_like, artist, song, added_via, seen_key, now_pt):
+    """Build the commit_adds candidate dict for Spotify track `tr`.
+
+    `p_like` is a KEXP play (or any dict with `airdate` and the optional KEXP
+    ids): its airdate is the first-aired time, the rest feeds `kexp`.
+    """
+    tid, isrc, tname, tartist, _safe = _track_view(tr, artist, song)
+    track_url = (tr.get("external_urls") or {}).get("spotify", "")
+    try:
+        pub_iso = datetime.fromisoformat(p_like["airdate"]).isoformat()
+    except Exception:
+        pub_iso = now_pt.isoformat()
+
+    album = tr.get("album") or {}
+    return {
+        "uri": tr.get("uri"),
+        "id": tid,
+        "isrc": isrc,
+        "name": tname,
+        "artist": tartist,
+        "album_release_date": album.get("release_date") or "",
+        "album_release_date_precision": album.get("release_date_precision"),
+        "album_name": album.get("name") or "",
+        "album_type": album.get("album_type") or "",
+        "seen_key": seen_key,
+        "display_artist": artist,
+        "display_song": song,
+        "track_url": track_url,
+        "first_aired_at": pub_iso,
+        "kexp": {
+            "track_id": p_like.get("track_id"),
+            "recording_id": p_like.get("recording_id"),
+            "release_group_id": p_like.get("release_group_id"),
+            "release_date": p_like.get("release_date"),
+            "song": p_like.get("song"),
+            "album": p_like.get("album"),
+            "is_live": p_like.get("is_live"),
+            "artist_ids": p_like.get("artist_ids"),
+        },
+        "added_via": added_via,
+    }
+
+
+def _near_miss_candidate_str(tr, artist, song):
+    _tid, _isrc, tname, tartist, _safe = _track_view(tr, artist, song)
+    return f"{tartist} — {tname}"
+
+
 def process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
                    membership, *, dry_run, opts, now_pt, sinks=LIVE_SINKS,
-                   added_via="live"):
+                   added_via="live", assist=None):
     """Process one KEXP window: match -> add-time-dedupe -> candidates.
 
     Nothing is POSTed and no feed/CSV is written here; the returned
@@ -480,11 +591,18 @@ def process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
     `membership` is the (ids, isrcs, safe_keys) tuple; it is mutated in place so
     later plays/windows in the same run also skip just-produced candidates.
     """
-    ids, isrcs, safe_keys = membership
     plays = kx.fetch_plays(start_pt.isoformat(), end_pt.isoformat())
 
     search_fn = _make_search_fn(session, token)
     res = WindowResult()
+
+    # Unmatched / doubtful plays join the standing retry queue (one load + one
+    # save per window). Loaded BEFORE anything is logged so a first-run seed
+    # from not_found.csv cannot swallow this window's own rows as "historic".
+    track_queue = bool(sinks.not_found_log and not dry_run)
+    queue = (RetryQueue.load(RETRY_QUEUE_PATH, not_found_path=LOG_NOT_FOUND,
+                             now=now_pt) if track_queue else None)
+    to_enqueue = []
 
     # A failed host lookup drops its play without a definitive answer: count it
     # as an error so the recovery/sweep checkpoint for this window stays open.
@@ -502,7 +620,7 @@ def process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
 
         res.examined += 1
         try:
-            tr = search_best(search_fn, artist, song)
+            m = _match_play(search_fn, assist, artist, song, p.get("recording_id"))
         except requests.HTTPError as e:
             code = getattr(e.response, "status_code", "?")
             _log_nf(sinks, artist, song, f"spotify_http_{code}", now_pt)
@@ -513,65 +631,54 @@ def process_window(kx, session, token, config, start_pt, end_pt, seen_keys,
             res.errors += 1
             continue
 
-        if not tr:
+        tr = m.get("track")
+        confidence = m.get("confidence")
+
+        if confidence == "review" and tr:
+            # Possible match, NOT added: surface it for a human; the retry queue
+            # re-checks it on its backoff schedule (or an owner override decides).
+            if sinks.not_found_log:
+                log_near_miss(artist, song, _near_miss_candidate_str(tr, artist, song),
+                              tr.get("id"), m.get("reason") or "", now_pt=now_pt)
+            _log_nf(sinks, artist, song, "near_miss", now_pt)
+            seen_keys.add(key)
+            res.near_misses += 1
+            if track_queue:
+                to_enqueue.append((p, artist, song, "review",
+                                   _best_candidate(tr, m, artist, song)))
+            continue
+
+        if confidence != "high" or not tr:
             _log_nf(sinks, artist, song, "not_found", now_pt)
             seen_keys.add(key)
             res.not_found += 1
+            if track_queue:
+                to_enqueue.append((p, artist, song, "pending", None))
             continue
 
-        tid = tr.get("id")
-        isrc = (tr.get("external_ids") or {}).get("isrc")
-        tname = tr.get("name") or song
-        tartist = ", ".join(a.get("name", "") for a in (tr.get("artists") or [])) or artist
-        safe_key = (normalize_title(tartist), normalize_title(tname))
-
         # Add-time dedupe: skip anything already in the playlist.
-        if (tid and tid in ids) or (isrc and isrc in isrcs) or (safe_key in safe_keys):
+        if _already_present(tr, artist, song, membership):
+            _tid, _isrc, tname, tartist, _sk = _track_view(tr, artist, song)
             print(f"[add-dedupe] skip already-present: {tartist} — {tname}", file=sys.stderr)
             seen_keys.add(key)
             res.skipped_present += 1
             continue
 
-        track_url = (tr.get("external_urls") or {}).get("spotify", "")
-        try:
-            pub_iso = datetime.fromisoformat(p["airdate"]).isoformat()
-        except Exception:
-            pub_iso = now_pt.isoformat()
-
-        album = tr.get("album") or {}
-        res.candidates.append({
-            "uri": tr.get("uri"),
-            "id": tid,
-            "isrc": isrc,
-            "name": tname,
-            "artist": tartist,
-            "album_release_date": album.get("release_date") or "",
-            "album_release_date_precision": album.get("release_date_precision"),
-            "album_name": album.get("name") or "",
-            "album_type": album.get("album_type") or "",
-            "seen_key": key,
-            "display_artist": artist,
-            "display_song": song,
-            "track_url": track_url,
-            "first_aired_at": pub_iso,
-            "kexp": {
-                "track_id": p.get("track_id"),
-                "recording_id": p.get("recording_id"),
-                "release_group_id": p.get("release_group_id"),
-                "release_date": p.get("release_date"),
-                "song": p.get("song"),
-                "album": p.get("album"),
-                "is_live": p.get("is_live"),
-                "artist_ids": p.get("artist_ids"),
-            },
-            "added_via": added_via,
-        })
+        res.candidates.append(
+            _candidate_from_track(tr, p, artist, song, added_via, key, now_pt))
         # Update membership so later plays in this run don't re-add.
-        if tid:
-            ids.add(tid)
-        if isrc:
-            isrcs.add(isrc)
-        safe_keys.add(safe_key)
+        _remember_in_membership(tr, artist, song, membership)
+
+    if track_queue and (to_enqueue or queue.seeded_now or queue.healed):
+        rejected = {k for k, v in load_overrides(MATCH_OVERRIDES_PATH).items()
+                    if isinstance(v, dict) and v.get("reject")} if to_enqueue else set()
+        for p, artist, song, status, best in to_enqueue:
+            if fold_key(artist, song) in rejected:
+                continue
+            queue.enqueue(artist, song, now=now_pt, airdate=p.get("airdate"),
+                          recording_id=p.get("recording_id"), status=status,
+                          best_candidate=best, source=added_via)
+        queue.save(RETRY_QUEUE_PATH)
 
     return res
 
@@ -799,7 +906,7 @@ def _iter_weekdays(start_d, end_d):
 
 
 def run_backfill_if_needed(kx, session, token, config, seen, membership, *,
-                           opts, now_pt, dry_run, state=None):
+                           opts, now_pt, dry_run, state=None, assist=None):
     done = seen.get("flags", {}).get("backfill_done_range", False)
     if done and not opts.force_backfill:
         return (0, 0), False
@@ -817,7 +924,7 @@ def run_backfill_if_needed(kx, session, token, config, seen, membership, *,
             start_pt, end_pt = show_window(d)
             res = process_window(kx, session, token, config, start_pt, end_pt,
                                  seen_keys, membership, dry_run=dry_run,
-                                 opts=opts, now_pt=now_pt)
+                                 opts=opts, now_pt=now_pt, assist=assist)
             n = commit_adds(session, token, config, state, res.candidates, seen_keys,
                             dry_run=dry_run, sinks=LIVE_SINKS, now_pt=now_pt)
             total_feed += n
@@ -839,13 +946,13 @@ def run_backfill_if_needed(kx, session, token, config, seen, membership, *,
 
 
 def run_live(kx, session, token, config, seen, membership, *, opts, now_pt, dry_run,
-             state=None):
+             state=None, assist=None):
     end_pt = now_pt
     start_pt = now_pt - timedelta(minutes=ROLLING_WINDOW_MINUTES)
     seen_keys = set(seen.get("keys", []))
     res = process_window(kx, session, token, config, start_pt, end_pt,
                          seen_keys, membership, dry_run=dry_run,
-                         opts=opts, now_pt=now_pt)
+                         opts=opts, now_pt=now_pt, assist=assist)
     try:
         n = commit_adds(session, token, config, state, res.candidates, seen_keys,
                         dry_run=dry_run, sinks=LIVE_SINKS, now_pt=now_pt)
@@ -861,20 +968,22 @@ def run_live(kx, session, token, config, seen, membership, *, opts, now_pt, dry_
 # Sweep: full-show-window pass after the show, plus Monday catch-up + audit.
 # --------------------------------------------------------------------------- #
 def _sweep_window(kx, session, token, config, state, membership, seen, day, *,
-                  opts, now_pt, dry_run, sinks, summary):
+                  opts, now_pt, dry_run, sinks, summary, assist=None):
     """One sweep window. KEXP failures are counted and skipped (keys unmarked)."""
     start_pt, end_pt = show_window(day)
     seen_keys = set(seen.get("keys", []))
     try:
         res = process_window(kx, session, token, config, start_pt, end_pt,
                              seen_keys, membership, dry_run=dry_run, opts=opts,
-                             now_pt=now_pt, sinks=sinks, added_via="sweep")
+                             now_pt=now_pt, sinks=sinks, added_via="sweep",
+                             assist=assist)
     except Exception as e:  # noqa: BLE001 - KEXP failure after request_json retries
         print(f"[sweep] KEXP failure for {day}: {e}", file=sys.stderr)
         summary["failures"] += 1
         return
     summary["windows"] += 1
     summary["search_errors"] = summary.get("search_errors", 0) + res.errors
+    summary["near_misses"] = summary.get("near_misses", 0) + res.near_misses
     try:
         summary["added"] += commit_adds(session, token, config, state, res.candidates,
                                         seen_keys, dry_run=dry_run, sinks=sinks,
@@ -885,7 +994,7 @@ def _sweep_window(kx, session, token, config, state, membership, seen, day, *,
 
 
 def maybe_sweep(kx, session, token, config, state, membership, *, now_pt, opts,
-                dry_run, force=False):
+                dry_run, force=False, assist=None):
     today = now_pt.date()
     flag = f"sweep_done_{today.isoformat()}"
     seen = load_seen()
@@ -897,10 +1006,11 @@ def maybe_sweep(kx, session, token, config, state, membership, *, now_pt, opts,
             return {"ran": False, "reason": "Already swept today"}
 
     summary = {"ran": True, "windows": 0, "failures": 0, "added": 0,
-               "search_errors": 0, "catchup": False, "audit": None}
+               "search_errors": 0, "near_misses": 0, "catchup": False,
+               "audit": None}
     _sweep_window(kx, session, token, config, state, membership, seen, today,
                   opts=opts, now_pt=now_pt, dry_run=dry_run, sinks=LIVE_SINKS,
-                  summary=summary)
+                  summary=summary, assist=assist)
 
     catchup_flag = f"catchup_done_{today.isoformat()}"
     if now_pt.weekday() == 0 or (force and opts.sweep_catchup_force):
@@ -910,7 +1020,7 @@ def maybe_sweep(kx, session, token, config, state, membership, *, now_pt, opts,
         for d in _iter_weekdays(today - timedelta(days=7), today - timedelta(days=1)):
             _sweep_window(kx, session, token, config, state, membership, seen, d,
                           opts=opts, now_pt=now_pt, dry_run=dry_run,
-                          sinks=CATCHUP_SINKS, summary=summary)
+                          sinks=CATCHUP_SINKS, summary=summary, assist=assist)
         if (not dry_run and summary["failures"] == before
                 and summary["search_errors"] == before_errors):
             seen.setdefault("flags", {})[catchup_flag] = True
@@ -937,8 +1047,67 @@ def _write_recovery_plan(plan):
     atomic_write_json(RECOVERY_PLAN_PATH, plan, indent=2)
 
 
+def _canary_insert(session, token, config, state, resolver, cands, seen_keys, *,
+                   sinks, now_pt):
+    """Insert exactly ONE candidate at a verified non-append position.
+
+    Appending would pass even if Spotify ignored `position`, so only a candidate
+    planned before an existing item is eligible. Returns the committed candidate,
+    or None when none is insertable ("unverifiable": nothing was posted). On a
+    position mismatch it alerts and raises (nothing is committed locally).
+    """
+    picked = None
+    for cand in cands:
+        _resolve_candidate(resolver, cand)
+        pos = _plan_for(state, resolver, [cand])[0]["position"]
+        if pos < len(state.items):
+            picked = (cand, pos)
+            break
+    if picked is None:
+        return None
+    c, p = picked
+    old = [it["uri"] for it in state.items]
+    expected = old[:p] + [c["uri"]] + old[p:]
+    sp_client = SpotifyClient(session, config)
+    snap = sp_client.insert_items(
+        token, [c["uri"]], _physical_position(state.items, p))
+    if snap:
+        state.snapshot_id = snap
+    _snap, fresh = sp_client.fetch_playlist(token)
+    if [it.get("uri") for it in fresh] != expected:
+        msg = (f"canary failed: {c['uri']} ({c['display_artist']} — "
+               f"{c['display_song']}) is not at the intended position {p} "
+               f"(of {len(old)} items) after insertion")
+        try:
+            alerting.send_failure_email(
+                config,
+                subject=f"{config.mail_subject_prefix} — RECOVERY CANARY FAILED",
+                body=msg)
+        except Exception as alert_err:  # noqa: BLE001
+            print(f"[alert] canary email failed: {alert_err}", file=sys.stderr)
+        raise RuntimeError(msg)
+    # `sinks` may be a per-candidate chooser (the retry pass mixes live/historic).
+    commit_adds(session, token, config, state, [c], seen_keys,
+                dry_run=False, sinks=sinks(c) if callable(sinks) else sinks,
+                now_pt=now_pt, skip_post=True)
+    return c
+
+
+def _dry_plan_fields(state, resolver, dry_keys, c):
+    """Dry-run plan fields for candidate `c` against the (unchanged) playlist."""
+    rel = _resolve_candidate(resolver, c)
+    ops = ordering.plan_insertions(dry_keys, [(ordering.sort_key(c, rel), c["uri"])])
+    return {
+        "release_date": rel.get("date"),
+        "release_date_source": rel.get("source"),
+        "version": rel.get("version"),
+        "planned_position": _physical_position(
+            state.items if state is not None else [], ops[0]["position"]),
+    }
+
+
 def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
-                 now_pt, dry_run):
+                 now_pt, dry_run, assist=None):
     from_d = _parse_ymd(opts.recover_from)
     to_d = _parse_ymd(opts.recover_to) if opts.recover_to else previous_weekday(now_pt.date())
     flags = seen.setdefault("flags", {})
@@ -951,7 +1120,7 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
     canary = opts.recover_canary and not dry_run
     seen_keys = set(seen.get("keys", []))
     counts = {"plays_examined": 0, "new_songs": 0, "already_present": 0,
-              "not_found": 0, "search_errors": 0}
+              "not_found": 0, "near_misses": 0, "search_errors": 0}
     per_month = {}
     songs = []
     processed = []
@@ -971,16 +1140,7 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
                 "album_release_date": c["album_release_date"],
             }
             if dry_run and c.get("uri"):
-                rel = _resolve_candidate(resolver, c)
-                ops = ordering.plan_insertions(
-                    dry_keys, [(ordering.sort_key(c, rel), c["uri"])])
-                entry.update({
-                    "release_date": rel.get("date"),
-                    "release_date_source": rel.get("source"),
-                    "version": rel.get("version"),
-                    "planned_position": _physical_position(
-                        state.items if state is not None else [], ops[0]["position"]),
-                })
+                entry.update(_dry_plan_fields(state, resolver, dry_keys, c))
             songs.append(entry)
             month = (c["first_aired_at"] or "")[:7]
             per_month[month] = per_month.get(month, 0) + 1
@@ -1001,7 +1161,8 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
         try:
             res = process_window(kx, session, token, config, start_pt, end_pt,
                                  seen_keys, membership, dry_run=dry_run, opts=opts,
-                                 now_pt=now_pt, sinks=sinks, added_via="recovery")
+                                 now_pt=now_pt, sinks=sinks, added_via="recovery",
+                                 assist=assist)
         except Exception as e:  # noqa: BLE001 - stop; next run resumes at this day
             print(f"[recovery] KEXP failure on {d}: {e}", file=sys.stderr)
             failure = e
@@ -1009,6 +1170,7 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
         counts["plays_examined"] += res.examined
         counts["already_present"] += res.skipped_present
         counts["not_found"] += res.not_found
+        counts["near_misses"] += res.near_misses
         counts["search_errors"] += res.errors
 
         cands = res.candidates
@@ -1018,45 +1180,15 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
             continue
 
         if canary and cands:
-            # Verify a NON-append position: appending would pass even if
-            # Spotify ignored `position`.
-            picked = None
-            for cand in cands:
-                _resolve_candidate(resolver, cand)
-                pos = _plan_for(state, resolver, [cand])[0]["position"]
-                if pos < len(state.items):
-                    picked = (cand, pos)
-                    break
-            if picked is None:
+            c = _canary_insert(session, token, config, state, resolver, cands,
+                               seen_keys, sinks=sinks, now_pt=now_pt)
+            if c is None:
                 # Nothing was posted: undo the membership process_window added
                 # (in place; the sets are shared) so later days can still add them.
                 for live, saved in zip(membership, snap_membership):
                     live.clear()
                     live.update(saved)
                 continue   # nothing insertable here; day stays open
-            c, p = picked
-            old = [it["uri"] for it in state.items]
-            expected = old[:p] + [c["uri"]] + old[p:]
-            sp_client = SpotifyClient(session, config)
-            snap = sp_client.insert_items(
-                token, [c["uri"]], _physical_position(state.items, p))
-            if snap:
-                state.snapshot_id = snap
-            _snap, fresh = sp_client.fetch_playlist(token)
-            if [it.get("uri") for it in fresh] != expected:
-                msg = (f"canary failed: {c['uri']} ({c['display_artist']} — "
-                       f"{c['display_song']}) is not at the intended position {p} "
-                       f"(of {len(old)} items) after insertion")
-                try:
-                    alerting.send_failure_email(
-                        config,
-                        subject=f"{config.mail_subject_prefix} — RECOVERY CANARY FAILED",
-                        body=msg)
-                except Exception as alert_err:  # noqa: BLE001
-                    print(f"[alert] canary email failed: {alert_err}", file=sys.stderr)
-                raise RuntimeError(msg)
-            commit_adds(session, token, config, state, [c], seen_keys,
-                        dry_run=False, sinks=sinks, now_pt=now_pt, skip_post=True)
             record([c])
             seen["keys"] = sorted(seen_keys)
             save_seen(seen)
@@ -1101,6 +1233,219 @@ def run_recovery(kx, session, token, config, seen, state, membership, *, opts,
 
 
 # --------------------------------------------------------------------------- #
+# Standing retry queue (data/retry_queue.json): nothing is ever dropped. A play
+# leaves the queue only when it is matched AND inserted (or already present, or
+# the owner rejects it in data/match_overrides.json).
+# --------------------------------------------------------------------------- #
+CANARY_MAX_CANDIDATES = 10
+
+
+def _fetch_track(session, token, track_id):
+    """GET /v1/tracks/{id} -> the Spotify track object (429/5xx retried by request_json)."""
+    r = request_json(session, "get", SPOTIFY_TRACK_URL_TPL.format(track_id=track_id),
+                     expect=200, headers={"Authorization": f"Bearer {token}"},
+                     timeout=20)
+    return r.json()
+
+
+def _best_candidate(tr, m, artist, song):
+    """The queue's `best_candidate` record for Spotify track `tr` / MatchResult `m`."""
+    tid, _isrc, tname, tartist, _sk = _track_view(tr, artist, song)
+    return {"spotify_id": tid, "uri": tr.get("uri"), "name": tname,
+            "artist": tartist, "score": m.get("score"), "reason": m.get("reason")}
+
+
+def _aired_today(first_aired_at, now_pt):
+    """True when `first_aired_at` falls on today's PT date (unparseable -> today)."""
+    try:
+        d = datetime.fromisoformat(first_aired_at)
+    except (TypeError, ValueError):
+        return True
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=PT)
+    return d.astimezone(PT).date() == now_pt.astimezone(PT).date()
+
+
+def _retry_sinks_for(now_pt):
+    """Per-candidate sinks: today's airdate -> live feed rules, older -> feed-silent."""
+    def pick(c):
+        return LIVE_SINKS if _aired_today(c.get("first_aired_at"), now_pt) else RETRY_SINKS
+    return pick
+
+
+def run_retry_pass(session, token, config, state, membership, *, now_pt, dry_run,
+                   assist=None, retry_max=DEFAULT_RETRY_MAX, manual=False,
+                   canary=False):
+    """Re-match the due entries of the standing retry queue; returns a summary dict.
+
+    Dry run: nothing on disk changes except (manual only) data/retry_plan.json,
+    and the queue file is never written. Live: confirmed adds go through
+    `commit_adds` (today's airdates with the normal feed rules, older ones
+    feed-silent) and an entry is resolved ONLY when its insert POST succeeded.
+    The queue is saved in a `finally`, so work done before a failure survives.
+    """
+    q = RetryQueue.load(RETRY_QUEUE_PATH, not_found_path=LOG_NOT_FOUND, now=now_pt)
+    ov = load_overrides(MATCH_OVERRIDES_PATH)
+    summary = {"processed": 0, "added": 0, "already_present": 0, "review": 0,
+               "none": 0, "errors": 0, "rejected": 0}
+
+    for key, v in ov.items():
+        if isinstance(v, dict) and v.get("reject") and q.resolve(key) is not None:
+            summary["rejected"] += 1
+
+    include_historic = bool(manual or q.meta.get("historic_released"))
+    accept_keys = [k for k, v in ov.items() if isinstance(v, dict) and "accept" in v]
+    batch = q.due(now_pt, limit=max(0, int(retry_max)),
+                  include_historic=include_historic, force_keys=accept_keys)
+    summary["processed"] = len(batch)
+
+    resolver = (state.resolver if state is not None else None) \
+        or ReleaseDateResolver(mode="spotify_album")
+    dry_keys = _state_keys(state, resolver) if dry_run else []
+    search_fn = _make_search_fn(session, token)
+    do_canary = bool(canary and manual and not dry_run)
+    canary_result = None
+    records = []
+    pairs = []          # insert candidates: {"rec", "entry", "cand", "layer", "bc"}
+    seen_keys = set()   # throwaway: an entry is resolved only if its key lands here
+    ok = False
+
+    try:
+        for e in batch:
+            key, artist, song = e["key"], e["artist"], e["song"]
+            rec = {"key": key, "artist": artist, "song": song,
+                   "first_seen": e.get("first_seen"), "attempts": e.get("attempts"),
+                   "status": None, "confidence": None, "score": None,
+                   "reason": None, "candidate": None}
+            records.append(rec)
+            accept = (ov.get(key) or {}).get("accept")
+            try:
+                if accept:
+                    m = {"track": _fetch_track(session, token, accept),
+                         "confidence": "high", "score": 1.0,
+                         "reason": "owner_accept", "layer": None}
+                else:
+                    m = _match_play(search_fn, assist, artist, song,
+                                    e.get("recording_id"))
+            except Exception as exc:  # noqa: BLE001 - entry untouched, stays due
+                print(f"[retry] {artist} — {song}: {type(exc).__name__}: {exc}",
+                      file=sys.stderr)
+                rec["status"] = "error"
+                rec["reason"] = f"{type(exc).__name__}: {exc}"
+                summary["errors"] += 1
+                continue
+
+            tr = m.get("track")
+            confidence = m.get("confidence") if tr else "none"
+            rec["confidence"] = confidence
+            rec["score"] = m.get("score")
+            rec["reason"] = m.get("reason")
+            bc = _best_candidate(tr, m, artist, song) if tr else None
+            if bc:
+                rec["candidate"] = {k: bc[k] for k in ("spotify_id", "uri", "name", "artist")}
+            layer = m.get("layer")
+
+            if confidence == "high":
+                if _already_present(tr, artist, song, membership):
+                    q.resolve(key)
+                    rec["status"] = "already_present"
+                    summary["already_present"] += 1
+                    continue
+                cand = _candidate_from_track(
+                    tr, {"airdate": e.get("airdate") or e.get("first_seen")},
+                    artist, song, "retry", "retry::" + key, now_pt)
+                cand["kexp"] = {}
+                _remember_in_membership(tr, artist, song, membership)
+                if dry_run:
+                    rec["status"] = "would_add"
+                    if cand.get("uri"):
+                        rec.update(_dry_plan_fields(state, resolver, dry_keys, cand))
+                else:
+                    rec["status"] = "pending"
+                pairs.append({"rec": rec, "entry": e, "cand": cand, "layer": layer,
+                              "bc": bc})
+            elif confidence == "review":
+                rec["status"] = "review"
+                summary["review"] += 1
+                if not dry_run:
+                    prev_id = (e.get("best_candidate") or {}).get("spotify_id")
+                    q.record_attempt(key, now=now_pt, status="review", layer=layer,
+                                     best_candidate=bc)
+                    if prev_id != bc["spotify_id"]:
+                        log_near_miss(artist, song,
+                                      _near_miss_candidate_str(tr, artist, song),
+                                      bc["spotify_id"], m.get("reason") or "",
+                                      now_pt=now_pt)
+            else:
+                rec["status"] = "none"
+                summary["none"] += 1
+                if not dry_run:
+                    q.record_attempt(key, now=now_pt, status="pending", layer=layer)
+
+        if pairs and not dry_run:
+            cands = [p["cand"] for p in pairs]
+            if do_canary:
+                done = _canary_insert(session, token, config, state, resolver,
+                                      cands[:CANARY_MAX_CANDIDATES], seen_keys,
+                                      sinks=_retry_sinks_for(now_pt), now_pt=now_pt)
+                canary_result = "ok" if done is not None else "unverifiable"
+                if done is None:
+                    print("canary cannot verify positional insertion: no retry "
+                          "candidate is planned before an existing item; nothing "
+                          "was inserted")
+                else:
+                    print("canary OK")
+            else:
+                today_c = [c for c in cands if _aired_today(c["first_aired_at"], now_pt)]
+                older_c = [c for c in cands if not _aired_today(c["first_aired_at"], now_pt)]
+                if today_c:
+                    commit_adds(session, token, config, state, today_c, seen_keys,
+                                dry_run=False, sinks=LIVE_SINKS, now_pt=now_pt)
+                if older_c:
+                    commit_adds(session, token, config, state, older_c, seen_keys,
+                                dry_run=False, sinks=RETRY_SINKS, now_pt=now_pt)
+        ok = True
+    finally:
+        if not dry_run:
+            for p in pairs:
+                if p["cand"]["seen_key"] in seen_keys:
+                    q.resolve(p["entry"]["key"])        # the insert POST succeeded
+                    p["rec"]["status"] = "added"
+                    summary["added"] += 1
+                else:
+                    p["rec"]["status"] = "not_added"
+                    if not ok:
+                        # commit raised: back this entry off so one failing
+                        # candidate cannot hog every tick; it stays in the queue.
+                        q.record_attempt(p["entry"]["key"], now=now_pt,
+                                         status="pending", layer=p["layer"],
+                                         best_candidate=p["bc"])
+            if ok and manual and not do_canary:
+                q.meta["historic_released"] = True
+            q.save(RETRY_QUEUE_PATH)
+        summary["resolved"] = (summary["added"] + summary["already_present"]
+                               + summary["rejected"])
+        summary["due_remaining"] = len(q.due(now_pt, limit=10 ** 9,
+                                             include_historic=include_historic))
+        summary["queue"] = q.stats(now_pt)
+        if do_canary:
+            summary["canary"] = canary_result
+        if manual:
+            summary["entries"] = records
+            plan = dict(summary, generated_at=now_pt.isoformat(), dry_run=dry_run,
+                        retry_max=retry_max)
+            try:
+                atomic_write_json(RETRY_PLAN_PATH, plan, indent=2)
+            except Exception as plan_err:  # noqa: BLE001
+                print(f"[retry] could not write {RETRY_PLAN_PATH}: {plan_err}",
+                      file=sys.stderr)
+
+    print(f"[retry] {'DRY RUN ' if dry_run else ''}"
+          f"{ {k: v for k, v in summary.items() if k != 'entries'} }")
+    return summary
+
+
+# --------------------------------------------------------------------------- #
 # Daily summary email (time-gated, once per day).
 # --------------------------------------------------------------------------- #
 def _send_email(config, subject, body, smtp_factory=smtplib.SMTP):
@@ -1133,7 +1478,8 @@ def _todays_anomalies(now_pt):
     return out
 
 
-def maybe_send_email(config, seen, near_report, *, now_pt, opts, smtp_factory=smtplib.SMTP):
+def maybe_send_email(config, seen, near_report, *, now_pt, opts, smtp_factory=smtplib.SMTP,
+                     retry_stats=None):
     if not config.do_email:
         return False, "Email disabled"
 
@@ -1157,7 +1503,10 @@ def maybe_send_email(config, seen, near_report, *, now_pt, opts, smtp_factory=sm
     date_str = now_pt.date().isoformat()
     subject, body = emailer.render_daily(rows, near_report, date_str=date_str,
                                          prefix=config.mail_subject_prefix,
-                                         anomalies=_todays_anomalies(now_pt))
+                                         anomalies=_todays_anomalies(now_pt),
+                                         near_misses=audit_mod.read_near_misses(
+                                             NEAR_MISSES_PATH, now_pt.date()),
+                                         retry_stats=retry_stats)
     if opts.email_test_mode:
         subject = "[TEST] " + subject
 
@@ -1275,6 +1624,11 @@ def main(session=None, env=None, now=None):
 
     counts = {"feed_added": 0, "spotify_added": 0, "removed": 0, "reported": 0}
     recovery = bool(opts.recover_from) or opts.run_mode == "recover"
+    retry = opts.run_mode == "retry"
+    if recovery and retry:
+        print("Recovery (RECOVER_FROM / RUN_MODE=recover) and RUN_MODE=retry "
+              "cannot run together", file=sys.stderr)
+        sys.exit(1)
     if recovery:
         if not opts.recover_from:
             print("RUN_MODE=recover requires RECOVER_FROM=YYYY-MM-DD", file=sys.stderr)
@@ -1289,6 +1643,40 @@ def main(session=None, env=None, now=None):
     resolver = None
     try:
         resolver = ReleaseDateResolver(mode=mode_from_env(env))
+        assist = None
+        if opts.mb_assist:
+            from kexp.mb_assist import MB_MATCH_CACHE_PATH, MatchAssist
+            # One throttled MusicBrainz client is shared with the release-date resolver.
+            assist = MatchAssist(resolver._mb, cache_path=MB_MATCH_CACHE_PATH,
+                                 persist=not dry_run)
+        if retry:
+            # Retry replaces the normal tick. A dry run touches nothing on disk
+            # except data/retry_plan.json (no dirs, feed, heartbeat).
+            if dry_run:
+                os.makedirs("data", exist_ok=True)
+            else:
+                ensure_dirs()
+            token = sp.refresh_token()
+            snap, pl_items = sp.fetch_playlist(token)
+            state = PlaylistState(snap, pl_items)
+            state.resolver = resolver
+            if not dry_run:
+                _reconcile_pending_and_save(state, config, now_pt, allow_feed=False,
+                                            allow_daily_csv=False)
+            rsum = run_retry_pass(session, token, config, state,
+                                  build_membership(state.items), now_pt=now_pt,
+                                  dry_run=dry_run, assist=assist,
+                                  retry_max=opts.retry_max, manual=True,
+                                  canary=opts.recover_canary)
+            counts["retry"] = {k: v for k, v in rsum.items() if k != "entries"}
+            if not dry_run:
+                resolver.save()
+                alerting.write_heartbeat(
+                    HEARTBEAT_PATH, now_str=now_pt.isoformat(), counts=counts,
+                    extra={"coverage": audit_mod.latest_coverage(),
+                           "retry_queue": rsum.get("queue")})
+            return counts
+
         if recovery:
             # Recovery replaces the normal tick. A dry run touches nothing on
             # disk except data/recovery_plan.json (no dirs, feed, heartbeat).
@@ -1305,7 +1693,7 @@ def main(session=None, env=None, now=None):
                                             allow_daily_csv=False)
             plan = run_recovery(kx, session, token, config, load_seen(), state,
                                 build_membership(state.items), opts=opts,
-                                now_pt=now_pt, dry_run=dry_run)
+                                now_pt=now_pt, dry_run=dry_run, assist=assist)
             counts["recovery"] = {"counts": plan["counts"],
                                   "days_processed": len(plan["days_processed"]),
                                   "days_remaining": plan["days_remaining"]}
@@ -1347,14 +1735,14 @@ def main(session=None, env=None, now=None):
         seen = load_seen()
         (bf_feed, bf_sp), did_bf = run_backfill_if_needed(
             kx, session, token, config, seen, membership,
-            opts=opts, now_pt=now_pt, dry_run=dry_run, state=state)
+            opts=opts, now_pt=now_pt, dry_run=dry_run, state=state, assist=assist)
         if did_bf:
             print(f"Backfill 2025→today complete. Feed+Playlist added: {bf_feed}/{bf_sp}"
                   + (" [dry-run]" if dry_run else ""))
 
         live_feed, live_sp = run_live(
             kx, session, token, config, load_seen(), membership,
-            opts=opts, now_pt=now_pt, dry_run=dry_run, state=state)
+            opts=opts, now_pt=now_pt, dry_run=dry_run, state=state, assist=assist)
         print(f"Live window added → Feed: {live_feed}, Playlist: {live_sp}"
               + (" [dry-run]" if dry_run else ""))
         counts["feed_added"] = bf_feed + live_feed
@@ -1363,12 +1751,29 @@ def main(session=None, env=None, now=None):
         # Sweep precedes email so the email includes sweep adds.
         sweep = maybe_sweep(kx, session, token, config, state, membership,
                             now_pt=now_pt, opts=opts, dry_run=dry_run,
-                            force=force_sweep)
+                            force=force_sweep, assist=assist)
         print(f"Sweep status: {sweep}")
         counts["sweep_added"] = sweep.get("added", 0)
 
+        # Standing retry queue: due entries AFTER new plays, bounded by retry_max.
+        # A failure here is logged and counted but never aborts the tick (and
+        # never marks anything seen).
+        retry_stats = None
+        if not dry_run:
+            try:
+                rsum = run_retry_pass(session, token, config, state, membership,
+                                      now_pt=now_pt, dry_run=False, assist=assist,
+                                      retry_max=opts.retry_max, manual=False)
+                counts["retry"] = {k: v for k, v in rsum.items() if k != "entries"}
+                retry_stats = rsum.get("queue")
+            except Exception as retry_err:  # noqa: BLE001
+                print(f"[retry] pass failed: {type(retry_err).__name__}: {retry_err}",
+                      file=sys.stderr)
+                counts["retry"] = {"error": f"{type(retry_err).__name__}: {retry_err}"}
+
         sent, reason = maybe_send_email(config, load_seen(), near_report,
-                                        now_pt=now_pt, opts=opts)
+                                        now_pt=now_pt, opts=opts,
+                                        retry_stats=retry_stats)
         print(f"Email status: {sent} ({reason})")
 
         # Dedupe runs BEFORE reorder: dedupe's uri-based removal can re-add
@@ -1393,7 +1798,8 @@ def main(session=None, env=None, now=None):
             resolver.save()
 
         alerting.write_heartbeat(HEARTBEAT_PATH, now_str=now_pt.isoformat(), counts=counts,
-                                 extra={"coverage": audit_mod.latest_coverage()})
+                                 extra={"coverage": audit_mod.latest_coverage(),
+                                        "retry_queue": retry_stats})
     except SystemExit:
         raise
     except Exception as e:  # noqa: BLE001 - alert then re-raise so the Action shows red

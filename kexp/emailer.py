@@ -21,7 +21,22 @@ def _anomaly_lines(anomalies):
     return lines
 
 
-def render_daily(rows, near_dupe_report, *, date_str, prefix, anomalies=None):
+MAX_NEAR_MISSES = 20
+
+
+def _near_miss_lines(near_misses):
+    lines = []
+    for r in list(near_misses)[:MAX_NEAR_MISSES]:
+        lines.append(f"- {r.get('artist', '')} — {r.get('song', '')} -> "
+                     f"{r.get('candidate', '')} ({r.get('reason', '')})")
+    extra = len(near_misses) - MAX_NEAR_MISSES
+    if extra > 0:
+        lines.append(f"(+{extra} more in data/near_misses.csv)")
+    return lines
+
+
+def render_daily(rows, near_dupe_report, *, date_str, prefix, anomalies=None,
+                 near_misses=None, retry_stats=None):
     count = len(rows)
     subject = f"{prefix} — {date_str} ({count} track{'s' if count != 1 else ''})"
 
@@ -40,6 +55,15 @@ def render_daily(rows, near_dupe_report, *, date_str, prefix, anomalies=None):
     if anomalies:
         body += ("\nRelease dates — needs a look:\n"
                  + "\n".join(_anomaly_lines(anomalies)) + "\n")
+
+    if near_misses:
+        near_misses = list(near_misses)
+        body += ("\nNeeds a look — possible matches NOT added:\n"
+                 + "\n".join(_near_miss_lines(near_misses)) + "\n")
+
+    if retry_stats:
+        body += (f"\nRetry queue: {int(retry_stats.get('total', 0))} waiting "
+                 f"({int(retry_stats.get('review', 0))} need a look)\n")
 
     if near_dupe_report:
         dupe_lines = []

@@ -2,17 +2,50 @@
 
 Read-only against KEXP; persists the latest results to data/coverage.json.
 """
+import csv
+import os
 import sys
+from datetime import datetime
 
 from kexp import alerting
 from kexp.fileutil import atomic_write_json, load_json
-from kexp.plays import john_trackplays, play_key, show_window
+from kexp.plays import PT, john_trackplays, play_key, show_window
 
 COVERAGE_PATH = "data/coverage.json"
+NEAR_MISSES_PATH = "data/near_misses.csv"
 KEEP_DAYS = 60
 
 
-def audit_day(kx, day, seen_keys, *, skip_host_check) -> dict:
+def read_near_misses(path, day=None) -> list:
+    """Rows of near_misses.csv (dicts), optionally only those logged on PT date `day`.
+
+    A missing/unreadable file gives []; rows with an unparseable timestamp are
+    skipped when filtering by day.
+    """
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, "r", encoding="utf-8", newline="") as f:
+            rows = [r for r in csv.DictReader(f) if r.get("artist") or r.get("song")]
+    except (OSError, csv.Error, UnicodeDecodeError):
+        return []
+    if day is None:
+        return rows
+    out = []
+    for r in rows:
+        try:
+            ts = datetime.fromisoformat(str(r.get("timestamp") or ""))
+        except ValueError:
+            continue
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=PT)
+        if ts.astimezone(PT).date() == day:
+            out.append(r)
+    return out
+
+
+def audit_day(kx, day, seen_keys, *, skip_host_check,
+              near_misses_path=NEAR_MISSES_PATH) -> dict:
     start, end = show_window(day)
     plays = kx.fetch_plays(start.isoformat(), end.isoformat())
     errored = []
@@ -29,6 +62,7 @@ def audit_day(kx, day, seen_keys, *, skip_host_check) -> dict:
         "examined": len(jp) - len(unexamined),
         "unexamined": len(missing_plays),
         "host_lookup_errors": len(errored),
+        "near_misses": len(read_near_misses(near_misses_path, day)),
         "unexamined_pct": (len(missing_plays) / n) if n else 0.0,
         "missing": [f'{(p.get("artist") or "").strip()} — {p.get("song") or ""}'
                     for p in missing_plays[:20]],
@@ -56,11 +90,12 @@ def latest_coverage(path=COVERAGE_PATH):
 
 
 def run_coverage_audit(kx, config, day, seen_keys, *, skip_host_check,
-                       path=COVERAGE_PATH) -> dict:
+                       path=COVERAGE_PATH, near_misses_path=NEAR_MISSES_PATH) -> dict:
     """Audit `day`, persist, alert when >10% unexamined. Never raises."""
     try:
         try:
-            result = audit_day(kx, day, seen_keys, skip_host_check=skip_host_check)
+            result = audit_day(kx, day, seen_keys, skip_host_check=skip_host_check,
+                               near_misses_path=near_misses_path)
         except Exception as e:  # noqa: BLE001
             print(f"[audit] KEXP failure auditing {day}: {e}", file=sys.stderr)
             result = {"date": day.isoformat(), "error": str(e)}

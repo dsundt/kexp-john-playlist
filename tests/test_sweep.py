@@ -23,6 +23,7 @@ BASE_ENV = {
     "DO_EMAIL": "0", "DO_REORDER": "0", "DO_DEDUPE": "0",
     "JR_SKIP_HOST_CHECK": "1",
     "RELEASE_DATE_SOURCE": "spotify_album",   # keep MusicBrainz out of offline tests
+    "MB_ASSIST": "0",
 }
 
 

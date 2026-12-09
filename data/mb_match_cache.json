@@ -1,0 +1,66 @@
+{
+ "rec:3bcd7a40-3c02-4e8b-a401-0d466cc48b8c|south": {
+  "isrcs": [
+   "GBCPY0000040"
+  ],
+  "aliases": [],
+  "length_ms": 353173,
+  "first_release_date": "2000",
+  "recording_id": "3bcd7a40-3c02-4e8b-a401-0d466cc48b8c",
+  "_at": "2026-12-09T14:51:21.443420+00:00"
+ },
+ "rec:8822bbaa-55f6-40f4-aae0-c78c2d0a684d|pet shop boys": {
+  "isrcs": [
+   "GBAYE1700923",
+   "GBCEW0100094",
+   "GBCEW9600003"
+  ],
+  "aliases": [
+   "Neil Tennant and Chris Lowe",
+   "PSB",
+   "Petshop Boys"
+  ],
+  "length_ms": 228373,
+  "first_release_date": "1996-07-07",
+  "recording_id": "8822bbaa-55f6-40f4-aae0-c78c2d0a684d",
+  "_at": "2026-12-09T14:51:22.161040+00:00"
+ },
+ "rec:96057790-1f07-48a2-afbc-c2294b8acab5|boyish": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 217405,
+  "first_release_date": "2025-08-15",
+  "recording_id": "96057790-1f07-48a2-afbc-c2294b8acab5",
+  "_at": "2026-12-09T14:51:23.435781+00:00"
+ },
+ "rec:ae8d7beb-39a7-4237-bda9-8ee80630972f|nation of language": {
+  "isrcs": [
+   "TCAER2056611"
+  ],
+  "aliases": [],
+  "length_ms": 233657,
+  "first_release_date": "2020-03-26",
+  "recording_id": "ae8d7beb-39a7-4237-bda9-8ee80630972f",
+  "_at": "2026-12-09T14:51:24.190670+00:00"
+ },
+ "rec:da1308d1-6037-4ba1-b6fc-a643a4201140|jeff buckley": {
+  "isrcs": [
+   "USSM19400915"
+  ],
+  "aliases": [
+   "Jeffrey Scott Buckley"
+  ],
+  "length_ms": 413266,
+  "first_release_date": "1994-08-15",
+  "recording_id": "da1308d1-6037-4ba1-b6fc-a643a4201140",
+  "_at": "2026-12-09T14:51:25.062687+00:00"
+ },
+ "q:doctor amy lindsey|the morning show theme": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-09T14:51:26.111376+00:00"
+ }
+}

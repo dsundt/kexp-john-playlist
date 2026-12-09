@@ -875,6 +875,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "chocolate genius|my mom": {
+   "key": "chocolate genius|my mom",
+   "artist": "Chocolate Genius",
+   "song": "My Mom",
+   "first_seen": "2026-12-09T07:33:06.763918-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "53Y3NXEKMKzMUPPbuhz0vj",
+    "uri": "spotify:track:53Y3NXEKMKzMUPPbuhz0vj",
+    "name": "My Mom",
+    "artist": "Chocolate Genius Incorporated",
+    "score": 0.75,
+    "reason": "artist_token_overlap"
+   },
+   "next_retry_at": "2026-12-10T07:33:06.763918-08:00",
+   "airdate": "2025-10-16T09:58:35-07:00",
+   "recording_id": "b4eb4bb0-ad34-450d-9b64-ce87686b2816",
+   "source": "recovery"
+  },
   "choir choir choir|orinoco flow": {
    "key": "choir choir choir|orinoco flow",
    "artist": "Choir! Choir! Choir!",
@@ -1475,6 +1497,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "doctor amy and the medicine show|the morning show theme": {
+   "key": "doctor amy and the medicine show|the morning show theme",
+   "artist": "Doctor Amy & The Medicine Show",
+   "song": "The Morning Show Theme",
+   "first_seen": "2026-12-09T07:33:06.763918-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:33:06.763918-08:00",
+   "airdate": "2025-10-23T07:02:58-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "doctor amy lindsey|the morning show theme": {
    "key": "doctor amy lindsey|the morning show theme",
    "artist": "Doctor Amy Lindsey",
@@ -1519,6 +1556,21 @@
    "airdate": "2025-10-20T07:14:44.236108-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "dr amy lindsey|the morning show them": {
+   "key": "dr amy lindsey|the morning show them",
+   "artist": "Dr. Amy Lindsey",
+   "song": "The Morning Show Them",
+   "first_seen": "2026-12-09T07:33:06.763918-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:33:06.763918-08:00",
+   "airdate": "2025-10-15T07:03:34-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "dr amy lindsey|the morning show theme": {
    "key": "dr amy lindsey|the morning show theme",
@@ -2224,6 +2276,28 @@
    "airdate": "2025-08-15T20:08:24.490082-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "iggy and the stooges|search and destroy": {
+   "key": "iggy and the stooges|search and destroy",
+   "artist": "Iggy and The Stooges",
+   "song": "Search and Destroy",
+   "first_seen": "2026-12-09T07:33:06.763918-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "5DoJza0hpL0B4d1p1RlxVc",
+    "uri": "spotify:track:5DoJza0hpL0B4d1p1RlxVc",
+    "name": "Search and Destroy",
+    "artist": "The Stooges",
+    "score": 0.8,
+    "reason": "secondary_artist_only"
+   },
+   "next_retry_at": "2026-12-10T07:33:06.763918-08:00",
+   "airdate": "2025-10-21T09:02:58-07:00",
+   "recording_id": "213b0cda-2b8c-402d-b514-fbaa70cbcb43",
+   "source": "recovery"
   },
   "imperial teen|youre one": {
    "key": "imperial teen|youre one",
@@ -4010,6 +4084,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "public image ltd|seattle": {
+   "key": "public image ltd|seattle",
+   "artist": "Public Image Ltd.",
+   "song": "Seattle",
+   "first_seen": "2026-12-09T07:33:06.763918-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "5a5WR72xhtIyEHj3Q8RKo1",
+    "uri": "spotify:track:5a5WR72xhtIyEHj3Q8RKo1",
+    "name": "Seattle",
+    "artist": "Public Image Ltd., Eric 'ET' Thorngren",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T07:33:06.763918-08:00",
+   "airdate": "2025-10-21T07:23:23-07:00",
+   "recording_id": "da205d1b-bcb2-4b99-87c2-4dcb25732ebc",
+   "source": "recovery"
+  },
   "queen latifah feat monie love|ladies first": {
    "key": "queen latifah feat monie love|ladies first",
    "artist": "Queen Latifah feat. Monie Love",
@@ -4415,6 +4511,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "shirley manson singer mensch garbage|the music industry is unsustainable for artists": {
+   "key": "shirley manson singer mensch garbage|the music industry is unsustainable for artists",
+   "artist": "Shirley Manson, singer, mensch, Garbage",
+   "song": "The Music Industry is Unsustainable For Artists",
+   "first_seen": "2026-12-09T07:33:06.763918-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:33:06.763918-08:00",
+   "airdate": "2025-10-15T09:00:53-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "sinead oconnor and terry hall|all kinds of everything": {
    "key": "sinead oconnor and terry hall|all kinds of everything",
    "artist": "Sinéad O’Connor & Terry Hall",
@@ -4519,6 +4630,21 @@
    "airdate": "2025-08-15T20:09:53.917423-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "soft cell|tainted love where did our love go original 12 version": {
+   "key": "soft cell|tainted love where did our love go original 12 version",
+   "artist": "Soft Cell",
+   "song": "Tainted Love / Where Did Our Love Go (original 12″ version)",
+   "first_seen": "2026-12-09T07:33:06.763918-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:33:06.763918-08:00",
+   "airdate": "2025-10-23T08:57:50-07:00",
+   "recording_id": "116bf2b0-4453-4ffe-a378-0ce5c2823a56",
+   "source": "recovery"
   },
   "soul ii soul feat caron wheeler|back to life": {
    "key": "soul ii soul feat caron wheeler|back to life",
@@ -4729,6 +4855,21 @@
    "airdate": "2025-08-15T20:11:56.235372-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "tears for fears|the story behind everybody wants to rule the world": {
+   "key": "tears for fears|the story behind everybody wants to rule the world",
+   "artist": "Tears For Fears",
+   "song": "The story behind Everybody Wants to Rule The World",
+   "first_seen": "2026-12-09T07:33:06.763918-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T07:33:06.763918-08:00",
+   "airdate": "2025-10-17T09:29:20-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "technotronic feat felly|pump up the jam": {
    "key": "technotronic feat felly|pump up the jam",

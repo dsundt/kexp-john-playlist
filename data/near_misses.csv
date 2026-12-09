@@ -1,2 +1,5 @@
 timestamp,artist,song,candidate,spotify_id,reason
 2026-12-09T07:01:30.783350-08:00,The Jimi Hendrix Experience,May This Be Love,Jimi Hendrix — May This Be Love,1Y6Dv0tWYUP3Za2Es9FUL2,artist_token_overlap
+2026-12-09T07:33:06.763918-08:00,Chocolate Genius,My Mom,Chocolate Genius Incorporated — My Mom,53Y3NXEKMKzMUPPbuhz0vj,artist_token_overlap
+2026-12-09T07:33:06.763918-08:00,Iggy and The Stooges,Search and Destroy,The Stooges — Search and Destroy,5DoJza0hpL0B4d1p1RlxVc,secondary_artist_only
+2026-12-09T07:33:06.763918-08:00,Public Image Ltd.,Seattle,"Public Image Ltd., Eric 'ET' Thorngren — Seattle",5a5WR72xhtIyEHj3Q8RKo1,duration_mismatch

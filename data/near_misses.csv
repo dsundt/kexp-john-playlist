@@ -28,3 +28,6 @@ timestamp,artist,song,candidate,spotify_id,reason
 2026-12-09T13:11:33.249346-08:00,R.E.M. & Eddie Vedder,Man on The Moon,R.E.M. — Man On The Moon,4jLv3tDBu8ww2R07DvL12s,missing_co_artist
 2026-12-09T13:11:33.249346-08:00,Phoebe Bridgers,Friday I'm In Love,Phoebe Bridgers — Friday I’m In Love - Recorded at Spotify Studios NYC,6vC7mF2CXYW6MVF2voO4FU,unclassified_decoration
 2026-12-09T13:11:33.249346-08:00,DJ Shadow,Lost & Found,DJ Shadow — Lost & Found - Medley,52GGlpHkCAXmdOwprlsJiq,unclassified_decoration
+2026-12-09T13:44:43.047567-08:00,Dick Dale and His Del‐Tones,Misirlou,Dick Dale & His Del-Tones — Misirlou,3yuhWcddu8hgwlMIAyFamR,duration_mismatch
+2026-12-09T13:44:43.047567-08:00,Richie Havens,Freedom,Richie Havens — Freedom,1lJBRKkB6eIL98dv1c1PCC,duration_mismatch
+2026-12-09T13:44:43.047567-08:00,Bryan Ferry,Slave to Love (Special 12″ remix),"Bryan Ferry, Bob Clearmountain — Slave To Love - 12"" Remix",5Rk6rplf77LAXnsnfuaWnN,unclassified_decoration

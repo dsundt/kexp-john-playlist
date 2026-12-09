@@ -492,6 +492,36 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "beyonce|crazy in love": {
+   "key": "beyonce|crazy in love",
+   "artist": "Beyoncé",
+   "song": "Crazy in Love",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-14T08:58:20-07:00",
+   "recording_id": "e2e05670-dd82-4334-b2a4-a86460d32811",
+   "source": "recovery"
+  },
+  "beyonce|welcome": {
+   "key": "beyonce|welcome",
+   "artist": "Beyoncé",
+   "song": "Welcome",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-14T08:55:33-07:00",
+   "recording_id": "7da07e37-1787-454b-8a04-70da0b27a406",
+   "source": "recovery"
+  },
   "bill mcclintock|bang your head its a celebration": {
    "key": "bill mcclintock|bang your head its a celebration",
    "artist": "Bill McClintock",
@@ -994,6 +1024,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "bridget fonda matt dillon and more|we made the connection": {
+   "key": "bridget fonda matt dillon and more|we made the connection",
+   "artist": "Bridget Fonda, Matt Dillon, and more",
+   "song": "We Made The Connection",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-17T07:03:50-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "broken social scene|kennel district": {
    "key": "broken social scene|kennel district",
    "artist": "Broken Social Scene",
@@ -1052,6 +1097,28 @@
    "next_retry_at": "2026-12-10T10:18:15.880271-08:00",
    "airdate": "2026-01-28T09:34:53-08:00",
    "recording_id": null,
+   "source": "recovery"
+  },
+  "bryan ferry|slave to love special 12 remix": {
+   "key": "bryan ferry|slave to love special 12 remix",
+   "artist": "Bryan Ferry",
+   "song": "Slave to Love (Special 12″ remix)",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "5Rk6rplf77LAXnsnfuaWnN",
+    "uri": "spotify:track:5Rk6rplf77LAXnsnfuaWnN",
+    "name": "Slave To Love - 12\" Remix",
+    "artist": "Bryan Ferry, Bob Clearmountain",
+    "score": 0.8,
+    "reason": "unclassified_decoration"
+   },
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-28T07:27:30-07:00",
+   "recording_id": "d94c1dd6-7d03-4ad2-8eb4-54a93e68ec99",
    "source": "recovery"
   },
   "built to spill|linus and lucy live": {
@@ -1307,6 +1374,21 @@
    "airdate": "2025-08-15T19:55:02.603349-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "citizen dick|negative energy": {
+   "key": "citizen dick|negative energy",
+   "artist": "Citizen Dick",
+   "song": "Negative Energy",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-14T07:48:47-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "citizen dick|negative energy makes me stronger": {
    "key": "citizen dick|negative energy makes me stronger",
@@ -2004,11 +2086,18 @@
    "last_tried": null,
    "attempts": 0,
    "last_layer_reached": null,
-   "status": "pending",
-   "best_candidate": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "3yuhWcddu8hgwlMIAyFamR",
+    "uri": "spotify:track:3yuhWcddu8hgwlMIAyFamR",
+    "name": "Misirlou",
+    "artist": "Dick Dale & His Del-Tones",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
    "next_retry_at": "2026-12-09T06:50:46.981659-08:00",
    "airdate": "2026-08-21T09:59:52.509971-07:00",
-   "recording_id": null,
+   "recording_id": "254c0284-4af7-4dd2-bdf4-d0d6d0e83447",
    "source": "not_found_csv"
   },
   "dj shadow feat de la soul|rocket fuel": {
@@ -3060,6 +3149,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "ian mckellen and dr amy lindsey|the strangers should be removed w the morning show theme": {
+   "key": "ian mckellen and dr amy lindsey|the strangers should be removed w the morning show theme",
+   "artist": "Ian McKellen & Dr. Amy Lindsey",
+   "song": "The Strangers Should Be Removed w/ The Morning Show Theme",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-28T07:04:22-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "ian mckellen w dr amy lindsey|shakespear speech with the morning show theme": {
    "key": "ian mckellen w dr amy lindsey|shakespear speech with the morning show theme",
    "artist": "Ian McKellen w/ Dr. Amy Lindsey",
@@ -3538,6 +3642,21 @@
    "airdate": "2025-08-15T20:02:19.502607-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "john cusack|lloyds plans for the future": {
+   "key": "john cusack|lloyds plans for the future",
+   "artist": "John Cusack",
+   "song": "Lloyd's Plans For the Future",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-14T07:03:50-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "john glacier feat sampha|ocean steppin": {
    "key": "john glacier feat sampha|ocean steppin",
@@ -4024,6 +4143,21 @@
    "next_retry_at": "2026-12-10T10:18:15.880271-08:00",
    "airdate": "2026-01-16T09:06:50-08:00",
    "recording_id": "b0f638be-1e60-4868-bd60-048e4ab9fa8d",
+   "source": "recovery"
+  },
+  "la jungle|sad hill fire wave": {
+   "key": "la jungle|sad hill fire wave",
+   "artist": "La Jungle",
+   "song": "Sad Hill Fire Wave",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-21T09:17:51-07:00",
+   "recording_id": "5d8a845b-1dc9-4f4f-9e79-5b88277e80aa",
    "source": "recovery"
   },
   "land of echo feat ayana homma|lean into your own breath": {
@@ -4971,6 +5105,36 @@
    "recording_id": "0dddbd5d-1852-40d5-8b8f-fe0591da3dc7",
    "source": "recovery"
   },
+  "nine inch nails and boys noize|as alive as you need me to be": {
+   "key": "nine inch nails and boys noize|as alive as you need me to be",
+   "artist": "Nine Inch Nails & Boys Noize",
+   "song": "As Alive As You Need Me to Be",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-17T08:42:26-07:00",
+   "recording_id": "66220dfd-985d-4616-8335-bdea29181173",
+   "source": "recovery"
+  },
+  "nine inch nails and boys noize|shes gone away": {
+   "key": "nine inch nails and boys noize|shes gone away",
+   "artist": "Nine Inch Nails & Boys Noize",
+   "song": "She's Gone Away",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-27T09:49:07-07:00",
+   "recording_id": "17488b9e-7e19-470f-836c-84a5a30443de",
+   "source": "recovery"
+  },
   "noah x petter|drift": {
    "key": "noah x petter|drift",
    "artist": "Noah X Petter",
@@ -5581,6 +5745,28 @@
    "next_retry_at": "2026-12-10T10:18:15.880271-08:00",
    "airdate": "2026-01-16T07:07:41-08:00",
    "recording_id": "7eea5373-a868-41bd-b259-b5a10f5275eb",
+   "source": "recovery"
+  },
+  "richie havens|freedom": {
+   "key": "richie havens|freedom",
+   "artist": "Richie Havens",
+   "song": "Freedom",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "1lJBRKkB6eIL98dv1c1PCC",
+    "uri": "spotify:track:1lJBRKkB6eIL98dv1c1PCC",
+    "name": "Freedom",
+    "artist": "Richie Havens",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-23T07:33:27-07:00",
+   "recording_id": "eae4980b-ce6c-40bb-ba02-68ec8f961e99",
    "source": "recovery"
   },
   "robert ascroft feat guy blakeslee|weightless": {
@@ -7124,6 +7310,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "the laughing chimes|behind your blue fields": {
+   "key": "the laughing chimes|behind your blue fields",
+   "artist": "The Laughing Chimes",
+   "song": "Behind Your Blue Fields",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-30T07:38:03-07:00",
+   "recording_id": "517d7811-9fc4-4c48-b5bd-4cc8019f853c",
+   "source": "recovery"
+  },
   "the london punkharmonic orchestra|white riot": {
    "key": "the london punkharmonic orchestra|white riot",
    "artist": "The London Punkharmonic Orchestra",
@@ -7325,6 +7526,21 @@
    "airdate": "2026-12-07T08:42:04.072387-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "the rolling stones|sister morphine": {
+   "key": "the rolling stones|sister morphine",
+   "artist": "The Rolling Stones",
+   "song": "Sister Morphine",
+   "first_seen": "2026-12-09T13:44:43.047567-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
+   "airdate": "2026-04-23T07:41:46-07:00",
+   "recording_id": "6c212913-21b8-482b-a8eb-006c92ac0ee7",
+   "source": "recovery"
   },
   "the silverlake conservatory of music youth chorale|space oddity": {
    "key": "the silverlake conservatory of music youth chorale|space oddity",

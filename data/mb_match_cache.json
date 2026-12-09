@@ -4685,5 +4685,62 @@
   "first_release_date": "2015-12-24",
   "recording_id": "04f469c4-5fe4-4007-b754-595cf0896e7d",
   "_at": "2026-12-09T16:45:14.703597+00:00"
+ },
+ "rec:95e65dad-fb95-478b-9a40-37fec8e8848c|television": {
+  "isrcs": [
+   "USEE10001268",
+   "USEE10181878",
+   "USEE10300878",
+   "USEE11500357",
+   "USEE11500368"
+  ],
+  "aliases": [
+   "텔레비전"
+  ],
+  "length_ms": 236000,
+  "first_release_date": "1977-02-08",
+  "recording_id": "0ed40ce3-bfa2-485e-84f1-cae19ed673d5",
+  "_at": "2026-12-09T17:05:20.575427+00:00"
+ },
+ "rec:747ab565-dcde-432f-b101-3fcf055f23ea|rolling stones": {
+  "isrcs": [
+   "GBCJN0500016",
+   "GBCJN7300004",
+   "GBUM70909412"
+  ],
+  "aliases": [
+   "Stones",
+   "ローリング・ストーンズ"
+  ],
+  "length_ms": 207000,
+  "first_release_date": "1973-08-31",
+  "recording_id": "747ab565-dcde-432f-b101-3fcf055f23ea",
+  "_at": "2026-12-09T17:05:21.321528+00:00"
+ },
+ "rec:95bd8c47-2443-401e-98ff-a385109af954|rolling stones": {
+  "isrcs": [
+   "USA176410020"
+  ],
+  "aliases": [
+   "Stones",
+   "ローリング・ストーンズ"
+  ],
+  "length_ms": 142000,
+  "first_release_date": "1964-04-17",
+  "recording_id": "95bd8c47-2443-401e-98ff-a385109af954",
+  "_at": "2026-12-09T17:05:22.441947+00:00"
+ },
+ "rec:46ac43a6-f88b-4944-a031-537673365212|depeche mode": {
+  "isrcs": [
+   "GBAJH0200402"
+  ],
+  "aliases": [
+   "DM",
+   "デペッシュ・モード"
+  ],
+  "length_ms": 642800,
+  "first_release_date": "1987-12-28",
+  "recording_id": "46ac43a6-f88b-4944-a031-537673365212",
+  "_at": "2026-12-09T17:05:23.399352+00:00"
  }
 }

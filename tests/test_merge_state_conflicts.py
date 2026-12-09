@@ -227,8 +227,18 @@ def test_modify_delete_still_deletes_when_upstream_unchanged(repos, monkeypatch)
 
 
 def test_release_dates_same_track_keeps_one_complete_record():
-    base = json.dumps({"t1": {"date": "2000", "precision": "year", "retry": 1}})
-    up = json.dumps({"t1": {"date": "2000-01-02", "precision": "day"}})
-    mine = json.dumps({"t1": {"date": "1999", "precision": "year"}})
+    def doc(tracks):
+        return json.dumps({"version": 2, "tracks": tracks, "artists": {}})
+    base = doc({"t1": {"date": "2000", "precision": "year", "retry": 1},
+                "t2": {"date": "1990", "precision": "year"},
+                "t3": {"date": "1980", "precision": "year"}})
+    up = doc({"t1": {"date": "2000-01-02", "precision": "day"},
+              "t2": {"date": "1990-05-05", "precision": "day"},
+              "t3": {"date": "1980", "precision": "year"}})
+    mine = doc({"t1": {"date": "1999", "precision": "year"},
+                "t2": {"date": "1990", "precision": "year"},
+                "t3": {"date": "1981", "precision": "year"}})
     out = json.loads(msc.merge_text("data/release_dates.json", up, mine, base))
-    assert out["t1"] == {"date": "1999", "precision": "year"}
+    assert out["tracks"]["t1"] == {"date": "1999", "precision": "year"}
+    assert out["tracks"]["t2"] == {"date": "1990-05-05", "precision": "day"}
+    assert out["tracks"]["t3"] == {"date": "1981", "precision": "year"}

@@ -132,7 +132,7 @@ def merge_text(path, upstream, mine, base=None):
             except ValueError:
                 b = _MISSING
             merged = merge_json(json.loads(upstream), json.loads(mine), b,
-                               atomic_depth=1 if os.path.basename(lower) == "release_dates.json" else None)
+                               atomic_depth=2 if os.path.basename(lower) == "release_dates.json" else None)
         except ValueError as e:
             log(f"ERROR: cannot parse {path} ({e}); FALLING BACK TO UPSTREAM version")
             return upstream

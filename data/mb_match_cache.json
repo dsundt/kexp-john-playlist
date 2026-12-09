@@ -2133,5 +2133,17 @@
   "first_release_date": "2025-09-10",
   "recording_id": "329fc32a-325d-4b43-a878-8d6c9aff88ab",
   "_at": "2026-12-09T15:43:56.720758+00:00"
+ },
+ "rec:6865f998-9064-4fdf-9916-16c779af8ed7|walter martin": {
+  "isrcs": [
+   "USQY51714402"
+  ],
+  "aliases": [
+   "Walter R. Martin"
+  ],
+  "length_ms": 198000,
+  "first_release_date": "2017-02-22",
+  "recording_id": "6865f998-9064-4fdf-9916-16c779af8ed7",
+  "_at": "2026-12-09T15:52:35.997956+00:00"
  }
 }

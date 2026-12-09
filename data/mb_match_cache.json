@@ -4755,5 +4755,27 @@
   "first_release_date": "2014-10-28",
   "recording_id": "940df2c9-5e69-4f13-a9ad-cfa93d404d1c",
   "_at": "2026-12-09T17:33:08.405872+00:00"
+ },
+ "rec:3628055d-5b65-43a1-b662-0e9d4740cd22|black rebel motorcycle club": {
+  "isrcs": [],
+  "aliases": [
+   "B.R.M.C.",
+   "BRMC",
+   "Black Rebel Motor Cycle Club"
+  ],
+  "length_ms": 178000,
+  "first_release_date": "2010-10-12",
+  "recording_id": "3628055d-5b65-43a1-b662-0e9d4740cd22",
+  "_at": "2026-12-09T17:42:42.639098+00:00"
+ },
+ "rec:a4d196a9-8e29-4d12-94a5-da3235296241|call": {
+  "isrcs": [
+   "USIR20000626"
+  ],
+  "aliases": [],
+  "length_ms": 225960,
+  "first_release_date": "1994-10-18",
+  "recording_id": "a4d196a9-8e29-4d12-94a5-da3235296241",
+  "_at": "2026-12-09T17:42:44.729875+00:00"
  }
 }

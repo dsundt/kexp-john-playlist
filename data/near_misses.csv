@@ -39,3 +39,5 @@ timestamp,artist,song,candidate,spotify_id,reason
 2026-12-09T14:15:40.418847-08:00,John Lennon,Isolation,John Lennon — Isolation - Remastered 2010,2gHWYBlLkJupAvizrLWUep,duration_mismatch
 2026-12-09T14:15:40.418847-08:00,Deluxx Folk Implosion,Daddy Never Understood,The Folk Implosion — Daddy Never Understood,74ogX0YtmNA3Rln65OFQFR,artist_token_overlap
 2026-12-09T14:15:40.418847-08:00,Blur,"Girls & Boys (Pet Shop Boys 7"" remix)","Blur, Pet Shop Boys — Girls & Boys - Pet Shop Boys Remix, 2012 Remaster",3L5122kKzoI6UV4T3ei3N4,unclassified_decoration
+2026-12-09T14:46:43.483873-08:00,Toadies,I Burn,Toadies — I Burn,0o8VkvWxucww7ANnK6v76l,duration_mismatch
+2026-12-09T14:46:43.483873-08:00,Elvis Costello,Pump It Up,Elvis Costello & The Attractions — Pump It Up,6d3cG1bgqEmEAOPsKcokLE,artist_token_overlap

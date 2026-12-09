@@ -439,6 +439,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "beastie boys|ch check it out clean version": {
+   "key": "beastie boys|ch check it out clean version",
+   "artist": "Beastie Boys",
+   "song": "Ch-Check It Out (clean version)",
+   "first_seen": "2026-12-09T14:46:43.483873-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:46:43.483873-08:00",
+   "airdate": "2026-06-15T08:37:58-07:00",
+   "recording_id": "e6777dcc-89c2-4713-83e0-1388bd46e13e",
+   "source": "recovery"
+  },
   "beastie boys|three mcs and one dj": {
    "key": "beastie boys|three mcs and one dj",
    "artist": "Beastie Boys",
@@ -2017,6 +2032,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "david bowie|the story behind life on mars": {
+   "key": "david bowie|the story behind life on mars",
+   "artist": "David Bowie",
+   "song": "The Story Behind \"Life on Mars\"",
+   "first_seen": "2026-12-09T14:46:43.483873-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:46:43.483873-08:00",
+   "airdate": "2026-06-22T08:45:46-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "david byrne and choir choir choir|heroes": {
    "key": "david byrne and choir choir choir|heroes",
    "artist": "David Byrne and Choir! Choir! Choir!",
@@ -2643,6 +2673,28 @@
    "next_retry_at": "2026-12-10T10:18:15.880271-08:00",
    "airdate": "2026-01-29T09:44:30-08:00",
    "recording_id": "6f8d55d0-8afc-45f7-bad2-1d9b710e2c7e",
+   "source": "recovery"
+  },
+  "elvis costello|pump it up": {
+   "key": "elvis costello|pump it up",
+   "artist": "Elvis Costello",
+   "song": "Pump It Up",
+   "first_seen": "2026-12-09T14:46:43.483873-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "6d3cG1bgqEmEAOPsKcokLE",
+    "uri": "spotify:track:6d3cG1bgqEmEAOPsKcokLE",
+    "name": "Pump It Up",
+    "artist": "Elvis Costello & The Attractions",
+    "score": 0.75,
+    "reason": "artist_token_overlap"
+   },
+   "next_retry_at": "2026-12-10T14:46:43.483873-08:00",
+   "airdate": "2026-06-16T08:29:16-07:00",
+   "recording_id": "baacd0ab-fae5-4f00-a27b-a3f6386afa4a",
    "source": "recovery"
   },
   "emancipator sigur ros and mobb deep|shook": {
@@ -4292,6 +4344,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "king gizzard and the lizard wizard|rattlesnake": {
+   "key": "king gizzard and the lizard wizard|rattlesnake",
+   "artist": "King Gizzard & The Lizard Wizard",
+   "song": "Rattlesnake",
+   "first_seen": "2026-12-09T14:46:43.483873-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:46:43.483873-08:00",
+   "airdate": "2026-06-18T07:09:41-07:00",
+   "recording_id": "95fa629b-fada-4c7e-b4e3-ea9d0f66a2e6",
+   "source": "recovery"
+  },
   "king gizzard and the lizard wizard|swan song live gift remix": {
    "key": "king gizzard and the lizard wizard|swan song live gift remix",
    "artist": "King Gizzard & the Lizard Wizard",
@@ -4952,6 +5019,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "massive attack|inertia creeps manic street preachers version": {
+   "key": "massive attack|inertia creeps manic street preachers version",
+   "artist": "Massive Attack",
+   "song": "Inertia Creeps (Manic Street Preachers version)",
+   "first_seen": "2026-12-09T14:46:43.483873-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:46:43.483873-08:00",
+   "airdate": "2026-06-17T07:57:34-07:00",
+   "recording_id": "cfd52b97-146a-4c95-a860-7c8168ef0756",
+   "source": "recovery"
+  },
   "math and physics club|indian summer": {
    "key": "math and physics club|indian summer",
    "artist": "Math and Physics Club",
@@ -5566,6 +5648,21 @@
    "airdate": "2026-11-19T08:17:00.009301-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "norman blake|big rock candy mountain": {
+   "key": "norman blake|big rock candy mountain",
+   "artist": "Norman Blake",
+   "song": "Big Rock Candy Mountain",
+   "first_seen": "2026-12-09T14:46:43.483873-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:46:43.483873-08:00",
+   "airdate": "2026-06-18T09:53:48-07:00",
+   "recording_id": "b3ad65a2-5564-4de3-ab25-9c673fd6f3ea",
+   "source": "recovery"
   },
   "nusrat fateh ali khan feat eddie vedder|the face of love": {
    "key": "nusrat fateh ali khan feat eddie vedder|the face of love",
@@ -7548,6 +7645,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "the clash|radio clash": {
+   "key": "the clash|radio clash",
+   "artist": "The Clash",
+   "song": "Radio Clash",
+   "first_seen": "2026-12-09T14:46:43.483873-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:46:43.483873-08:00",
+   "airdate": "2026-06-26T08:01:29-07:00",
+   "recording_id": "a108687f-dd6f-4d15-9619-1c6f1654fea7",
+   "source": "recovery"
+  },
   "the colour field|cant get enough of you baby": {
    "key": "the colour field|cant get enough of you baby",
    "artist": "The Colour Field",
@@ -8093,6 +8205,21 @@
    "recording_id": "66b7a088-7769-4194-91af-35547da1aa56",
    "source": "not_found_csv"
   },
+  "the smashing pumpkins|glynis": {
+   "key": "the smashing pumpkins|glynis",
+   "artist": "The Smashing Pumpkins",
+   "song": "Glynis",
+   "first_seen": "2026-12-09T14:46:43.483873-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:46:43.483873-08:00",
+   "airdate": "2026-06-23T07:41:59-07:00",
+   "recording_id": "3923f66d-5afa-41df-a5c2-32dff117ed47",
+   "source": "recovery"
+  },
   "the specials|pressure drop": {
    "key": "the specials|pressure drop",
    "artist": "The Specials",
@@ -8346,6 +8473,28 @@
    "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
    "airdate": "2026-03-25T08:27:34-07:00",
    "recording_id": null,
+   "source": "recovery"
+  },
+  "toadies|i burn": {
+   "key": "toadies|i burn",
+   "artist": "Toadies",
+   "song": "I Burn",
+   "first_seen": "2026-12-09T14:46:43.483873-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "0o8VkvWxucww7ANnK6v76l",
+    "uri": "spotify:track:0o8VkvWxucww7ANnK6v76l",
+    "name": "I Burn",
+    "artist": "Toadies",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T14:46:43.483873-08:00",
+   "airdate": "2026-06-09T09:51:01-07:00",
+   "recording_id": "572c0198-013e-4932-a8f5-07fa7aa0d014",
    "source": "recovery"
   },
   "tom mcgovern|jack and diane but most of the lyrics are suckin on a chili dog": {
@@ -8632,6 +8781,21 @@
    "airdate": "2026-04-30T07:14:30.704889-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "wall of voodoo|mexican radio edit": {
+   "key": "wall of voodoo|mexican radio edit",
+   "artist": "Wall of Voodoo",
+   "song": "Mexican Radio (edit)",
+   "first_seen": "2026-12-09T14:46:43.483873-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T14:46:43.483873-08:00",
+   "airdate": "2026-06-26T07:57:53-07:00",
+   "recording_id": "adfa4ce4-0c0a-4cfa-ad2c-9a30c6eacbc8",
+   "source": "recovery"
   },
   "was not was|hello dad im in jail": {
    "key": "was not was|hello dad im in jail",

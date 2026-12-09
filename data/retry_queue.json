@@ -462,6 +462,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "betty hutton|its oh so quiet": {
+   "key": "betty hutton|its oh so quiet",
+   "artist": "Betty Hutton",
+   "song": "It's Oh So Quiet",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-25T07:50:44-07:00",
+   "recording_id": "37a2a074-1ba8-4342-9df1-76c99364314b",
+   "source": "recovery"
+  },
   "beyonce feat kendrick lamar|freedom": {
    "key": "beyonce feat kendrick lamar|freedom",
    "artist": "Beyoncé feat. Kendrick Lamar",
@@ -505,6 +520,21 @@
    "next_retry_at": "2026-12-10T08:35:04.276611-08:00",
    "airdate": "2025-12-05T09:34:24-08:00",
    "recording_id": "82f40423-97f7-406a-937c-e76c0429021a",
+   "source": "recovery"
+  },
+  "bill mcclintock|chained uptight van halen and stevie wonder": {
+   "key": "bill mcclintock|chained uptight van halen and stevie wonder",
+   "artist": "Bill McClintock",
+   "song": "Chained Uptight (Van Halen and Stevie Wonder)",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-27T07:47:21-07:00",
+   "recording_id": "e95027fb-4759-4df3-97c8-daacac229b09",
    "source": "recovery"
   },
   "bill mcclintock|killing in the name of a terrible holy lie": {
@@ -701,6 +731,36 @@
    "airdate": "2025-10-07T07:22:19.574458-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "bob dylan|man on the street": {
+   "key": "bob dylan|man on the street",
+   "artist": "Bob Dylan",
+   "song": "Man on the Street",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-02T08:30:35-08:00",
+   "recording_id": "ad3d0e42-bae6-4803-abfc-eb97680a4ade",
+   "source": "recovery"
+  },
+  "bob eucker and friends|movie clips including just a bit outside": {
+   "key": "bob eucker and friends|movie clips including just a bit outside",
+   "artist": "Bob Eucker and friends",
+   "song": "Movie Clips including Just a Bit Outside",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-25T09:09:01-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "bob marley and the wailers with lp giobbi|could you be loved": {
    "key": "bob marley and the wailers with lp giobbi|could you be loved",
@@ -1495,6 +1555,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "david bowie and damon albard|fashion live on french television": {
+   "key": "david bowie and damon albard|fashion live on french television",
+   "artist": "David Bowie & Damon Albard",
+   "song": "Fashion (live on French television)",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-23T09:34:13-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "david bowie|america": {
    "key": "david bowie|america",
    "artist": "David Bowie",
@@ -1622,6 +1697,28 @@
    "recording_id": "859732be-5b82-428d-93e9-7a8d6f643c8f",
    "source": "recovery"
   },
+  "david bowie|im afraid of americans v1": {
+   "key": "david bowie|im afraid of americans v1",
+   "artist": "David Bowie",
+   "song": "I’m Afraid of Americans (V1)",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "7uEJJFl1UJur4sV0DVLNbW",
+    "uri": "spotify:track:7uEJJFl1UJur4sV0DVLNbW",
+    "name": "I'm Afraid Of Americans V1 - 2022 Remaster",
+    "artist": "David Bowie",
+    "score": 0.825,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-06T09:36:55-08:00",
+   "recording_id": "e3626970-a67d-4943-9a16-42b767bfde96",
+   "source": "recovery"
+  },
   "david bowie|never play to the gallery": {
    "key": "david bowie|never play to the gallery",
    "artist": "David Bowie",
@@ -1741,6 +1838,21 @@
    "airdate": "2026-01-05T09:56:14.591182-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "de la soul feat jungle brothers q tip phife dawg queen latifah and monie love|buddy native tongue decision version": {
+   "key": "de la soul feat jungle brothers q tip phife dawg queen latifah and monie love|buddy native tongue decision version",
+   "artist": "De La Soul feat. Jungle Brothers, Q‐Tip, Phife Dawg, Queen Latifah & Monie Love",
+   "song": "Buddy (\"Native Tongue Decision\" version)",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-23T09:45:44-07:00",
+   "recording_id": "bac5380d-9444-4370-b633-f60da3449a21",
+   "source": "recovery"
   },
   "de la soul feat nas|run it back": {
    "key": "de la soul feat nas|run it back",
@@ -1944,6 +2056,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "dj shadow|lost and found": {
+   "key": "dj shadow|lost and found",
+   "artist": "DJ Shadow",
+   "song": "Lost & Found",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "52GGlpHkCAXmdOwprlsJiq",
+    "uri": "spotify:track:52GGlpHkCAXmdOwprlsJiq",
+    "name": "Lost & Found - Medley",
+    "artist": "DJ Shadow",
+    "score": 0.85,
+    "reason": "unclassified_decoration"
+   },
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-27T09:24:11-07:00",
+   "recording_id": "f938a2e9-9966-443e-a23a-4e017737e1cd",
+   "source": "recovery"
+  },
   "dna feat suzanne vega|toms diner": {
    "key": "dna feat suzanne vega|toms diner",
    "artist": "DNA feat. Suzanne Vega",
@@ -2018,6 +2152,21 @@
    "airdate": "2026-08-26T09:43:41.693271-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "donald sutherland and will smith|six degrees of separation trailer": {
+   "key": "donald sutherland and will smith|six degrees of separation trailer",
+   "artist": "Donald Sutherland and Will Smith",
+   "song": "Six Degrees of Separation Trailer",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-24T08:03:42-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "dr amy lindsey|morning show theme": {
    "key": "dr amy lindsey|morning show theme",
@@ -2911,6 +3060,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "ian mckellen w dr amy lindsey|shakespear speech with the morning show theme": {
+   "key": "ian mckellen w dr amy lindsey|shakespear speech with the morning show theme",
+   "artist": "Ian McKellen w/ Dr. Amy Lindsey",
+   "song": "Shakespear Speech with the Morning Show Theme",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-18T07:00:51-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "ian of nation of language fame|thank you john sub pop and the kexp community": {
    "key": "ian of nation of language fame|thank you john sub pop and the kexp community",
    "artist": "Ian of Nation of Language Fame",
@@ -3014,6 +3178,21 @@
    "airdate": "2025-08-15T20:14:02.461012-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "jack sheldon and terry morel|conjunction junction": {
+   "key": "jack sheldon and terry morel|conjunction junction",
+   "artist": "Jack Sheldon & Terry Morel",
+   "song": "Conjunction Junction",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-10T08:25:05-07:00",
+   "recording_id": "d9806420-8302-4eae-b460-876e9af0053d",
+   "source": "recovery"
   },
   "james van der beek|worthy of gods love": {
    "key": "james van der beek|worthy of gods love",
@@ -3270,6 +3449,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "joey and kermit|abc cookie monster song i love you": {
+   "key": "joey and kermit|abc cookie monster song i love you",
+   "artist": "Joey and Kermit",
+   "song": "ABC Cookie Monster Song...I love you",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-10T08:09:16-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "john and yoko the plastic ono band with the harlem community choir|happy xmas": {
    "key": "john and yoko the plastic ono band with the harlem community choir|happy xmas",
    "artist": "John & Yoko / The Plastic Ono Band with The Harlem Community Choir",
@@ -3374,6 +3568,21 @@
    "airdate": "2025-08-15T19:55:08.806963-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "john lennon and plastic ono band|give peace a chance": {
+   "key": "john lennon and plastic ono band|give peace a chance",
+   "artist": "John Lennon & Plastic Ono Band",
+   "song": "Give Peace a Chance",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-09T07:42:39-07:00",
+   "recording_id": "ef28efda-f585-4c6a-a25c-7de6de5b9507",
+   "source": "recovery"
   },
   "john lennon and plastic ono band|imagine": {
    "key": "john lennon and plastic ono band|imagine",
@@ -3681,6 +3890,21 @@
    "airdate": "2025-12-04T09:44:16.267128-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "kristin hersh|elizabeth june": {
+   "key": "kristin hersh|elizabeth june",
+   "artist": "Kristin Hersh",
+   "song": "Elizabeth June",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-25T07:58:38-07:00",
+   "recording_id": "d4f94f93-c085-49ca-ba37-2f19cd5d38db",
+   "source": "recovery"
   },
   "kronos quartet feat allison russell asha bhosle and willie nelson|hard rain": {
    "key": "kronos quartet feat allison russell asha bhosle and willie nelson|hard rain",
@@ -4357,6 +4581,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "merrilee rush|child of mine": {
+   "key": "merrilee rush|child of mine",
+   "artist": "Merrilee Rush",
+   "song": "Child of Mine",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-25T09:20:31-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "merry clayton and the rolling stones|gimme shelter": {
    "key": "merry clayton and the rolling stones|gimme shelter",
    "artist": "Merry Clayton & The Rolling Stones",
@@ -4492,6 +4731,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "mister rogers|testimony before the senate subcommittee on communications": {
+   "key": "mister rogers|testimony before the senate subcommittee on communications",
+   "artist": "Mister Rogers",
+   "song": "testimony before the Senate Subcommittee on Communications",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-10T09:20:41-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "mister rogers|what do you do with the mad that you feel": {
    "key": "mister rogers|what do you do with the mad that you feel",
    "artist": "Mister Rogers",
@@ -4581,6 +4835,21 @@
    "airdate": "2025-08-15T20:03:27.119829-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "mt fog|the sky surrounds us all the time": {
+   "key": "mt fog|the sky surrounds us all the time",
+   "artist": "Mt Fog",
+   "song": "The Sky Surrounds Us All the Time",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-17T08:13:56-07:00",
+   "recording_id": "c6ce64c7-bc37-41a2-83dd-227590bb59ae",
+   "source": "recovery"
   },
   "mtv|the produced intro to live aid": {
    "key": "mtv|the produced intro to live aid",
@@ -4979,6 +5248,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "phoebe bridgers|friday im in love": {
+   "key": "phoebe bridgers|friday im in love",
+   "artist": "Phoebe Bridgers",
+   "song": "Friday I'm In Love",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "6vC7mF2CXYW6MVF2voO4FU",
+    "uri": "spotify:track:6vC7mF2CXYW6MVF2voO4FU",
+    "name": "Friday I’m In Love - Recorded at Spotify Studios NYC",
+    "artist": "Phoebe Bridgers",
+    "score": 0.8,
+    "reason": "unclassified_decoration"
+   },
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-25T08:11:56-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "pixies|i cant forget": {
    "key": "pixies|i cant forget",
    "artist": "Pixies",
@@ -5142,6 +5433,58 @@
    "airdate": "2025-08-15T20:18:58.169394-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "r e m and eddie vedder|man on the moon": {
+   "key": "r e m and eddie vedder|man on the moon",
+   "artist": "R.E.M. & Eddie Vedder",
+   "song": "Man on The Moon",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "4jLv3tDBu8ww2R07DvL12s",
+    "uri": "spotify:track:4jLv3tDBu8ww2R07DvL12s",
+    "name": "Man On The Moon",
+    "artist": "R.E.M.",
+    "score": 0.8,
+    "reason": "missing_co_artist"
+   },
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-25T09:03:31-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
+  "r e m|9 dream": {
+   "key": "r e m|9 dream",
+   "artist": "R.E.M.",
+   "song": "#9 Dream",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-26T09:47:59-07:00",
+   "recording_id": "58ce0b8d-0095-4f41-823e-e17688da5516",
+   "source": "recovery"
+  },
+  "r e m|country feedback kexp clean edit": {
+   "key": "r e m|country feedback kexp clean edit",
+   "artist": "R.E.M.",
+   "song": "Country Feedback (KEXP Clean Edit)",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-18T09:50:09-07:00",
+   "recording_id": "0c4b7e22-9b70-4a6c-bc96-60258ae3d372",
+   "source": "recovery"
   },
   "rage against the machine|white riot": {
    "key": "rage against the machine|white riot",
@@ -5314,6 +5657,21 @@
    "airdate": "2026-12-09T07:08:52-08:00",
    "recording_id": null,
    "source": "live"
+  },
+  "rose and kitty|doubt your commitment to sparkle motion": {
+   "key": "rose and kitty|doubt your commitment to sparkle motion",
+   "artist": "Rose and Kitty",
+   "song": "Doubt Your Commitment to Sparkle Motion",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-24T08:24:18-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "royksopp feat fever ray and trentemøller|what else is there": {
    "key": "royksopp feat fever ray and trentemøller|what else is there",
@@ -5524,6 +5882,21 @@
    "airdate": "2025-08-15T19:59:55.397692-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "shad|morning show theme": {
+   "key": "shad|morning show theme",
+   "artist": "Shad",
+   "song": "Morning Show Theme",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-26T08:56:47-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "sharon van etten and the attachment theory|afterlife": {
    "key": "sharon van etten and the attachment theory|afterlife",
@@ -5756,6 +6129,21 @@
    "airdate": "2026-12-02T07:05:58.074014-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "skeewiff|twelve skeewiffs combo breaker remix": {
+   "key": "skeewiff|twelve skeewiffs combo breaker remix",
+   "artist": "Skeewiff",
+   "song": "Twelve - Skeewiff's Combo Breaker Remix",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-10T09:36:23-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "smashing orange|all girls are mine": {
    "key": "smashing orange|all girls are mine",
@@ -6079,6 +6467,43 @@
    "recording_id": "643235b2-c476-4eb9-9e45-f993bf81d3a0",
    "source": "recovery"
   },
+  "tanya donelly and dylan in the movies|the lovecats": {
+   "key": "tanya donelly and dylan in the movies|the lovecats",
+   "artist": "Tanya Donelly & Dylan in the Movies",
+   "song": "The Lovecats",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-25T08:08:04-07:00",
+   "recording_id": "627bede2-2bea-4a44-9d92-f2b3553e2dcc",
+   "source": "recovery"
+  },
+  "tears for fears|head over heels": {
+   "key": "tears for fears|head over heels",
+   "artist": "Tears for Fears",
+   "song": "Head Over Heels",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "748yv6bb3l3CcKS45a6SZ8",
+    "uri": "spotify:track:748yv6bb3l3CcKS45a6SZ8",
+    "name": "Head Over Heels",
+    "artist": "Tears For Fears",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-12T08:48:32-07:00",
+   "recording_id": "aedd04c0-dc20-42a8-a86d-b15952380bdb",
+   "source": "recovery"
+  },
   "tears for fears|the making of everybody wants to rule the world": {
    "key": "tears for fears|the making of everybody wants to rule the world",
    "artist": "Tears for Fears",
@@ -6274,6 +6699,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "the beatles|youve got to hide your love away": {
+   "key": "the beatles|youve got to hide your love away",
+   "artist": "The Beatles",
+   "song": "You’ve Got to Hide Your Love Away",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-26T09:46:04-07:00",
+   "recording_id": "c4de7264-2d02-49d9-ab8d-c89ce568f963",
+   "source": "recovery"
+  },
   "the black tones|troublemaker": {
    "key": "the black tones|troublemaker",
    "artist": "The Black Tones",
@@ -6288,6 +6728,21 @@
    "airdate": "2026-04-30T09:51:23.812298-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "the breakfast club|first scene": {
+   "key": "the breakfast club|first scene",
+   "artist": "The Breakfast Club",
+   "song": "First Scene",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-24T07:04:13-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "the brudi brothers|house of the rising sun": {
    "key": "the brudi brothers|house of the rising sun",
@@ -6883,7 +7338,7 @@
    "best_candidate": null,
    "next_retry_at": "2026-12-09T06:50:46.981659-08:00",
    "airdate": "2025-08-15T19:59:54.707030-07:00",
-   "recording_id": null,
+   "recording_id": "83f59989-d06d-4d0a-a377-2252da03f615",
    "source": "not_found_csv"
   },
   "the sisters of mercy|jolene": {
@@ -6898,7 +7353,7 @@
    "best_candidate": null,
    "next_retry_at": "2026-12-09T06:50:46.981659-08:00",
    "airdate": "2026-03-02T09:48:27.911195-08:00",
-   "recording_id": null,
+   "recording_id": "66b7a088-7769-4194-91af-35547da1aa56",
    "source": "not_found_csv"
   },
   "the specials|pressure drop": {
@@ -7006,6 +7461,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "the very best feat billy idol|eyes without a face": {
+   "key": "the very best feat billy idol|eyes without a face",
+   "artist": "The Very Best feat. Billy Idol",
+   "song": "Eyes Without a Face",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-05T08:10:00-08:00",
+   "recording_id": "6849ec0d-8829-4e6f-9528-0047f7a8906c",
+   "source": "recovery"
+  },
   "the voom blooms|thoughts of rena": {
    "key": "the voom blooms|thoughts of rena",
    "artist": "The Voom Blooms",
@@ -7110,6 +7580,21 @@
    "airdate": "2026-04-16T08:20:22.500502-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "tim robbins|tenderness": {
+   "key": "tim robbins|tenderness",
+   "artist": "Tim Robbins",
+   "song": "Tenderness",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-25T08:27:34-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "tom mcgovern|jack and diane but most of the lyrics are suckin on a chili dog": {
    "key": "tom mcgovern|jack and diane but most of the lyrics are suckin on a chili dog",
@@ -7261,6 +7746,36 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "u2 with mick jagger fergie and will i am|gimme shelter": {
+   "key": "u2 with mick jagger fergie and will i am|gimme shelter",
+   "artist": "U2 with Mick Jagger, Fergie, and will.i.am",
+   "song": "Gimme Shelter",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-27T09:15:01-07:00",
+   "recording_id": "47216ee1-1c33-489d-8528-b6bbd4f30a53",
+   "source": "recovery"
+  },
+  "u2|helter skelter": {
+   "key": "u2|helter skelter",
+   "artist": "U2",
+   "song": "Helter Skelter",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-24T09:51:29-07:00",
+   "recording_id": "0d554058-737c-4a50-b1cc-3ac10f7153ee",
+   "source": "recovery"
+  },
   "uestlove|dj kool herc births hip hop plus the history of scratching n more": {
    "key": "uestlove|dj kool herc births hip hop plus the history of scratching n more",
    "artist": "?uestlove",
@@ -7380,6 +7895,21 @@
    "airdate": "2025-08-15T19:58:37.533161-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "weird al yankovic|talks about asking kurt cobain if he could parody smells like teen spirit": {
+   "key": "weird al yankovic|talks about asking kurt cobain if he could parody smells like teen spirit",
+   "artist": "“Weird Al” Yankovic",
+   "song": "Talks about asking Kurt Cobain if he could parody Smells Like Teen Spirit",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-27T08:26:46-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "wham|careless whisper": {
    "key": "wham|careless whisper",
@@ -7501,6 +8031,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "x eddie vedder|devil doll": {
+   "key": "x eddie vedder|devil doll",
+   "artist": "X, Eddie Vedder",
+   "song": "Devil Doll",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-25T09:06:04-07:00",
+   "recording_id": "b2cbef20-3553-4a6e-9cf6-c4c13935633f",
+   "source": "recovery"
+  },
   "xtc|the mayor of simpleton": {
    "key": "xtc|the mayor of simpleton",
    "artist": "XTC",
@@ -7515,6 +8060,28 @@
    "airdate": "2025-08-15T19:57:55.722073-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "x|wild thing": {
+   "key": "x|wild thing",
+   "artist": "X",
+   "song": "Wild Thing",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "3nnD8fMdrI6JaOcIXWn1Vu",
+    "uri": "spotify:track:3nnD8fMdrI6JaOcIXWn1Vu",
+    "name": "Wild Thing",
+    "artist": "Lazy X",
+    "score": 0.7,
+    "reason": "artist_token_overlap"
+   },
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-25T09:09:40-07:00",
+   "recording_id": "fbb8d1af-9e31-4ab3-a8e7-fac812d5756c",
+   "source": "recovery"
   },
   "ya tseen feat ashley young|ircenrraat": {
    "key": "ya tseen feat ashley young|ircenrraat",
@@ -7590,6 +8157,21 @@
    "airdate": "2025-08-15T20:19:47.164699-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "yttling jazz|illegal hit joshua idehen and saturday monday remake": {
+   "key": "yttling jazz|illegal hit joshua idehen and saturday monday remake",
+   "artist": "Yttling Jazz",
+   "song": "Illegal Hit (Joshua Idehen & Saturday, Monday Remake)",
+   "first_seen": "2026-12-09T13:11:33.249346-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
+   "airdate": "2026-03-02T09:06:48-08:00",
+   "recording_id": "18d6255b-a21c-451d-ac8c-a01fb634ec3e",
+   "source": "recovery"
   },
   "zeds dead|channel flipping": {
    "key": "zeds dead|channel flipping",

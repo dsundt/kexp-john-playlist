@@ -61,7 +61,7 @@ def _union_lists(upstream, mine):
     return out
 
 
-def merge3(base, upstream, mine):
+def merge3(base, upstream, mine, atomic_depth=None, _d=0):
     """Three-way merge of parsed JSON values; any argument may be _MISSING.
 
     Changed only upstream -> upstream; only the run -> the run; both ->
@@ -78,11 +78,14 @@ def merge3(base, upstream, mine):
         return mine
     if mine is _MISSING:
         return upstream
+    if (atomic_depth is not None and _d >= atomic_depth
+            and isinstance(upstream, dict) and isinstance(mine, dict)):
+        return mine  # both changed the same record: keep one complete record
     if isinstance(upstream, dict) and isinstance(mine, dict):
         b = base if isinstance(base, dict) else {}
         out = {}
         for k in list(upstream) + [k for k in mine if k not in upstream]:
-            v = merge3(b.get(k, _MISSING), upstream.get(k, _MISSING), mine.get(k, _MISSING))
+            v = merge3(b.get(k, _MISSING), upstream.get(k, _MISSING), mine.get(k, _MISSING), atomic_depth, _d + 1)
             if v is not _MISSING:
                 out[k] = v
         return out
@@ -91,8 +94,8 @@ def merge3(base, upstream, mine):
     return mine
 
 
-def merge_json(upstream, mine, base=_MISSING):
-    return merge3(base, upstream, mine)
+def merge_json(upstream, mine, base=_MISSING, atomic_depth=None):
+    return merge3(base, upstream, mine, atomic_depth)
 
 
 def merge_csv(upstream, mine):
@@ -128,7 +131,8 @@ def merge_text(path, upstream, mine, base=None):
                 b = json.loads(base) if base is not None else _MISSING
             except ValueError:
                 b = _MISSING
-            merged = merge_json(json.loads(upstream), json.loads(mine), b)
+            merged = merge_json(json.loads(upstream), json.loads(mine), b,
+                               atomic_depth=1 if os.path.basename(lower) == "release_dates.json" else None)
         except ValueError as e:
             log(f"ERROR: cannot parse {path} ({e}); FALLING BACK TO UPSTREAM version")
             return upstream

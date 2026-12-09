@@ -224,3 +224,11 @@ def test_modify_delete_still_deletes_when_upstream_unchanged(repos, monkeypatch)
     commit_all(run, "done")
     _push(run, monkeypatch)
     assert not os.path.exists(os.path.join(run, "data/pending_outputs.json"))
+
+
+def test_release_dates_same_track_keeps_one_complete_record():
+    base = json.dumps({"t1": {"date": "2000", "precision": "year", "retry": 1}})
+    up = json.dumps({"t1": {"date": "2000-01-02", "precision": "day"}})
+    mine = json.dumps({"t1": {"date": "1999", "precision": "year"}})
+    out = json.loads(msc.merge_text("data/release_dates.json", up, mine, base))
+    assert out["t1"] == {"date": "1999", "precision": "year"}

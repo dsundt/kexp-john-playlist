@@ -29239,5 +29239,19 @@
   "first_release_date": null,
   "recording_id": null,
   "_at": "2026-12-10T17:52:28.127637+00:00"
+ },
+ "rec:c6527907-fa24-410b-8d79-739d2436bade|thundercat": {
+  "isrcs": [
+   "US25X1090541"
+  ],
+  "aliases": [
+   "Stephen \"Thundercat\" Bruner",
+   "Stephen Bruner",
+   "Stephen Lee Bruner"
+  ],
+  "length_ms": 214000,
+  "first_release_date": "2017-01-25",
+  "recording_id": "c6527907-fa24-410b-8d79-739d2436bade",
+  "_at": "2026-12-10T18:06:30.139898+00:00"
  }
 }

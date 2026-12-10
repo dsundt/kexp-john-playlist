@@ -29153,5 +29153,16 @@
   "first_release_date": "2021-10-07",
   "recording_id": "26507ec9-72a1-4e24-a692-79f68c3fa9e0",
   "_at": "2026-12-10T17:07:02.378282+00:00"
+ },
+ "rec:5c082bb2-bce6-4980-ad41-9aa159a16c8c|lucinda williams": {
+  "isrcs": [],
+  "aliases": [
+   "Lucinda Gayl Williams",
+   "Williams, Lucinda"
+  ],
+  "length_ms": 192160,
+  "first_release_date": "1993-07-06",
+  "recording_id": "5c082bb2-bce6-4980-ad41-9aa159a16c8c",
+  "_at": "2026-12-10T17:18:14.553899+00:00"
  }
 }

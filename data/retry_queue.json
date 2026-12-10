@@ -5518,6 +5518,21 @@
    "recording_id": "45c70973-69e7-4d76-8cca-1b22a1ea8ff9",
    "source": "recovery"
   },
+  "lucinda williams|main road": {
+   "key": "lucinda williams|main road",
+   "artist": "Lucinda Williams",
+   "song": "Main Road",
+   "first_seen": "2026-12-10T09:18:04.055998-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-11T09:18:04.055998-08:00",
+   "airdate": "2026-12-10T09:07:27-08:00",
+   "recording_id": "5c082bb2-bce6-4980-ad41-9aa159a16c8c",
+   "source": "live"
+  },
   "m a r r s|pump up the volume 12 us version": {
    "key": "m a r r s|pump up the volume 12 us version",
    "artist": "M|A|R|R|S",

@@ -29030,5 +29030,20 @@
   "first_release_date": "1971-04-09",
   "recording_id": "11d2a611-1032-4b7e-a3ad-0ae5fcfdb6b2",
   "_at": "2026-12-10T15:17:32.394245+00:00"
+ },
+ "rec:dd6d8e5c-7050-4510-a5ff-b619ba2b92a5|george harrison": {
+  "isrcs": [
+   "GB77R1400043",
+   "GBAYE0001289"
+  ],
+  "aliases": [
+   "G. Harrison",
+   "George Harrison MBE",
+   "George Harrison and Friends"
+  ],
+  "length_ms": 227000,
+  "first_release_date": "1970-11-27",
+  "recording_id": "dd6d8e5c-7050-4510-a5ff-b619ba2b92a5",
+  "_at": "2026-12-10T15:27:39.563665+00:00"
  }
 }

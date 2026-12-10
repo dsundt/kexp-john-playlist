@@ -50,3 +50,8 @@ timestamp,artist,song,candidate,spotify_id,reason
 2026-12-09T15:17:39.775541-08:00,The Frames,Star Star,"The Frames, Glen Hansard — Star Star",601Y6igy4Xewfm3daAN5c5,duration_mismatch
 2026-12-09T15:17:39.775541-08:00,Pixies,Oh My Golly!,Pixies — Oh My Golly! - 2007 Remaster,3TdTQ1Uk8mph3yxYxcsQpI,duration_mismatch
 2026-12-09T15:17:39.775541-08:00,Elbow,One Day Like This,Elbow — One Day Like This,0JrrsTW0c6tYbk3tfYPVbA,duration_mismatch
+2026-12-09T15:48:40.956691-08:00,Radiohead,The National Anthem,Radiohead — The National Anthem,4Wgj6jzoI2gYlumXdYAB8U,duration_mismatch
+2026-12-09T15:48:40.956691-08:00,Møtrik & TEKE::TEKE,Weightless (SEI remix),"Motrik, TEKE::TEKE, Sei Nakauchi Pelletier — Weightless - SEI Remix",4EoKcXpVrBgfIWTXFrRMpP,secondary_artist_only
+2026-12-09T15:48:40.956691-08:00,The Middle East,Blood,The Middle East — Blood,5G9Y4QGIaIxmnWwV5JYWV1,duration_mismatch
+2026-12-09T15:48:40.956691-08:00,Simon & Garfunkel,Bookends Theme,Simon & Garfunkel — Bookends Theme,6sIxdSgR1qM0DZ1zbeJTMu,duration_mismatch
+2026-12-09T15:48:40.956691-08:00,Tina Turner,There’ll Always Be Music,Tina Turner — There'll Always Be Music,6a4JcRJ4x2b45z2cTA6ed1,duration_mismatch

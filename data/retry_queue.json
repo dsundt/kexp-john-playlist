@@ -739,6 +739,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "bill monroe|my last days on earth": {
+   "key": "bill monroe|my last days on earth",
+   "artist": "Bill Monroe",
+   "song": "My Last Days on Earth",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-26T08:26:59-07:00",
+   "recording_id": "aa3b7c76-ff93-4d4d-8a2d-89cdfc547f6d",
+   "source": "recovery"
+  },
   "billy bragg|telling the story of his song city of heroes": {
    "key": "billy bragg|telling the story of his song city of heroes",
    "artist": "Billy Bragg",
@@ -896,6 +911,21 @@
    "recording_id": null,
    "source": "recovery"
   },
+  "bob harris and paul francis webster|theme from spider man": {
+   "key": "bob harris and paul francis webster|theme from spider man",
+   "artist": "Bob Harris & Paul Francis Webster",
+   "song": "Theme From Spider‐Man",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-24T09:40:12-07:00",
+   "recording_id": "4138ab56-4b17-499e-9009-28bfb285915a",
+   "source": "recovery"
+  },
   "bob marley and the wailers with lp giobbi|could you be loved": {
    "key": "bob marley and the wailers with lp giobbi|could you be loved",
    "artist": "Bob Marley & The Wailers with LP Giobbi",
@@ -968,6 +998,21 @@
    "next_retry_at": "2026-12-10T15:17:39.775541-08:00",
    "airdate": "2026-07-07T09:38:56-07:00",
    "recording_id": "d8baeed8-2fde-47f0-b78b-7b3500aa167a",
+   "source": "recovery"
+  },
+  "bonnie raitt|angel of montgomery feat alison krauss and dolly parton": {
+   "key": "bonnie raitt|angel of montgomery feat alison krauss and dolly parton",
+   "artist": "Bonnie Raitt",
+   "song": "Angel of Montgomery (feat. Alison Krauss and Dolly Parton)",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-27T07:03:45-07:00",
+   "recording_id": null,
    "source": "recovery"
   },
   "bono and gavin friday|in the name of the father": {
@@ -2546,6 +2591,51 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "dolly parton|everyday people feat kermit the frog": {
+   "key": "dolly parton|everyday people feat kermit the frog",
+   "artist": "Dolly Parton",
+   "song": "Everyday People (feat. Kermit the Frog",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-26T09:44:02-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
+  "dolly parton|hey good lookin": {
+   "key": "dolly parton|hey good lookin",
+   "artist": "Dolly Parton",
+   "song": "Hey, Good Lookin",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-26T08:18:11-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
+  "dolly parton|peace train original album version": {
+   "key": "dolly parton|peace train original album version",
+   "artist": "Dolly Parton",
+   "song": "Peace Train (original album version)",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-26T07:34:59-07:00",
+   "recording_id": "157612ff-40df-452c-ad3b-7de12b835019",
+   "source": "recovery"
+  },
   "donald sutherland and will smith|six degrees of separation trailer": {
    "key": "donald sutherland and will smith|six degrees of separation trailer",
    "artist": "Donald Sutherland and Will Smith",
@@ -3114,6 +3204,36 @@
    "airdate": "2026-11-20T08:33:05.766827-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "george harrison|all things must pass": {
+   "key": "george harrison|all things must pass",
+   "artist": "George Harrison",
+   "song": "All Things Must Pass",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-19T07:11:50-07:00",
+   "recording_id": "1ba140e7-5d1d-48c2-888a-971793e0776e",
+   "source": "recovery"
+  },
+  "george harrison|i live for you out take": {
+   "key": "george harrison|i live for you out take",
+   "artist": "George Harrison",
+   "song": "I Live for You (out-take)",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-20T07:35:35-07:00",
+   "recording_id": "4cce693d-7da0-474b-9f2d-d91a392f7d6b",
+   "source": "recovery"
   },
   "george michael with queen|somebody to love": {
    "key": "george michael with queen|somebody to love",
@@ -4567,6 +4687,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "king gizzard and the lizard wizard|wah wah": {
+   "key": "king gizzard and the lizard wizard|wah wah",
+   "artist": "King Gizzard & The Lizard Wizard",
+   "song": "Wah Wah",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-21T07:20:07-07:00",
+   "recording_id": "c9fc0b00-8df3-4604-91b4-0dd2df3c2da3",
+   "source": "recovery"
+  },
   "kneecap ft sub focus|no comment": {
    "key": "kneecap ft sub focus|no comment",
    "artist": "KNEECAP ft. Sub Focus",
@@ -5722,6 +5857,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "møtrik and teke teke|weightless sei remix": {
+   "key": "møtrik and teke teke|weightless sei remix",
+   "artist": "Møtrik & TEKE::TEKE",
+   "song": "Weightless (SEI remix)",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "4EoKcXpVrBgfIWTXFrRMpP",
+    "uri": "spotify:track:4EoKcXpVrBgfIWTXFrRMpP",
+    "name": "Weightless - SEI Remix",
+    "artist": "Motrik, TEKE::TEKE, Sei Nakauchi Pelletier",
+    "score": 0.8,
+    "reason": "secondary_artist_only"
+   },
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-06T07:46:18-07:00",
+   "recording_id": "a5781e32-88f9-4f3e-9228-0a6772585783",
+   "source": "recovery"
+  },
   "neutral milk hotel|the king of carrot flowers pt one": {
    "key": "neutral milk hotel|the king of carrot flowers pt one",
    "artist": "Neutral Milk Hotel",
@@ -5766,6 +5923,21 @@
    "airdate": "2026-05-06T08:36:10.638028-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "nick cave and the bad seeds|ill love you till the end of the world": {
+   "key": "nick cave and the bad seeds|ill love you till the end of the world",
+   "artist": "Nick Cave & The Bad Seeds",
+   "song": "(I'll Love You) Till the End of the World",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-14T08:47:18-07:00",
+   "recording_id": "23b8ce00-9067-4208-92c3-f6e1248acf9f",
+   "source": "recovery"
   },
   "nick cave|man in the moon": {
    "key": "nick cave|man in the moon",
@@ -5840,6 +6012,21 @@
    "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
    "airdate": "2026-04-27T09:49:07-07:00",
    "recording_id": "17488b9e-7e19-470f-836c-84a5a30443de",
+   "source": "recovery"
+  },
+  "nirvana|mollys lips": {
+   "key": "nirvana|mollys lips",
+   "artist": "Nirvana",
+   "song": "Molly’s Lips",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-14T07:52:08-07:00",
+   "recording_id": "e6b15279-528f-4b45-a2f8-645942a55e3f",
    "source": "recovery"
   },
   "noah x petter|drift": {
@@ -5976,6 +6163,21 @@
    "airdate": "2025-08-15T20:14:01.884046-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "orville peck|islands in the stream": {
+   "key": "orville peck|islands in the stream",
+   "artist": "Orville Peck",
+   "song": "Islands in The Stream",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-26T09:11:16-07:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "our pal sera cahoone|morning show theme": {
    "key": "our pal sera cahoone|morning show theme",
@@ -6409,6 +6611,28 @@
    "recording_id": "0c4b7e22-9b70-4a6c-bc96-60258ae3d372",
    "source": "recovery"
   },
+  "radiohead|the national anthem": {
+   "key": "radiohead|the national anthem",
+   "artist": "Radiohead",
+   "song": "The National Anthem",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "4Wgj6jzoI2gYlumXdYAB8U",
+    "uri": "spotify:track:4Wgj6jzoI2gYlumXdYAB8U",
+    "name": "The National Anthem",
+    "artist": "Radiohead",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-06T09:18:00-07:00",
+   "recording_id": "d617a46c-6d0e-4912-a56b-699eb28090c7",
+   "source": "recovery"
+  },
   "rage against the machine|white riot": {
    "key": "rage against the machine|white riot",
    "artist": "Rage Against The Machine",
@@ -6526,6 +6750,21 @@
    "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
    "airdate": "2026-04-23T07:33:27-07:00",
    "recording_id": "eae4980b-ce6c-40bb-ba02-68ec8f961e99",
+   "source": "recovery"
+  },
+  "ride|kaleidoscope": {
+   "key": "ride|kaleidoscope",
+   "artist": "Ride",
+   "song": "Kaleidoscope",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-11T08:54:28-07:00",
+   "recording_id": "f93ee383-230d-4370-92a8-e428eee3e480",
    "source": "recovery"
   },
   "robert ascroft feat guy blakeslee|weightless": {
@@ -6843,6 +7082,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "seth weitberg|the story of i will always love you": {
+   "key": "seth weitberg|the story of i will always love you",
+   "artist": "Seth Weitberg",
+   "song": "The Story of I Will Always Love You",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-26T08:40:45-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "shad|morning show theme": {
    "key": "shad|morning show theme",
    "artist": "Shad",
@@ -6855,6 +7109,21 @@
    "best_candidate": null,
    "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
    "airdate": "2026-03-26T08:56:47-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
+  "shad|morning show theme remix": {
+   "key": "shad|morning show theme remix",
+   "artist": "Shad",
+   "song": "Morning Show Theme Remix",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-21T07:04:01-07:00",
    "recording_id": null,
    "source": "recovery"
   },
@@ -7000,6 +7269,28 @@
    "recording_id": null,
    "source": "recovery"
   },
+  "simon and garfunkel|bookends theme": {
+   "key": "simon and garfunkel|bookends theme",
+   "artist": "Simon & Garfunkel",
+   "song": "Bookends Theme",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "6sIxdSgR1qM0DZ1zbeJTMu",
+    "uri": "spotify:track:6sIxdSgR1qM0DZ1zbeJTMu",
+    "name": "Bookends Theme",
+    "artist": "Simon & Garfunkel",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-26T07:43:21-07:00",
+   "recording_id": "36b89dd2-c8e7-46ab-9de3-ed1474c1fb2b",
+   "source": "recovery"
+  },
   "sinead oconnor and terry hall|all kinds of everything": {
    "key": "sinead oconnor and terry hall|all kinds of everything",
    "artist": "Sinéad O’Connor & Terry Hall",
@@ -7014,6 +7305,21 @@
    "airdate": "2026-12-08T09:23:22.879025-08:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "sinead oconnor|dagger through the heart": {
+   "key": "sinead oconnor|dagger through the heart",
+   "artist": "Sinéad O’Connor",
+   "song": "Dagger Through the Heart",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-26T07:54:29-07:00",
+   "recording_id": "dc114788-027f-469b-b071-1877ffb09b41",
+   "source": "recovery"
   },
   "sinead oconnor|mind games": {
    "key": "sinead oconnor|mind games",
@@ -7755,6 +8061,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "the beatles|rocky raccoon": {
+   "key": "the beatles|rocky raccoon",
+   "artist": "The Beatles",
+   "song": "Rocky Raccoon",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-13T08:07:35-07:00",
+   "recording_id": "c95aba41-1e2d-48e2-a662-fd19de975777",
+   "source": "recovery"
+  },
   "the beatles|youve got to hide your love away": {
    "key": "the beatles|youve got to hide your love away",
    "artist": "The Beatles",
@@ -8277,6 +8598,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "the middle east|blood": {
+   "key": "the middle east|blood",
+   "artist": "The Middle East",
+   "song": "Blood",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "5G9Y4QGIaIxmnWwV5JYWV1",
+    "uri": "spotify:track:5G9Y4QGIaIxmnWwV5JYWV1",
+    "name": "Blood",
+    "artist": "The Middle East",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-11T07:05:53-07:00",
+   "recording_id": "23158606-f554-4319-9618-9662391e02bd",
+   "source": "recovery"
+  },
   "the mighty lemon drops|out of hand extended version": {
    "key": "the mighty lemon drops|out of hand extended version",
    "artist": "The Mighty Lemon Drops",
@@ -8351,6 +8694,21 @@
    "airdate": "2025-08-15T19:54:10.942449-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "the orb|little fluffy clouds dance mix mk i edit": {
+   "key": "the orb|little fluffy clouds dance mix mk i edit",
+   "artist": "The Orb",
+   "song": "Little Fluffy Clouds (Dance Mix Mk I edit)",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-07T07:58:00-07:00",
+   "recording_id": "716f17de-d8e7-4069-a20c-d35e165957ac",
+   "source": "recovery"
   },
   "the pace setters|push on jesse jackson": {
    "key": "the pace setters|push on jesse jackson",
@@ -8769,6 +9127,28 @@
    "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
    "airdate": "2026-03-25T08:27:34-07:00",
    "recording_id": null,
+   "source": "recovery"
+  },
+  "tina turner|therell always be music": {
+   "key": "tina turner|therell always be music",
+   "artist": "Tina Turner",
+   "song": "There’ll Always Be Music",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "6a4JcRJ4x2b45z2cTA6ed1",
+    "uri": "spotify:track:6a4JcRJ4x2b45z2cTA6ed1",
+    "name": "There'll Always Be Music",
+    "artist": "Tina Turner",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-26T07:30:59-07:00",
+   "recording_id": "b306d3eb-8c9f-4f71-91fc-952c81c40a03",
    "source": "recovery"
   },
   "toadies|i burn": {
@@ -9308,6 +9688,21 @@
    "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
    "airdate": "2026-03-25T09:06:04-07:00",
    "recording_id": "b2cbef20-3553-4a6e-9cf6-c4c13935633f",
+   "source": "recovery"
+  },
+  "xtc|making plans for nigel": {
+   "key": "xtc|making plans for nigel",
+   "artist": "XTC",
+   "song": "Making Plans for Nigel",
+   "first_seen": "2026-12-09T15:48:40.956691-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T15:48:40.956691-08:00",
+   "airdate": "2026-08-17T07:51:10-07:00",
+   "recording_id": "95311f29-2e51-40ee-ba57-6991786da595",
    "source": "recovery"
   },
   "xtc|the mayor of simpleton": {

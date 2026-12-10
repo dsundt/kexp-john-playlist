@@ -29045,5 +29045,21 @@
   "first_release_date": "1970-11-27",
   "recording_id": "dd6d8e5c-7050-4510-a5ff-b619ba2b92a5",
   "_at": "2026-12-10T15:27:39.563665+00:00"
+ },
+ "rec:853220d7-4317-451e-bd7c-4cce7d89bb61|electric light orchestra": {
+  "isrcs": [
+   "USSM10015758",
+   "USSM17500527",
+   "USSM19912426"
+  ],
+  "aliases": [
+   "E. L. O.",
+   "ELO",
+   "Electric Light Orchestra ELO"
+  ],
+  "length_ms": 256000,
+  "first_release_date": "1975-10",
+  "recording_id": "7a0ffbd5-0690-40d7-9699-2987198bcc44",
+  "_at": "2026-12-10T15:36:41.527991+00:00"
  }
 }

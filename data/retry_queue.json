@@ -5,6 +5,21 @@
   "historic_released": false
  },
  "entries": {
+  "2krispii|every comservative in america rn": {
+   "key": "2krispii|every comservative in america rn",
+   "artist": "2Krispii",
+   "song": "every comservative in america rn",
+   "first_seen": "2026-12-09T17:21:46.513281-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T17:21:46.513281-08:00",
+   "airdate": "2026-11-03T08:33:04-08:00",
+   "recording_id": "71c3bc0a-9dad-450f-ba01-07a99f603f7e",
+   "source": "recovery"
+  },
   "2pac feat dr dre|california love": {
    "key": "2pac feat dr dre|california love",
    "artist": "2Pac feat. Dr. Dre",
@@ -864,6 +879,21 @@
    "next_retry_at": "2026-12-10T11:52:56.767041-08:00",
    "airdate": "2026-02-16T07:21:07-08:00",
    "recording_id": "6a7e2895-1be1-4037-9a23-a0f7d987e589",
+   "source": "recovery"
+  },
+  "blondie vs the doors|rapture riders": {
+   "key": "blondie vs the doors|rapture riders",
+   "artist": "Blondie vs. The Doors",
+   "song": "Rapture Riders",
+   "first_seen": "2026-12-09T17:21:46.513281-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T17:21:46.513281-08:00",
+   "airdate": "2026-11-06T08:56:39-08:00",
+   "recording_id": "d132201b-938e-4569-bca2-c6ba5c528406",
    "source": "recovery"
   },
   "blood orange feat the durutti column tariq al sabir caroline polachek and daniel caesar|the field": {
@@ -2539,6 +2569,28 @@
    "recording_id": "e2ba531e-e952-46f8-9fb9-532fde00da77",
    "source": "recovery"
   },
+  "devotchka|you love me": {
+   "key": "devotchka|you love me",
+   "artist": "DeVotchKa",
+   "song": "You Love Me",
+   "first_seen": "2026-12-09T17:21:46.513281-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "0IJdRZQDNmrOpuzR4pNxmI",
+    "uri": "spotify:track:0IJdRZQDNmrOpuzR4pNxmI",
+    "name": "You Love Me - Remaster",
+    "artist": "DeVotchKa",
+    "score": 0.825,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T17:21:46.513281-08:00",
+   "airdate": "2026-11-10T09:20:13-08:00",
+   "recording_id": "cf712287-802f-4959-aa12-074a20cefed4",
+   "source": "recovery"
+  },
   "dewey|outside the lines": {
    "key": "dewey|outside the lines",
    "artist": "Dewey",
@@ -3849,6 +3901,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "henry rollins|this is what joe strummer trained you for": {
+   "key": "henry rollins|this is what joe strummer trained you for",
+   "artist": "Henry Rollins",
+   "song": "This is What Joe Strummer Trained You For",
+   "first_seen": "2026-12-09T17:21:46.513281-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T17:21:46.513281-08:00",
+   "airdate": "2026-11-04T08:24:06-08:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "home front|d w a": {
    "key": "home front|d w a",
    "artist": "Home Front",
@@ -4707,6 +4774,21 @@
    "next_retry_at": "2026-12-10T16:50:45.336884-08:00",
    "airdate": "2026-10-15T09:47:33-07:00",
    "recording_id": "97b155b7-5145-4cba-9c69-036117a84bed",
+   "source": "recovery"
+  },
+  "juan|techno music": {
+   "key": "juan|techno music",
+   "artist": "Juan",
+   "song": "Techno Music",
+   "first_seen": "2026-12-09T17:21:46.513281-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T17:21:46.513281-08:00",
+   "airdate": "2026-11-02T09:54:46-08:00",
+   "recording_id": "52848ea7-afab-4691-bca9-2052e25d60da",
    "source": "recovery"
   },
   "juju rogers feat jamila woods|elohim": {
@@ -6940,6 +7022,21 @@
    "recording_id": "ed5fe9d2-75c5-48e2-bcd3-bdc99d400892",
    "source": "recovery"
   },
+  "ray charles|deep in the heart of texas": {
+   "key": "ray charles|deep in the heart of texas",
+   "artist": "Ray Charles",
+   "song": "Deep in the Heart of Texas",
+   "first_seen": "2026-12-09T17:21:46.513281-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T17:21:46.513281-08:00",
+   "airdate": "2026-11-04T07:52:47-08:00",
+   "recording_id": "7bea32dc-e9c3-4139-bb62-03b8958cdc24",
+   "source": "recovery"
+  },
   "ray charles|whatd i say parts 1 and 2": {
    "key": "ray charles|whatd i say parts 1 and 2",
    "artist": "Ray Charles",
@@ -8403,6 +8500,21 @@
    "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
    "airdate": "2026-03-26T09:46:04-07:00",
    "recording_id": "c4de7264-2d02-49d9-ab8d-c89ce568f963",
+   "source": "recovery"
+  },
+  "the black tones|killers depresson": {
+   "key": "the black tones|killers depresson",
+   "artist": "The Black Tones",
+   "song": "Killer's Depresson",
+   "first_seen": "2026-12-09T17:21:46.513281-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T17:21:46.513281-08:00",
+   "airdate": "2026-11-13T09:01:48-08:00",
+   "recording_id": "510fa67e-decf-45a1-9bed-5c0b821e29cd",
    "source": "recovery"
   },
   "the black tones|troublemaker": {
@@ -10055,6 +10167,21 @@
    "airdate": "2025-08-15T19:55:16.100325-07:00",
    "recording_id": null,
    "source": "not_found_csv"
+  },
+  "wolf witch wonder|the morning show theme": {
+   "key": "wolf witch wonder|the morning show theme",
+   "artist": "Wolf Witch Wonder",
+   "song": "The Morning Show Theme",
+   "first_seen": "2026-12-09T17:21:46.513281-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T17:21:46.513281-08:00",
+   "airdate": "2026-11-10T07:00:54-08:00",
+   "recording_id": null,
+   "source": "recovery"
   },
   "wolfgang amadeus mozart|requiem in d minor k 626 sußmayr completion with reconstructions by franz beyer 1971 79 and robert d levin 1993 iii sequentia lacrimosa": {
    "key": "wolfgang amadeus mozart|requiem in d minor k 626 sußmayr completion with reconstructions by franz beyer 1971 79 and robert d levin 1993 iii sequentia lacrimosa",

@@ -274,6 +274,28 @@
    "recording_id": null,
    "source": "recovery"
   },
+  "andy williams simon and garfunkel|scarborough fair canticle": {
+   "key": "andy williams simon and garfunkel|scarborough fair canticle",
+   "artist": "Andy Williams, Simon & Garfunkel",
+   "song": "Scarborough Fair / Canticle",
+   "first_seen": "2026-12-09T17:52:52.251317-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "32yyhTP8ZWnhwwid290DjB",
+    "uri": "spotify:track:32yyhTP8ZWnhwwid290DjB",
+    "name": "Scarborough Fair/Canticle",
+    "artist": "Andy Williams",
+    "score": 0.8,
+    "reason": "missing_co_artist"
+   },
+   "next_retry_at": "2026-12-10T17:52:52.251317-08:00",
+   "airdate": "2026-12-03T09:09:08-08:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "angus in the morning|would it kill you to play some rod stewart": {
    "key": "angus in the morning|would it kill you to play some rod stewart",
    "artist": "Angus in the morning",
@@ -6124,6 +6146,21 @@
    "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
    "airdate": "2026-03-17T08:13:56-07:00",
    "recording_id": "c6ce64c7-bc37-41a2-83dd-227590bb59ae",
+   "source": "recovery"
+  },
+  "mt fog|troy": {
+   "key": "mt fog|troy",
+   "artist": "Mt. Fog",
+   "song": "Troy",
+   "first_seen": "2026-12-09T17:52:52.251317-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T17:52:52.251317-08:00",
+   "airdate": "2026-12-01T07:49:29-08:00",
+   "recording_id": null,
    "source": "recovery"
   },
   "mtv|the produced intro to live aid": {

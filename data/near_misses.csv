@@ -60,3 +60,4 @@ timestamp,artist,song,candidate,spotify_id,reason
 2026-12-09T16:50:45.336884-08:00,Talking Heads,Girlfriend Is Better,Talking Heads — Girlfriend Is Better,37kkHqpkzTEGOJYHRb6JZG,duration_mismatch
 2026-12-09T16:50:45.336884-08:00,The Stranglers,Always the Sun,The Stranglers — Always the Sun,4wwHAGnpE9OcBGNYNc23k2,duration_mismatch
 2026-12-09T17:21:46.513281-08:00,DeVotchKa,You Love Me,DeVotchKa — You Love Me - Remaster,0IJdRZQDNmrOpuzR4pNxmI,duration_mismatch
+2026-12-09T17:52:52.251317-08:00,"Andy Williams, Simon & Garfunkel",Scarborough Fair / Canticle,Andy Williams — Scarborough Fair/Canticle,32yyhTP8ZWnhwwid290DjB,missing_co_artist

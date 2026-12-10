@@ -29121,5 +29121,24 @@
   "first_release_date": null,
   "recording_id": null,
   "_at": "2026-12-10T16:46:16.999949+00:00"
+ },
+ "rec:3d4edbbd-8cd1-4c8a-be02-d19ded65e00f|led zeppelin": {
+  "isrcs": [
+   "USAT20703874",
+   "USAT21207035",
+   "USAT21300963",
+   "USAT29900624",
+   "USRH11505143",
+   "USRH11505630"
+  ],
+  "aliases": [
+   "Bootleg Zeppelin",
+   "LZ",
+   "Led Zep"
+  ],
+  "length_ms": 428373,
+  "first_release_date": "1971-11-08",
+  "recording_id": "3d4edbbd-8cd1-4c8a-be02-d19ded65e00f",
+  "_at": "2026-12-10T16:52:57.180296+00:00"
  }
 }

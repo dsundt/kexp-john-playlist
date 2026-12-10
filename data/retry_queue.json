@@ -608,12 +608,12 @@
    "artist": "Benjamin Gibbard",
    "song": "They Don't Know",
    "first_seen": "2026-12-09T09:52:04.377109-08:00",
-   "last_tried": null,
-   "attempts": 0,
+   "last_tried": "2026-12-10T09:52:21.664648-08:00",
+   "attempts": 1,
    "last_layer_reached": null,
    "status": "pending",
    "best_candidate": null,
-   "next_retry_at": "2026-12-10T09:52:04.377109-08:00",
+   "next_retry_at": "2026-12-11T09:52:21.664648-08:00",
    "airdate": "2026-12-09T09:48:39-08:00",
    "recording_id": null,
    "source": "live"
@@ -842,6 +842,21 @@
    "airdate": "2026-08-26T08:26:59-07:00",
    "recording_id": "aa3b7c76-ff93-4d4d-8a2d-89cdfc547f6d",
    "source": "recovery"
+  },
+  "bill murray|the dalai lama": {
+   "key": "bill murray|the dalai lama",
+   "artist": "Bill Murray",
+   "song": "The Dalai Lama",
+   "first_seen": "2026-12-10T09:52:21.664648-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-11T09:52:21.664648-08:00",
+   "airdate": "2026-12-10T09:50:00-08:00",
+   "recording_id": null,
+   "source": "live"
   },
   "billy bragg|telling the story of his song city of heroes": {
    "key": "billy bragg|telling the story of his song city of heroes",
@@ -6274,6 +6289,21 @@
    "airdate": "2026-08-06T07:46:18-07:00",
    "recording_id": "a5781e32-88f9-4f3e-9228-0a6772585783",
    "source": "recovery"
+  },
+  "ned ryerson|the dismemberment plan": {
+   "key": "ned ryerson|the dismemberment plan",
+   "artist": "Ned Ryerson",
+   "song": "The Dismemberment Plan",
+   "first_seen": "2026-12-10T09:52:21.664648-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-11T09:52:21.664648-08:00",
+   "airdate": "2026-12-10T09:48:16-08:00",
+   "recording_id": null,
+   "source": "live"
   },
   "neutral milk hotel|the king of carrot flowers pt one": {
    "key": "neutral milk hotel|the king of carrot flowers pt one",

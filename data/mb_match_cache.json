@@ -29208,5 +29208,36 @@
   "first_release_date": "1996-07-02",
   "recording_id": "e4c2633f-8dd9-4155-92d4-e190c2a879ef",
   "_at": "2026-12-10T17:46:22.932799+00:00"
+ },
+ "rec:7c0b55dd-4783-47fd-9208-2643ec43daa0|kenny loggins": {
+  "isrcs": [
+   "USSM10211762",
+   "USSM18000120"
+  ],
+  "aliases": [
+   "Ken Loggins",
+   "Kenneth Clark Loggins",
+   "Kenneth Loggins"
+  ],
+  "length_ms": 227040,
+  "first_release_date": "1980",
+  "recording_id": "12dfcc7c-71a9-4dc0-be47-f2913b706186",
+  "_at": "2026-12-10T17:52:25.059827+00:00"
+ },
+ "q:bill murray|the dalai lama": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-10T17:52:27.130353+00:00"
+ },
+ "q:ned ryerson|the dismemberment plan": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-10T17:52:28.127637+00:00"
  }
 }

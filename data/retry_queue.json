@@ -394,6 +394,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "bananarama|cruel summer": {
+   "key": "bananarama|cruel summer",
+   "artist": "Bananarama",
+   "song": "Cruel Summer",
+   "first_seen": "2026-12-09T16:19:43.550445-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "2EGaDf0cPX789H3LNeB03D",
+    "uri": "spotify:track:2EGaDf0cPX789H3LNeB03D",
+    "name": "Cruel Summer",
+    "artist": "Bananarama",
+    "score": 0.85,
+    "reason": "duration_mismatch"
+   },
+   "next_retry_at": "2026-12-10T16:19:43.550445-08:00",
+   "airdate": "2026-09-10T08:16:47-07:00",
+   "recording_id": "2c27d7cc-6c8f-4d65-a048-093b7acef06b",
+   "source": "recovery"
+  },
   "band of horses|never tear us apart": {
    "key": "band of horses|never tear us apart",
    "artist": "Band of Horses",
@@ -881,6 +903,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "bob dylan|buckets of rain": {
+   "key": "bob dylan|buckets of rain",
+   "artist": "Bob Dylan",
+   "song": "Buckets Of Rain",
+   "first_seen": "2026-12-09T16:19:43.550445-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T16:19:43.550445-08:00",
+   "airdate": "2026-09-03T09:45:36-07:00",
+   "recording_id": "754e3a75-87af-4cbc-be7f-2b03b8f4a325",
+   "source": "recovery"
+  },
   "bob dylan|man on the street": {
    "key": "bob dylan|man on the street",
    "artist": "Bob Dylan",
@@ -894,6 +931,36 @@
    "next_retry_at": "2026-12-10T13:11:33.249346-08:00",
    "airdate": "2026-03-02T08:30:35-08:00",
    "recording_id": "ad3d0e42-bae6-4803-abfc-eb97680a4ade",
+   "source": "recovery"
+  },
+  "bob dylan|meet me in the morning": {
+   "key": "bob dylan|meet me in the morning",
+   "artist": "Bob Dylan",
+   "song": "Meet Me In The Morning",
+   "first_seen": "2026-12-09T16:19:43.550445-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T16:19:43.550445-08:00",
+   "airdate": "2026-09-02T07:26:23-07:00",
+   "recording_id": "85dc1694-8bdf-49bc-8568-6de5f4d93235",
+   "source": "recovery"
+  },
+  "bob dylan|youre gonna make me lonesome when you go": {
+   "key": "bob dylan|youre gonna make me lonesome when you go",
+   "artist": "Bob Dylan",
+   "song": "You're Gonna Make Me Lonesome When You Go",
+   "first_seen": "2026-12-09T16:19:43.550445-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T16:19:43.550445-08:00",
+   "airdate": "2026-09-03T08:18:42-07:00",
+   "recording_id": "3aded615-30c0-4dc9-97e5-25f7e5b1a328",
    "source": "recovery"
   },
   "bob eucker and friends|movie clips including just a bit outside": {
@@ -2449,6 +2516,21 @@
    "recording_id": "254c0284-4af7-4dd2-bdf4-d0d6d0e83447",
    "source": "not_found_csv"
   },
+  "dinosaur jr|just like heaven": {
+   "key": "dinosaur jr|just like heaven",
+   "artist": "Dinosaur Jr.",
+   "song": "Just Like Heaven",
+   "first_seen": "2026-12-09T16:19:43.550445-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T16:19:43.550445-08:00",
+   "airdate": "2026-09-17T09:47:34-07:00",
+   "recording_id": "d0103536-d0e6-41ea-ad71-d3e990ebe7b9",
+   "source": "recovery"
+  },
   "dj shadow feat de la soul|rocket fuel": {
    "key": "dj shadow feat de la soul|rocket fuel",
    "artist": "DJ Shadow feat. De La Soul",
@@ -3280,6 +3362,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "gerald casale|interview": {
+   "key": "gerald casale|interview",
+   "artist": "Gerald Casale",
+   "song": "Interview",
+   "first_seen": "2026-12-09T16:19:43.550445-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T16:19:43.550445-08:00",
+   "airdate": "2026-09-18T07:58:01-07:00",
+   "recording_id": null,
+   "source": "recovery"
+  },
   "gigi girls feat jaakko eino kalevi|il futuro": {
    "key": "gigi girls feat jaakko eino kalevi|il futuro",
    "artist": "GiGi Girls feat. Jaakko Eino Kalevi",
@@ -3443,6 +3540,21 @@
    "next_retry_at": "2026-12-10T08:35:04.276611-08:00",
    "airdate": "2025-12-12T08:01:28-08:00",
    "recording_id": null,
+   "source": "recovery"
+  },
+  "grand duchy|a strange day": {
+   "key": "grand duchy|a strange day",
+   "artist": "Grand Duchy",
+   "song": "A Strange Day",
+   "first_seen": "2026-12-09T16:19:43.550445-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T16:19:43.550445-08:00",
+   "airdate": "2026-09-17T09:41:30-07:00",
+   "recording_id": "543e7add-81b2-4bc7-a72c-e59983d01993",
    "source": "recovery"
   },
   "grateful dead|playing in the band": {
@@ -5752,6 +5864,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "moose|untitled love song": {
+   "key": "moose|untitled love song",
+   "artist": "Moose",
+   "song": "Untitled Love Song",
+   "first_seen": "2026-12-09T16:19:43.550445-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T16:19:43.550445-08:00",
+   "airdate": "2026-09-03T08:56:30-07:00",
+   "recording_id": "ce2b436b-5abc-441e-b9e1-bb04d336d833",
+   "source": "recovery"
+  },
   "mos def|quiet dog": {
    "key": "mos def|quiet dog",
    "artist": "Mos Def",
@@ -6012,6 +6139,21 @@
    "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
    "airdate": "2026-04-27T09:49:07-07:00",
    "recording_id": "17488b9e-7e19-470f-836c-84a5a30443de",
+   "source": "recovery"
+  },
+  "nirvana|about a girl peel session": {
+   "key": "nirvana|about a girl peel session",
+   "artist": "Nirvana",
+   "song": "About a Girl (Peel Session)",
+   "first_seen": "2026-12-09T16:19:43.550445-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T16:19:43.550445-08:00",
+   "airdate": "2026-09-03T09:12:31-07:00",
+   "recording_id": "2612e4cd-3090-46d9-b60e-a81f74718cc7",
    "source": "recovery"
   },
   "nirvana|mollys lips": {
@@ -8263,6 +8405,36 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "the cure|hello i love you slight return": {
+   "key": "the cure|hello i love you slight return",
+   "artist": "The Cure",
+   "song": "Hello I Love You (Slight Return)",
+   "first_seen": "2026-12-09T16:19:43.550445-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T16:19:43.550445-08:00",
+   "airdate": "2026-09-17T09:50:24-07:00",
+   "recording_id": "a7624248-fa34-44b4-b72c-cf16e6deb9e7",
+   "source": "recovery"
+  },
+  "the cure|kyoto song": {
+   "key": "the cure|kyoto song",
+   "artist": "The Cure",
+   "song": "Kyoto Song",
+   "first_seen": "2026-12-09T16:19:43.550445-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T16:19:43.550445-08:00",
+   "airdate": "2026-09-17T08:09:20-07:00",
+   "recording_id": "13a60e71-38df-49d1-8db4-e80d721f69ac",
+   "source": "recovery"
+  },
   "the cure|love will tear us apart": {
    "key": "the cure|love will tear us apart",
    "artist": "The Cure",
@@ -8805,6 +8977,21 @@
    "next_retry_at": "2026-12-10T13:44:43.047567-08:00",
    "airdate": "2026-04-23T07:41:46-07:00",
    "recording_id": "6c212913-21b8-482b-a8eb-006c92ac0ee7",
+   "source": "recovery"
+  },
+  "the separate feat mark lanegan|close to me": {
+   "key": "the separate feat mark lanegan|close to me",
+   "artist": "The Separate feat. Mark Lanegan",
+   "song": "Close to Me",
+   "first_seen": "2026-12-09T16:19:43.550445-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-10T16:19:43.550445-08:00",
+   "airdate": "2026-09-17T07:05:49-07:00",
+   "recording_id": "ee9ef09b-a957-4dde-9cc1-ca6b80c73642",
    "source": "recovery"
   },
   "the silverlake conservatory of music youth chorale|space oddity": {

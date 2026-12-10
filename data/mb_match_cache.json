@@ -29174,5 +29174,31 @@
   "first_release_date": "1988",
   "recording_id": "52d97f17-ce8a-49e7-bf64-45c7e9a4da34",
   "_at": "2026-12-10T17:29:15.451499+00:00"
+ },
+ "rec:ee178295-b21c-472c-b751-05d944cfefd6|tori amos": {
+  "isrcs": [
+   "USAT20105490"
+  ],
+  "aliases": [
+   "Clyde",
+   "Ellen Amos",
+   "Isabel"
+  ],
+  "length_ms": 276960,
+  "first_release_date": "2001-09-17",
+  "recording_id": "ee178295-b21c-472c-b751-05d944cfefd6",
+  "_at": "2026-12-10T17:38:41.314653+00:00"
+ },
+ "rec:70dc66cc-a339-4359-92ee-85dda67e9414|velvet underground": {
+  "isrcs": [],
+  "aliases": [
+   "The Velvet Underground & Nico",
+   "The Velvets",
+   "Velvet Underground, The"
+  ],
+  "length_ms": 287506,
+  "first_release_date": "1989",
+  "recording_id": "70dc66cc-a339-4359-92ee-85dda67e9414",
+  "_at": "2026-12-10T17:38:41.923577+00:00"
  }
 }

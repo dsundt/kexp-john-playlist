@@ -10040,6 +10040,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "various artists|commercial as seen on tv": {
+   "key": "various artists|commercial as seen on tv",
+   "artist": "Various Artists",
+   "song": "Commercial As Seen on TV",
+   "first_seen": "2026-12-10T08:46:14.343720-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-11T08:46:14.343720-08:00",
+   "airdate": "2026-12-10T08:42:09-08:00",
+   "recording_id": null,
+   "source": "live"
+  },
   "venerable bhikkhu pannakara|thoughts after walking to d c from texas": {
    "key": "venerable bhikkhu pannakara|thoughts after walking to d c from texas",
    "artist": "Venerable Bhikkhu Pannakara",

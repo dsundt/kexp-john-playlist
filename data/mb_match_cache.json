@@ -29200,5 +29200,13 @@
   "first_release_date": "1989",
   "recording_id": "70dc66cc-a339-4359-92ee-85dda67e9414",
   "_at": "2026-12-10T17:38:41.923577+00:00"
+ },
+ "rec:e4c2633f-8dd9-4155-92d4-e190c2a879ef|jawbox": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 260106,
+  "first_release_date": "1996-07-02",
+  "recording_id": "e4c2633f-8dd9-4155-92d4-e190c2a879ef",
+  "_at": "2026-12-10T17:46:22.932799+00:00"
  }
 }

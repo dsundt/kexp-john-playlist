@@ -3958,12 +3958,12 @@
    "artist": "Hot Chip & Peter Gabriel",
    "song": "Cape Cod Kwassa Kwassa",
    "first_seen": "2026-12-09T08:20:10.650913-08:00",
-   "last_tried": null,
-   "attempts": 0,
+   "last_tried": "2026-12-10T08:29:31.139000-08:00",
+   "attempts": 1,
    "last_layer_reached": null,
    "status": "pending",
    "best_candidate": null,
-   "next_retry_at": "2026-12-10T08:20:10.650913-08:00",
+   "next_retry_at": "2026-12-11T08:29:31.139000-08:00",
    "airdate": "2026-12-09T08:03:04-08:00",
    "recording_id": "5ee374f0-456b-46c1-b72a-105c467486b0",
    "source": "live"
@@ -8254,6 +8254,21 @@
    "airdate": "2026-03-25T08:08:04-07:00",
    "recording_id": "627bede2-2bea-4a44-9d92-f2b3553e2dcc",
    "source": "recovery"
+  },
+  "tears for fears|chris hughes producer roland orzabal songwriter ian stanley synth the story behind everybody wants to rule the world": {
+   "key": "tears for fears|chris hughes producer roland orzabal songwriter ian stanley synth the story behind everybody wants to rule the world",
+   "artist": "Tears For Fears",
+   "song": "Chris Hughes (Producer), Roland Orzabal (Songwriter), Ian Stanley (synth) - The Story Behind Everybody Wants to Rule The World",
+   "first_seen": "2026-12-10T08:29:31.139000-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-11T08:29:31.139000-08:00",
+   "airdate": "2026-12-10T08:25:35-08:00",
+   "recording_id": null,
+   "source": "live"
   },
   "tears for fears|head over heels": {
    "key": "tears for fears|head over heels",

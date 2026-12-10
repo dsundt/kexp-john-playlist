@@ -29095,5 +29095,23 @@
   "first_release_date": "2019-07-12",
   "recording_id": "089a754a-2ab9-4a90-bdd8-4eb4b8e6f87b",
   "_at": "2026-12-10T16:06:19.843505+00:00"
+ },
+ "q:tears for fears|chris hughes producer roland orzabal songwriter ian stanley synth the story behind everybody wants to rule the world": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-10T16:29:33.769390+00:00"
+ },
+ "rec:5c323a5d-99d8-4cc2-a031-0ea5b60db945|tears for fears": {
+  "isrcs": [],
+  "aliases": [
+   "Tears For Fear"
+  ],
+  "length_ms": 276000,
+  "first_release_date": "2014-04-19",
+  "recording_id": "5c323a5d-99d8-4cc2-a031-0ea5b60db945",
+  "_at": "2026-12-10T16:29:34.368985+00:00"
  }
 }

@@ -7208,6 +7208,28 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "robert plant alison krauss|cant let go": {
+   "key": "robert plant alison krauss|cant let go",
+   "artist": "Robert Plant | Alison Krauss",
+   "song": "Can’t Let Go",
+   "first_seen": "2026-12-10T09:05:23.830176-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "review",
+   "best_candidate": {
+    "spotify_id": "6dQh60A0KlpwPT2p9ptJaY",
+    "uri": "spotify:track:6dQh60A0KlpwPT2p9ptJaY",
+    "name": "Can’t Let Go",
+    "artist": "Robert Plant, Alison Krauss",
+    "score": 0.75,
+    "reason": "artist_token_overlap"
+   },
+   "next_retry_at": "2026-12-11T09:05:23.830176-08:00",
+   "airdate": "2026-12-10T09:03:56-08:00",
+   "recording_id": "26507ec9-72a1-4e24-a692-79f68c3fa9e0",
+   "source": "live"
+  },
   "robert smith|songs of a lost world track by track": {
    "key": "robert smith|songs of a lost world track by track",
    "artist": "Robert Smith",

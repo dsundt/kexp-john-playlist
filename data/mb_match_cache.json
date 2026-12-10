@@ -29140,5 +29140,18 @@
   "first_release_date": "1971-11-08",
   "recording_id": "3d4edbbd-8cd1-4c8a-be02-d19ded65e00f",
   "_at": "2026-12-10T16:52:57.180296+00:00"
+ },
+ "rec:26507ec9-72a1-4e24-a692-79f68c3fa9e0|robert plant alison krauss": {
+  "isrcs": [
+   "USRO22102573"
+  ],
+  "aliases": [
+   "Robert Plant & Alison Krauss",
+   "Robert & Krauss, Alison Plant"
+  ],
+  "length_ms": 221435,
+  "first_release_date": "2021-10-07",
+  "recording_id": "26507ec9-72a1-4e24-a692-79f68c3fa9e0",
+  "_at": "2026-12-10T17:07:02.378282+00:00"
  }
 }

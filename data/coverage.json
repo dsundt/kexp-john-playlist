@@ -29,5 +29,17 @@
     "near_misses": 62,
     "unexamined_pct": 0.0,
     "missing": []
+  },
+  "2026-12-10": {
+    "date": "2026-12-10",
+    "plays": 38,
+    "examined": 37,
+    "unexamined": 1,
+    "host_lookup_errors": 0,
+    "near_misses": 1,
+    "unexamined_pct": 0.02631578947368421,
+    "missing": [
+      "Soul Asylum — James at 16 (Heavy medley): The Cross/For What It's Worth/I'm Waiting For The Man/Birth, School, Work, Death/Damaged Goods/Play That Funky Music/Free For All/I Don't Believe You Want To Get Up And Dance (Oops Upside Your Head)/Body Slam/Staying Alive/Wishing Well/Get Down Tonight/Peaceful Easy Feeling"
+    ]
   }
 }

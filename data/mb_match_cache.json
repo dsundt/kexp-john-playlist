@@ -29382,5 +29382,34 @@
   "first_release_date": "2023-08-21",
   "recording_id": "35084bfe-cb88-4fd0-b544-2bfa15c310d4",
   "_at": "2026-12-11T17:18:16.358235+00:00"
+ },
+ "rec:d892fc08-f040-4c51-aff7-bf57cea2d0e4|gloria jones": {
+  "isrcs": [
+   "USMO10401128",
+   "USUMG0401155"
+  ],
+  "aliases": [
+   "Gloria Richetta Jones"
+  ],
+  "length_ms": 132000,
+  "first_release_date": "1965",
+  "recording_id": "d892fc08-f040-4c51-aff7-bf57cea2d0e4",
+  "_at": "2026-12-11T17:27:25.831471+00:00"
+ },
+ "rec:904d0882-61c1-44fb-b47e-62a7f3203d8e|t rex": {
+  "isrcs": [
+   "GBAFR7600227",
+   "GBAFR7610007",
+   "GBAFR7710098"
+  ],
+  "aliases": [
+   "Marc Bolan & T / Rex",
+   "Marc Boland & T Rex",
+   "T Rex with Marc Bolan"
+  ],
+  "length_ms": 134973,
+  "first_release_date": "1977-03-11",
+  "recording_id": "e1c9a720-04ea-4bc9-ab09-e7d54a8a7d69",
+  "_at": "2026-12-11T17:27:28.206731+00:00"
  }
 }

@@ -29339,5 +29339,19 @@
   "first_release_date": "1996",
   "recording_id": "e73c9b9d-6e03-4018-be5e-b20296b75ed7",
   "_at": "2026-12-11T16:36:54.318718+00:00"
+ },
+ "rec:1473b0bc-05b4-4951-b80d-4b4f01de89f3|al green": {
+  "isrcs": [
+   "US2HK0913606"
+  ],
+  "aliases": [
+   "Albert Leornes Greene",
+   "Green, Al",
+   "アル・グリーン"
+  ],
+  "length_ms": 202000,
+  "first_release_date": "1972-10-23",
+  "recording_id": "1473b0bc-05b4-4951-b80d-4b4f01de89f3",
+  "_at": "2026-12-11T17:05:07.323661+00:00"
  }
 }

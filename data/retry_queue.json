@@ -7281,9 +7281,9 @@
    "artist": "Robert Plant | Alison Krauss",
    "song": "Can’t Let Go",
    "first_seen": "2026-12-10T09:05:23.830176-08:00",
-   "last_tried": null,
-   "attempts": 0,
-   "last_layer_reached": null,
+   "last_tried": "2026-12-11T09:17:00.383825-08:00",
+   "attempts": 1,
+   "last_layer_reached": "L1",
    "status": "review",
    "best_candidate": {
     "spotify_id": "6dQh60A0KlpwPT2p9ptJaY",
@@ -7293,7 +7293,7 @@
     "score": 0.75,
     "reason": "artist_token_overlap"
    },
-   "next_retry_at": "2026-12-11T09:05:23.830176-08:00",
+   "next_retry_at": "2026-12-12T09:17:00.383825-08:00",
    "airdate": "2026-12-10T09:03:56-08:00",
    "recording_id": "26507ec9-72a1-4e24-a692-79f68c3fa9e0",
    "source": "live"

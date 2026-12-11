@@ -29353,5 +29353,34 @@
   "first_release_date": "1972-10-23",
   "recording_id": "1473b0bc-05b4-4951-b80d-4b4f01de89f3",
   "_at": "2026-12-11T17:05:07.323661+00:00"
+ },
+ "rec:7a84cef9-dc6c-4db2-80e8-3bfc78853093|a tribe called quest": {
+  "isrcs": [
+   "USJI10300400",
+   "USJI11100231"
+  ],
+  "aliases": [
+   "A Tribe Calle Quest",
+   "ATCQ",
+   "Tribe Called Quest"
+  ],
+  "length_ms": 252507,
+  "first_release_date": "1990-04-17",
+  "recording_id": "7a84cef9-dc6c-4db2-80e8-3bfc78853093",
+  "_at": "2026-12-11T17:17:49.313880+00:00"
+ },
+ "rec:35084bfe-cb88-4fd0-b544-2bfa15c310d4|al green": {
+  "isrcs": [
+   "QMBZ92341190"
+  ],
+  "aliases": [
+   "Albert Leornes Greene",
+   "Green, Al",
+   "アル・グリーン"
+  ],
+  "length_ms": 241664,
+  "first_release_date": "2023-08-21",
+  "recording_id": "35084bfe-cb88-4fd0-b544-2bfa15c310d4",
+  "_at": "2026-12-11T17:18:16.358235+00:00"
  }
 }

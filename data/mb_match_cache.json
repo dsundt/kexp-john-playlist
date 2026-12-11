@@ -29411,5 +29411,42 @@
   "first_release_date": "1977-03-11",
   "recording_id": "e1c9a720-04ea-4bc9-ab09-e7d54a8a7d69",
   "_at": "2026-12-11T17:27:28.206731+00:00"
+ },
+ "rec:295e5e11-9442-4a61-8c9e-9c60856f691c|damon albarn": {
+  "isrcs": [
+   "GBAZP2500235",
+   "GBAZP2500255"
+  ],
+  "aliases": [],
+  "length_ms": 306537,
+  "first_release_date": "2026-02-12",
+  "recording_id": "295e5e11-9442-4a61-8c9e-9c60856f691c",
+  "_at": "2026-12-11T17:36:14.120887+00:00"
+ },
+ "rec:1ad11b47-7106-4ac8-85cb-9b31e9f62ae2|elastica": {
+  "isrcs": [
+   "GBLMB0600003",
+   "USGF19472803",
+   "USIR10001394"
+  ],
+  "aliases": [
+   "Elastica, Stephen Malkmus"
+  ],
+  "length_ms": 140560,
+  "first_release_date": "1994-10-10",
+  "recording_id": "1ad11b47-7106-4ac8-85cb-9b31e9f62ae2",
+  "_at": "2026-12-11T17:36:16.424360+00:00"
+ },
+ "rec:52f40752-febf-492a-9cf2-47deb64eb10a|wire": {
+  "isrcs": [
+   "GBAYE0400757"
+  ],
+  "aliases": [
+   "Wir"
+  ],
+  "length_ms": 83573,
+  "first_release_date": "1977-11",
+  "recording_id": "52f40752-febf-492a-9cf2-47deb64eb10a",
+  "_at": "2026-12-11T17:36:18.460127+00:00"
  }
 }

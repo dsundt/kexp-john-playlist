@@ -7246,6 +7246,21 @@
    "recording_id": "f93ee383-230d-4370-92a8-e428eee3e480",
    "source": "recovery"
   },
+  "rift fc|london man": {
+   "key": "rift fc|london man",
+   "artist": "Rift FC",
+   "song": "London Man",
+   "first_seen": "2026-12-11T09:42:31.083836-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-12T09:42:31.083836-08:00",
+   "airdate": "2026-12-11T09:37:23-08:00",
+   "recording_id": null,
+   "source": "live"
+  },
   "robert ascroft feat guy blakeslee|weightless": {
    "key": "robert ascroft feat guy blakeslee|weightless",
    "artist": "Robert Ascroft feat. Guy Blakeslee",

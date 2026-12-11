@@ -29311,5 +29311,15 @@
   "first_release_date": "1988-10",
   "recording_id": "081a04ad-ced3-4425-b380-108b3c1a62e7",
   "_at": "2026-12-11T15:29:53.947087+00:00"
+ },
+ "rec:61ef31c0-d65b-4d76-b9bb-80eec6e107de|winstons": {
+  "isrcs": [
+   "QM4TX1779716"
+  ],
+  "aliases": [],
+  "length_ms": 155000,
+  "first_release_date": "1969",
+  "recording_id": "61ef31c0-d65b-4d76-b9bb-80eec6e107de",
+  "_at": "2026-12-11T15:52:49.403894+00:00"
  }
 }

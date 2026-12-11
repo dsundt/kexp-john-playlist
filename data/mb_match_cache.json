@@ -29321,5 +29321,15 @@
   "first_release_date": "1969",
   "recording_id": "61ef31c0-d65b-4d76-b9bb-80eec6e107de",
   "_at": "2026-12-11T15:52:49.403894+00:00"
+ },
+ "rec:a7320878-e947-4057-b64f-bbcd7ffb50ac|stetsasonic": {
+  "isrcs": [],
+  "aliases": [
+   "Stetasonic"
+  ],
+  "length_ms": 330000,
+  "first_release_date": "1986",
+  "recording_id": "a7320878-e947-4057-b64f-bbcd7ffb50ac",
+  "_at": "2026-12-11T16:06:58.404482+00:00"
  }
 }

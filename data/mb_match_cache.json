@@ -29661,5 +29661,15 @@
   "first_release_date": "1992-07-20",
   "recording_id": "f33ba19e-67ea-4a62-9c1a-59d9069ffd5a",
   "_at": "2026-12-14T17:37:49.286800+00:00"
+ },
+ "rec:393644ae-3c46-4748-80b8-ce4d286fa1cf|ghost funk orchestra": {
+  "isrcs": [
+   "QZDMQ2550343"
+  ],
+  "aliases": [],
+  "length_ms": 203240,
+  "first_release_date": "2026-12-04",
+  "recording_id": "393644ae-3c46-4748-80b8-ce4d286fa1cf",
+  "_at": "2026-12-14T17:44:13.822433+00:00"
  }
 }

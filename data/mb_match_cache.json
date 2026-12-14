@@ -29587,5 +29587,28 @@
   "first_release_date": "2026-10-09",
   "recording_id": "143a7b5b-c23b-4bff-a492-b9ca1648c090",
   "_at": "2026-12-14T16:32:17.675799+00:00"
+ },
+ "rec:096720af-2e9d-4a61-9219-5faafbae6c42|trentemøller": {
+  "isrcs": [
+   "DEL022670004",
+   "DEL022670030"
+  ],
+  "aliases": [
+   "Anders Trentemøller",
+   "Trendemøller",
+   "Trentemoeller"
+  ],
+  "length_ms": 266944,
+  "first_release_date": "2026-11-13",
+  "recording_id": "096720af-2e9d-4a61-9219-5faafbae6c42",
+  "_at": "2026-12-14T16:43:36.207101+00:00"
+ },
+ "rec:c5497034-a8f8-4e32-a608-50844c385acb|50 50": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 209680,
+  "first_release_date": "2026-12-04",
+  "recording_id": "c5497034-a8f8-4e32-a608-50844c385acb",
+  "_at": "2026-12-14T16:43:36.817875+00:00"
  }
 }

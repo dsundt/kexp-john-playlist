@@ -29525,5 +29525,29 @@
   "first_release_date": "2026-11-19",
   "recording_id": "eef00679-d588-48e5-9a99-d3c64fbb512d",
   "_at": "2026-12-14T15:52:41.641966+00:00"
+ },
+ "rec:fb4bf7bf-d13a-4866-bf3b-3b8ea44a88fd|jesus": {
+  "isrcs": [
+   "IEACJ2600028"
+  ],
+  "aliases": [
+   "The Jesus and Mary Chain",
+   "JAMC",
+   "The Jesus And Marychain"
+  ],
+  "length_ms": 207935,
+  "first_release_date": "2026-11-13",
+  "recording_id": "fb4bf7bf-d13a-4866-bf3b-3b8ea44a88fd",
+  "_at": "2026-12-14T16:06:52.171786+00:00"
+ },
+ "rec:94938783-abe9-4847-9ddb-b5dd61fe58f9|tv on the radio": {
+  "isrcs": [
+   "USUG11401340"
+  ],
+  "aliases": [],
+  "length_ms": 183000,
+  "first_release_date": "2014-09-02",
+  "recording_id": "94938783-abe9-4847-9ddb-b5dd61fe58f9",
+  "_at": "2026-12-14T16:06:52.822429+00:00"
  }
 }

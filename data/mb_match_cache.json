@@ -29610,5 +29610,13 @@
   "first_release_date": "2026-12-04",
   "recording_id": "c5497034-a8f8-4e32-a608-50844c385acb",
   "_at": "2026-12-14T16:43:36.817875+00:00"
+ },
+ "rec:af4a67b1-a1e0-44fc-ab6d-93287e70c221|after louise": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 179990,
+  "first_release_date": "2026-12-10",
+  "recording_id": "af4a67b1-a1e0-44fc-ab6d-93287e70c221",
+  "_at": "2026-12-14T17:05:15.036164+00:00"
  }
 }

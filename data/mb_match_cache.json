@@ -29648,5 +29648,18 @@
   "first_release_date": "2026-11-27",
   "recording_id": "e942c56f-0f0f-48df-a680-d68ab00086d5",
   "_at": "2026-12-14T17:28:22.876173+00:00"
+ },
+ "rec:f33ba19e-67ea-4a62-9c1a-59d9069ffd5a|sonic youth": {
+  "isrcs": [
+   "USGF19948501"
+  ],
+  "aliases": [
+   "Sonic Death",
+   "Sonice Youth"
+  ],
+  "length_ms": 149133,
+  "first_release_date": "1992-07-20",
+  "recording_id": "f33ba19e-67ea-4a62-9c1a-59d9069ffd5a",
+  "_at": "2026-12-14T17:37:49.286800+00:00"
  }
 }

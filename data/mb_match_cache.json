@@ -29487,5 +29487,33 @@
   "first_release_date": "2002-04-29",
   "recording_id": "13723dbe-61e0-48da-ad40-9b32fc5fc321",
   "_at": "2026-12-14T15:31:57.820799+00:00"
+ },
+ "rec:fc96909c-38a0-4b62-9b33-32da91d1ba1c|leclair": {
+  "isrcs": [
+   "USD8D2640004"
+  ],
+  "aliases": [
+   "L’ Éclair"
+  ],
+  "length_ms": 282207,
+  "first_release_date": "2026-11-06",
+  "recording_id": "fc96909c-38a0-4b62-9b33-32da91d1ba1c",
+  "_at": "2026-12-14T15:44:13.608175+00:00"
+ },
+ "rec:17e44469-2dc0-4bf1-8f8c-59a4f38f68f2|gift": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 226000,
+  "first_release_date": "2027-01-15",
+  "recording_id": "17e44469-2dc0-4bf1-8f8c-59a4f38f68f2",
+  "_at": "2026-12-14T15:44:15.213982+00:00"
+ },
+ "rec:3d5d8ef3-0b2a-470a-80bd-e7effddfd125|warhaus": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 249623,
+  "first_release_date": "2027-01-15",
+  "recording_id": "3d5d8ef3-0b2a-470a-80bd-e7effddfd125",
+  "_at": "2026-12-14T15:44:17.207802+00:00"
  }
 }

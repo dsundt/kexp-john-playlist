@@ -29618,5 +29618,27 @@
   "first_release_date": "2026-12-10",
   "recording_id": "af4a67b1-a1e0-44fc-ab6d-93287e70c221",
   "_at": "2026-12-14T17:05:15.036164+00:00"
+ },
+ "rec:e22f4903-d6c1-442a-b59d-ab3349f68f2b|ninos du brasil": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 266000,
+  "first_release_date": "2026-12-04",
+  "recording_id": "e22f4903-d6c1-442a-b59d-ab3349f68f2b",
+  "_at": "2026-12-14T17:17:48.041712+00:00"
+ },
+ "rec:7d4afa1f-cdd4-4b8d-b783-becba69fb903|nine inch nails": {
+  "isrcs": [
+   "USIR10500485"
+  ],
+  "aliases": [
+   "N.I.N.",
+   "NIN",
+   "Nine Inch Nails Live"
+  ],
+  "length_ms": 294893,
+  "first_release_date": "2005-04-27",
+  "recording_id": "7d4afa1f-cdd4-4b8d-b783-becba69fb903",
+  "_at": "2026-12-14T17:17:49.680683+00:00"
  }
 }

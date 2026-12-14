@@ -29567,5 +29567,25 @@
   "first_release_date": "2026-11-13",
   "recording_id": "e0054e19-73cf-476b-af8c-d8a40c2b5e82",
   "_at": "2026-12-14T16:20:46.748669+00:00"
+ },
+ "rec:ad590691-4a38-4241-a998-087cac6418c8|sonics": {
+  "isrcs": [
+   "TCABN1301553"
+  ],
+  "aliases": [
+   "Sonics, The"
+  ],
+  "length_ms": 160826,
+  "first_release_date": "1965",
+  "recording_id": "ad590691-4a38-4241-a998-087cac6418c8",
+  "_at": "2026-12-14T16:32:15.938045+00:00"
+ },
+ "rec:143a7b5b-c23b-4bff-a492-b9ca1648c090|on le ore": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 160298,
+  "first_release_date": "2026-10-09",
+  "recording_id": "143a7b5b-c23b-4bff-a492-b9ca1648c090",
+  "_at": "2026-12-14T16:32:17.675799+00:00"
  }
 }

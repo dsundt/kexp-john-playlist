@@ -8759,6 +8759,8 @@
     "email_sent_2026-12-11": true,
     "reorder_done_2026-12-11": true,
     "dedupe_done_2026-12-11": true,
-    "email_sent_2026-12-14": true
+    "email_sent_2026-12-14": true,
+    "dedupe_done_2026-12-14": true,
+    "reorder_done_2026-12-14": true
   }
 }

@@ -29684,5 +29684,21 @@
   "first_release_date": "2026-11-27",
   "recording_id": "a7feb660-a695-4a0a-bc5a-9bb5f2d6571d",
   "_at": "2026-12-14T17:52:44.860642+00:00"
+ },
+ "rec:b2e623ea-378b-4479-bb75-fa202aacbfc9|nirvana": {
+  "isrcs": [
+   "USSUB0200002",
+   "USSUB0200004",
+   "USSUB0983403",
+   "USUG10200084"
+  ],
+  "aliases": [
+   "Nirvana US",
+   "ニルヴァーナ"
+  ],
+  "length_ms": 168293,
+  "first_release_date": "1989-06-15",
+  "recording_id": "b2e623ea-378b-4479-bb75-fa202aacbfc9",
+  "_at": "2026-12-14T18:07:16.034205+00:00"
  }
 }

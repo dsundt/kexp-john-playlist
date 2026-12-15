@@ -45,11 +45,16 @@
   "2026-12-11": {
     "date": "2026-12-11",
     "plays": 36,
-    "examined": 36,
-    "unexamined": 0,
-    "host_lookup_errors": 0,
+    "examined": 32,
+    "unexamined": 4,
+    "host_lookup_errors": 4,
     "near_misses": 1,
-    "unexamined_pct": 0.0,
-    "missing": []
+    "unexamined_pct": 0.1111111111111111,
+    "missing": [
+      "Madonna — Ray of Light",
+      "Blur — Coffee & TV",
+      "The Good, the Bad & the Queen — Herculean",
+      "Rift FC — London Man"
+    ]
   }
 }

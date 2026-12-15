@@ -29725,5 +29725,15 @@
   "first_release_date": "2026-12-09",
   "recording_id": "83bbd81a-0d48-45bf-9c5c-89751bdb42a8",
   "_at": "2026-12-15T15:30:12.894365+00:00"
+ },
+ "rec:4a8bf5a0-afcd-44be-8fd4-dea0ec48456c|morphine": {
+  "isrcs": [
+   "USBQU2500301"
+  ],
+  "aliases": [],
+  "length_ms": 224680,
+  "first_release_date": "2026-12-04",
+  "recording_id": "4a8bf5a0-afcd-44be-8fd4-dea0ec48456c",
+  "_at": "2026-12-15T15:53:25.556012+00:00"
  }
 }

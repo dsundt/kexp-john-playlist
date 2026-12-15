@@ -29755,5 +29755,22 @@
   "first_release_date": "2024-02-13",
   "recording_id": "002e2f6e-f695-4444-b7fa-e00bde24446e",
   "_at": "2026-12-15T16:07:15.679508+00:00"
+ },
+ "rec:5fe17bc7-1fc2-4df2-9ee5-d2b947e63580|johnny cash": {
+  "isrcs": [
+   "GBAWA0418444",
+   "GBAWA5561027",
+   "USSE60070036",
+   "USSM19902743"
+  ],
+  "aliases": [
+   "J. R. Cash",
+   "Johhny Cash",
+   "John R. Cash"
+  ],
+  "length_ms": 168946,
+  "first_release_date": "1955-12-15",
+  "recording_id": "73ddec7a-f259-4942-a9b2-a7b928b0f593",
+  "_at": "2026-12-15T16:37:49.422649+00:00"
  }
 }

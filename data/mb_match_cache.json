@@ -29735,5 +29735,25 @@
   "first_release_date": "2026-12-04",
   "recording_id": "4a8bf5a0-afcd-44be-8fd4-dea0ec48456c",
   "_at": "2026-12-15T15:53:25.556012+00:00"
+ },
+ "rec:966986f1-1d4d-4d2f-81fe-42b23a843827|waxahatchee": {
+  "isrcs": [
+   "USEP42650001"
+  ],
+  "aliases": [],
+  "length_ms": 219123,
+  "first_release_date": "2026-12-03",
+  "recording_id": "966986f1-1d4d-4d2f-81fe-42b23a843827",
+  "_at": "2026-12-15T16:07:15.059251+00:00"
+ },
+ "rec:002e2f6e-f695-4444-b7fa-e00bde24446e|waxahatchee": {
+  "isrcs": [
+   "USEP42346006"
+  ],
+  "aliases": [],
+  "length_ms": 175000,
+  "first_release_date": "2024-02-13",
+  "recording_id": "002e2f6e-f695-4444-b7fa-e00bde24446e",
+  "_at": "2026-12-15T16:07:15.679508+00:00"
  }
 }

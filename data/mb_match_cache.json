@@ -29788,5 +29788,37 @@
   "first_release_date": "2026-11-13",
   "recording_id": "aa53716b-7e8d-4bdc-b04f-9a221a8cede4",
   "_at": "2026-12-15T17:27:05.938110+00:00"
+ },
+ "rec:1e551ecc-bb1c-44dd-80bb-d24ad0614f1b|nirvana": {
+  "isrcs": [
+   "USGF19950401",
+   "USSUB1100007"
+  ],
+  "aliases": [
+   "Nirvana US",
+   "ニルヴァーナ"
+  ],
+  "length_ms": 235000,
+  "first_release_date": "1990-09",
+  "recording_id": "1e551ecc-bb1c-44dd-80bb-d24ad0614f1b",
+  "_at": "2026-12-15T17:52:04.295630+00:00"
+ },
+ "rec:b90bf2d4-7e91-4d31-8ba2-b75fd98b6f3a|tea eater": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 152000,
+  "first_release_date": "2026-11-18",
+  "recording_id": "b90bf2d4-7e91-4d31-8ba2-b75fd98b6f3a",
+  "_at": "2026-12-15T17:52:04.962373+00:00"
+ },
+ "rec:b8c3caa9-b2bc-4b01-96e3-634dac96ffb4|destroy boys": {
+  "isrcs": [
+   "USEP42641003"
+  ],
+  "aliases": [],
+  "length_ms": 192838,
+  "first_release_date": "2027-03-05",
+  "recording_id": "b8c3caa9-b2bc-4b01-96e3-634dac96ffb4",
+  "_at": "2026-12-15T17:52:07.429440+00:00"
  }
 }

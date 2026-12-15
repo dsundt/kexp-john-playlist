@@ -51,5 +51,15 @@
     "near_misses": 1,
     "unexamined_pct": 0.0,
     "missing": []
+  },
+  "2026-12-14": {
+    "date": "2026-12-14",
+    "plays": 42,
+    "examined": 42,
+    "unexamined": 0,
+    "host_lookup_errors": 0,
+    "near_misses": 1,
+    "unexamined_pct": 0.0,
+    "missing": []
   }
 }

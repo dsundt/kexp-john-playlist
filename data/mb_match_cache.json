@@ -29943,5 +29943,13 @@
   "first_release_date": null,
   "recording_id": null,
   "_at": "2026-12-16T17:32:14.583653+00:00"
+ },
+ "rec:42c83942-c7f6-485d-a68e-c94dcc436a45|part time model": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 238251,
+  "first_release_date": "2027-04-09",
+  "recording_id": "42c83942-c7f6-485d-a68e-c94dcc436a45",
+  "_at": "2026-12-16T17:42:13.455020+00:00"
  }
 }

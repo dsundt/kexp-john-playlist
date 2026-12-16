@@ -29833,5 +29833,13 @@
   "first_release_date": "1990-08-28",
   "recording_id": "cd72c4f8-c123-4ab3-afde-c1b35bd44bf2",
   "_at": "2026-12-16T15:12:50.906396+00:00"
+ },
+ "rec:d21acfc5-f4ea-44c5-a528-87e7019d6f97|mandrake handshake": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 456000,
+  "first_release_date": "2026-11-25",
+  "recording_id": "d21acfc5-f4ea-44c5-a528-87e7019d6f97",
+  "_at": "2026-12-16T15:32:18.640142+00:00"
  }
 }

@@ -29820,5 +29820,18 @@
   "first_release_date": "2027-03-05",
   "recording_id": "b8c3caa9-b2bc-4b01-96e3-634dac96ffb4",
   "_at": "2026-12-15T17:52:07.429440+00:00"
+ },
+ "rec:cd72c4f8-c123-4ab3-afde-c1b35bd44bf2|janes addiction": {
+  "isrcs": [
+   "USWB10503980",
+   "USWB19000039"
+  ],
+  "aliases": [
+   "Jane' s Addiction"
+  ],
+  "length_ms": 648533,
+  "first_release_date": "1990-08-28",
+  "recording_id": "cd72c4f8-c123-4ab3-afde-c1b35bd44bf2",
+  "_at": "2026-12-16T15:12:50.906396+00:00"
  }
 }

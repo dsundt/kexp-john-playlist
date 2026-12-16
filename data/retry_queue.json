@@ -8218,6 +8218,21 @@
    "recording_id": null,
    "source": "recovery"
   },
+  "steve martin|steve martins holiday wish": {
+   "key": "steve martin|steve martins holiday wish",
+   "artist": "Steve Martin",
+   "song": "Steve Martin's Holiday Wish",
+   "first_seen": "2026-12-16T09:32:10.170292-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-17T09:32:10.170292-08:00",
+   "airdate": "2026-12-16T09:27:33-08:00",
+   "recording_id": null,
+   "source": "live"
+  },
   "steve mason|dry the rain": {
    "key": "steve mason|dry the rain",
    "artist": "Steve Mason",

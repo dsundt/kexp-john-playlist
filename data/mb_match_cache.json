@@ -29913,5 +29913,27 @@
   "first_release_date": "2026-08-21",
   "recording_id": "283af62e-7d8e-4f63-9b06-31ea7195e917",
   "_at": "2026-12-16T16:51:58.379044+00:00"
+ },
+ "rec:b5566b74-5920-4702-9ca0-5c0458b974e1|dandy warhols": {
+  "isrcs": [
+   "GBCAX0003102",
+   "USCA29700162"
+  ],
+  "aliases": [
+   "Dandy Worhols",
+   "the dandy warholes"
+  ],
+  "length_ms": 192106,
+  "first_release_date": "2000-11-20",
+  "recording_id": "b5566b74-5920-4702-9ca0-5c0458b974e1",
+  "_at": "2026-12-16T17:04:28.287059+00:00"
+ },
+ "rec:d2417b02-f3b7-47ab-b20e-894631d92790|gus englehorn": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": "2026-02-27",
+  "recording_id": "d2417b02-f3b7-47ab-b20e-894631d92790",
+  "_at": "2026-12-16T17:04:28.981983+00:00"
  }
 }

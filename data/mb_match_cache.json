@@ -30181,5 +30181,20 @@
   "first_release_date": "1980-10",
   "recording_id": "80373efe-0c58-4220-81a7-c7aecad207e8",
   "_at": "2026-12-17T17:22:31.820037+00:00"
+ },
+ "rec:df1c3309-0349-4ead-b11a-0d5c2b18e399|james brown": {
+  "isrcs": [
+   "USF066900010",
+   "USPR37080251"
+  ],
+  "aliases": [
+   "Brown, James",
+   "J. B.",
+   "J. Brown"
+  ],
+  "length_ms": 196426,
+  "first_release_date": "1984",
+  "recording_id": "df1c3309-0349-4ead-b11a-0d5c2b18e399",
+  "_at": "2026-12-17T17:33:06.664353+00:00"
  }
 }

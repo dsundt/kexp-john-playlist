@@ -30240,5 +30240,17 @@
   "first_release_date": null,
   "recording_id": null,
   "_at": "2026-12-17T17:52:43.614234+00:00"
+ },
+ "rec:5c79784e-cc2b-464e-8c13-dc830ee8e7bb|sonny rollins": {
+  "isrcs": [],
+  "aliases": [
+   "Sonny Rollins & Co.",
+   "Sonny Rolllins",
+   "Sony Rollins"
+  ],
+  "length_ms": 318266,
+  "first_release_date": "1995",
+  "recording_id": "5c79784e-cc2b-464e-8c13-dc830ee8e7bb",
+  "_at": "2026-12-17T18:04:57.261519+00:00"
  }
 }

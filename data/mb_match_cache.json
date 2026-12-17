@@ -30155,5 +30155,21 @@
   "first_release_date": "2017-09-29",
   "recording_id": "3266a1fc-eaf1-445c-9d74-e0b8243c33e5",
   "_at": "2026-12-17T17:04:03.237233+00:00"
+ },
+ "rec:a80bbf6d-0367-4abd-bc45-584eb66e6252|television": {
+  "isrcs": [
+   "USEE10001268",
+   "USEE10181878",
+   "USEE10300878",
+   "USEE11500357",
+   "USEE11500368"
+  ],
+  "aliases": [
+   "텔레비전"
+  ],
+  "length_ms": 236000,
+  "first_release_date": "1977-02-08",
+  "recording_id": "0ed40ce3-bfa2-485e-84f1-cae19ed673d5",
+  "_at": "2026-12-17T17:13:18.833313+00:00"
  }
 }

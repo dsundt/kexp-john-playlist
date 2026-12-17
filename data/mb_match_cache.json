@@ -30031,5 +30031,31 @@
   "first_release_date": "2001-04-02",
   "recording_id": "66d4870f-2448-4319-863f-8116ac95652b",
   "_at": "2026-12-17T15:52:13.901321+00:00"
+ },
+ "rec:dcbb118c-884a-4921-a705-c5d7c2e7cf26|hot chocolate": {
+  "isrcs": [
+   "GBAYE0900554"
+  ],
+  "aliases": [
+   "Hot Choclate",
+   "The Hot Chocolate Band"
+  ],
+  "length_ms": 210933,
+  "first_release_date": "1975",
+  "recording_id": "dcbb118c-884a-4921-a705-c5d7c2e7cf26",
+  "_at": "2026-12-17T16:05:25.280640+00:00"
+ },
+ "rec:98b9edef-0e20-4740-bebf-2b263f2bde36|blood": {
+  "isrcs": [
+   "USSM19911962"
+  ],
+  "aliases": [
+   "Blood, Sweat & Tears",
+   "Sweat & Tears Blood"
+  ],
+  "length_ms": 257933,
+  "first_release_date": "1969-01",
+  "recording_id": "98b9edef-0e20-4740-bebf-2b263f2bde36",
+  "_at": "2026-12-17T16:05:27.073498+00:00"
  }
 }

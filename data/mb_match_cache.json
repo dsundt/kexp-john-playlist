@@ -30171,5 +30171,15 @@
   "first_release_date": "1977-02-08",
   "recording_id": "0ed40ce3-bfa2-485e-84f1-cae19ed673d5",
   "_at": "2026-12-17T17:13:18.833313+00:00"
+ },
+ "rec:80373efe-0c58-4220-81a7-c7aecad207e8|teardrop explodes": {
+  "isrcs": [
+   "GBF087900020"
+  ],
+  "aliases": [],
+  "length_ms": 226773,
+  "first_release_date": "1980-10",
+  "recording_id": "80373efe-0c58-4220-81a7-c7aecad207e8",
+  "_at": "2026-12-17T17:22:31.820037+00:00"
  }
 }

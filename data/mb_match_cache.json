@@ -30057,5 +30057,17 @@
   "first_release_date": "1969-01",
   "recording_id": "98b9edef-0e20-4740-bebf-2b263f2bde36",
   "_at": "2026-12-17T16:05:27.073498+00:00"
+ },
+ "rec:844de4e3-9bb9-40cd-8bee-af3ff8c1df65|three dog night": {
+  "isrcs": [
+   "USMC17349755"
+  ],
+  "aliases": [
+   "3 Dog Night"
+  ],
+  "length_ms": 205466,
+  "first_release_date": "1973-05-11",
+  "recording_id": "983e8e8a-922b-46a5-8f37-427d45b207c3",
+  "_at": "2026-12-17T16:16:25.639186+00:00"
  }
 }

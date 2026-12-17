@@ -1620,6 +1620,21 @@
    "recording_id": null,
    "source": "not_found_csv"
   },
+  "catherine ohara|midnight at the oasis scene": {
+   "key": "catherine ohara|midnight at the oasis scene",
+   "artist": "Catherine O’Hara",
+   "song": "Midnight at The Oasis scene",
+   "first_seen": "2026-12-17T09:51:51.804170-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-18T09:51:51.804170-08:00",
+   "airdate": "2026-12-17T09:47:16-08:00",
+   "recording_id": null,
+   "source": "live"
+  },
   "catherine wheel|spirit of radio": {
    "key": "catherine wheel|spirit of radio",
    "artist": "Catherine Wheel",

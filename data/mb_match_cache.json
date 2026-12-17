@@ -30218,5 +30218,27 @@
   "first_release_date": "1974-12",
   "recording_id": "05d42d13-f148-4c39-beb9-2427993e1d63",
   "_at": "2026-12-17T17:42:59.882057+00:00"
+ },
+ "rec:555b789c-2be4-4ebb-99a4-cf7d2d2867e4|midnight oil": {
+  "isrcs": [
+   "AUBM01100280",
+   "AUSM09900040"
+  ],
+  "aliases": [
+   "Blue Meanies",
+   "Farm"
+  ],
+  "length_ms": 255960,
+  "first_release_date": "1990-02-25",
+  "recording_id": "555b789c-2be4-4ebb-99a4-cf7d2d2867e4",
+  "_at": "2026-12-17T17:52:40.367538+00:00"
+ },
+ "q:catherine ohara|midnight at the oasis scene": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-17T17:52:43.614234+00:00"
  }
 }

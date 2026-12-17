@@ -30143,5 +30143,17 @@
   "first_release_date": "1966-10-10",
   "recording_id": "3ad31947-ae54-4409-aeaa-8dbd16c3825f",
   "_at": "2026-12-17T16:42:47.997218+00:00"
+ },
+ "rec:3266a1fc-eaf1-445c-9d74-e0b8243c33e5|l7": {
+  "isrcs": [
+   "USA2B1703293"
+  ],
+  "aliases": [
+   "Camel Lips"
+  ],
+  "length_ms": null,
+  "first_release_date": "2017-09-29",
+  "recording_id": "3266a1fc-eaf1-445c-9d74-e0b8243c33e5",
+  "_at": "2026-12-17T17:04:03.237233+00:00"
  }
 }

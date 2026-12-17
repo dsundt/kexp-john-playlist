@@ -29967,5 +29967,21 @@
   "first_release_date": "1982-10",
   "recording_id": "f2ebb156-0647-4340-949a-ff57aadbb300",
   "_at": "2026-12-17T15:24:01.133560+00:00"
+ },
+ "rec:eb6abfb8-4154-4e1f-bd6a-3b872ed14c4c|emmylou harris": {
+  "isrcs": [
+   "USAS19400004",
+   "USEE10170755",
+   "USEE11500301",
+   "USRH11603732"
+  ],
+  "aliases": [
+   "Emmilou Harris",
+   "Harris, Emmylou Harris"
+  ],
+  "length_ms": 212360,
+  "first_release_date": "1995-03-05",
+  "recording_id": "eb6abfb8-4154-4e1f-bd6a-3b872ed14c4c",
+  "_at": "2026-12-17T15:32:59.759383+00:00"
  }
 }

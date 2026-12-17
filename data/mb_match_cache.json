@@ -30013,5 +30013,23 @@
   "first_release_date": "1994",
   "recording_id": "123e4be7-73a3-4f0e-87da-5be68c5abbf6",
   "_at": "2026-12-17T15:42:28.456695+00:00"
+ },
+ "q:glen hansard bono|happy xmas war is over": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": null,
+  "first_release_date": null,
+  "recording_id": null,
+  "_at": "2026-12-17T15:52:11.713792+00:00"
+ },
+ "rec:66d4870f-2448-4319-863f-8116ac95652b|frames": {
+  "isrcs": [],
+  "aliases": [
+   "The Frames DC"
+  ],
+  "length_ms": 191346,
+  "first_release_date": "2001-04-02",
+  "recording_id": "66d4870f-2448-4319-863f-8116ac95652b",
+  "_at": "2026-12-17T15:52:13.901321+00:00"
  }
 }

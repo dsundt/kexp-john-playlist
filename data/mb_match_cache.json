@@ -30094,5 +30094,15 @@
   "first_release_date": "1972-04-05",
   "recording_id": "c82cceb3-f65c-4c03-8a3e-f78c7d884aae",
   "_at": "2026-12-17T16:24:45.072069+00:00"
+ },
+ "rec:e1df17f5-5b4d-4222-bf30-f14b605b4e5b|sonics": {
+  "isrcs": [],
+  "aliases": [
+   "Sonics, The"
+  ],
+  "length_ms": 106760,
+  "first_release_date": "1965",
+  "recording_id": "e1df17f5-5b4d-4222-bf30-f14b605b4e5b",
+  "_at": "2026-12-17T16:33:28.898514+00:00"
  }
 }

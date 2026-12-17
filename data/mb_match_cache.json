@@ -30104,5 +30104,44 @@
   "first_release_date": "1965",
   "recording_id": "e1df17f5-5b4d-4222-bf30-f14b605b4e5b",
   "_at": "2026-12-17T16:33:28.898514+00:00"
+ },
+ "rec:f3bac840-b32d-4a4d-90e1-19c17a9f3ec6|ronettes": {
+  "isrcs": [
+   "AUXN22125653",
+   "USBMG0100039",
+   "USBMG0700677",
+   "USQX91100088"
+  ],
+  "aliases": [
+   "Ronnettes",
+   "Ronnettes, The",
+   "Ronnie & The Relatives"
+  ],
+  "length_ms": 160757,
+  "first_release_date": "1964-11-01",
+  "recording_id": "f3bac840-b32d-4a4d-90e1-19c17a9f3ec6",
+  "_at": "2026-12-17T16:42:45.898998+00:00"
+ },
+ "rec:3ad31947-ae54-4409-aeaa-8dbd16c3825f|beach boys": {
+  "isrcs": [
+   "USCA20100360",
+   "USCA20100773",
+   "USCA21202151",
+   "USCA26600006",
+   "USCA28700039",
+   "USCA29000588",
+   "USCA29502222",
+   "USCA29900677",
+   "USUM72201996"
+  ],
+  "aliases": [
+   "Beach Boys, The",
+   "The Beachboys",
+   "ビーチ・ボーイズ"
+  ],
+  "length_ms": 217000,
+  "first_release_date": "1966-10-10",
+  "recording_id": "3ad31947-ae54-4409-aeaa-8dbd16c3825f",
+  "_at": "2026-12-17T16:42:47.997218+00:00"
  }
 }

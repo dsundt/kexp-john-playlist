@@ -29983,5 +29983,35 @@
   "first_release_date": "1995-03-05",
   "recording_id": "eb6abfb8-4154-4e1f-bd6a-3b872ed14c4c",
   "_at": "2026-12-17T15:32:59.759383+00:00"
+ },
+ "rec:edae1dba-98a3-48b7-8763-48cdf207d41a|harold": {
+  "isrcs": [
+   "USKLP2100637"
+  ],
+  "aliases": [
+   "Bud Cort",
+   "Walter Edward Cox"
+  ],
+  "length_ms": 23626,
+  "first_release_date": "2022-02-11",
+  "recording_id": "edae1dba-98a3-48b7-8763-48cdf207d41a",
+  "_at": "2026-12-17T15:42:26.795984+00:00"
+ },
+ "rec:123e4be7-73a3-4f0e-87da-5be68c5abbf6|bob dylan": {
+  "isrcs": [
+   "USSM10307555",
+   "USSM10307563",
+   "USSM10307569",
+   "USSM19921962"
+  ],
+  "aliases": [
+   "Blind Boy Grunt",
+   "Bob D",
+   "Bob Landy"
+  ],
+  "length_ms": 187773,
+  "first_release_date": "1994",
+  "recording_id": "123e4be7-73a3-4f0e-87da-5be68c5abbf6",
+  "_at": "2026-12-17T15:42:28.456695+00:00"
  }
 }

@@ -3893,6 +3893,21 @@
    "recording_id": "99a8489b-ea62-4827-a839-47bc28b87cd5",
    "source": "recovery"
   },
+  "harold and psychiatrist|dialogue 1 i go to funerals": {
+   "key": "harold and psychiatrist|dialogue 1 i go to funerals",
+   "artist": "Harold & Psychiatrist",
+   "song": "Dialogue 1 (I Go to Funerals)",
+   "first_seen": "2026-12-17T07:42:21.883271-08:00",
+   "last_tried": null,
+   "attempts": 0,
+   "last_layer_reached": null,
+   "status": "pending",
+   "best_candidate": null,
+   "next_retry_at": "2026-12-18T07:42:21.883271-08:00",
+   "airdate": "2026-12-17T07:41:06-08:00",
+   "recording_id": "edae1dba-98a3-48b7-8763-48cdf207d41a",
+   "source": "live"
+  },
   "harold maude and priest|marching band dialogue 3": {
    "key": "harold maude and priest|marching band dialogue 3",
    "artist": "Harold, Maude & Priest",

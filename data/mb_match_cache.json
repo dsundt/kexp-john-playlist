@@ -30196,5 +30196,27 @@
   "first_release_date": "1984",
   "recording_id": "df1c3309-0349-4ead-b11a-0d5c2b18e399",
   "_at": "2026-12-17T17:33:06.664353+00:00"
+ },
+ "rec:9504a715-7862-4f4e-8353-7c4a0ec8e3ae|preservation hall jazz band": {
+  "isrcs": [],
+  "aliases": [],
+  "length_ms": 234693,
+  "first_release_date": "2019-06-28",
+  "recording_id": "9504a715-7862-4f4e-8353-7c4a0ec8e3ae",
+  "_at": "2026-12-17T17:42:57.531960+00:00"
+ },
+ "rec:a457816a-ad5f-47c5-8415-6a7a807bb02e|parliament": {
+  "isrcs": [
+   "USPR37404000"
+  ],
+  "aliases": [
+   "George Clinton Parliament Funkadelic",
+   "Parliament, Funkadelic & The P-Funk Allstars",
+   "Parliment"
+  ],
+  "length_ms": 310066,
+  "first_release_date": "1974-12",
+  "recording_id": "05d42d13-f148-4c39-beb9-2427993e1d63",
+  "_at": "2026-12-17T17:42:59.882057+00:00"
  }
 }

@@ -8824,6 +8824,8 @@
     "email_sent_2026-12-17": true,
     "reorder_done_2026-12-17": true,
     "dedupe_done_2026-12-17": true,
-    "sweep_done_2026-12-18": true
+    "sweep_done_2026-12-18": true,
+    "dedupe_done_2026-12-18": true,
+    "reorder_done_2026-12-18": true
   }
 }

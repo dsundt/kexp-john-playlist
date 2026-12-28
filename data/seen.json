@@ -8842,6 +8842,8 @@
     "reorder_done_2026-12-24": true,
     "sweep_done_2026-12-25": true,
     "dedupe_done_2026-12-25": true,
-    "reorder_done_2026-12-25": true
+    "reorder_done_2026-12-25": true,
+    "catchup_done_2026-12-28": true,
+    "sweep_done_2026-12-28": true
   }
 }
